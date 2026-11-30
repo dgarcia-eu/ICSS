@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 456" width="500" height="456" font-family="Arial, Helvetica, sans-serif">
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#111"/></marker><marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#666"/></marker></defs>
+  <line x1="70" y1="70" x2="190" y2="40" stroke="#111" stroke-width="2"/>
+  <line x1="70" y1="70" x2="180" y2="170" stroke="#111" stroke-width="2"/>
+  <line x1="190" y1="40" x2="180" y2="170" stroke="#111" stroke-width="2"/>
+  <line x1="60" y1="200" x2="180" y2="170" stroke="#111" stroke-width="2"/>
+  <line x1="300" y1="110" x2="180" y2="170" stroke="#111" stroke-width="2"/>
+  <line x1="180" y1="170" x2="150" y2="320" stroke="#111" stroke-width="2"/>
+  <line x1="190" y1="40" x2="300" y2="110" stroke="#111" stroke-width="2"/>
+  <line x1="300" y1="110" x2="420" y2="190" stroke="#111" stroke-width="2"/>
+  <line x1="60" y1="200" x2="150" y2="320" stroke="#111" stroke-width="2"/>
+  <line x1="300" y1="250" x2="420" y2="190" stroke="#e07b00" stroke-width="5"/>
+  <line x1="300" y1="250" x2="430" y2="330" stroke="#e07b00" stroke-width="5"/>
+  <line x1="300" y1="250" x2="300" y2="380" stroke="#e07b00" stroke-width="5"/>
+  <line x1="420" y1="190" x2="430" y2="330" stroke="#e07b00" stroke-width="5"/>
+  <line x1="420" y1="190" x2="300" y2="380" stroke="#e07b00" stroke-width="5"/>
+  <line x1="430" y1="330" x2="300" y2="380" stroke="#e07b00" stroke-width="5"/>
+  <line x1="150" y1="320" x2="300" y2="380" stroke="#111" stroke-width="2"/>
+  <circle cx="70" cy="70" r="20" fill="#fff" stroke="#111" stroke-width="1.8"/>
+  <circle cx="190" cy="40" r="20" fill="#fff" stroke="#111" stroke-width="1.8"/>
+  <circle cx="300" cy="110" r="20" fill="#fff" stroke="#111" stroke-width="1.8"/>
+  <circle cx="60" cy="200" r="20" fill="#fff" stroke="#111" stroke-width="1.8"/>
+  <circle cx="180" cy="170" r="20" fill="#a6e1f4" stroke="#3e5496" stroke-width="4"/>
+  <circle cx="300" cy="250" r="20" fill="#fde3a7" stroke="#e07b00" stroke-width="4"/>
+  <circle cx="420" cy="190" r="20" fill="#fde3a7" stroke="#e07b00" stroke-width="4"/>
+  <circle cx="430" cy="330" r="20" fill="#fde3a7" stroke="#e07b00" stroke-width="4"/>
+  <circle cx="300" cy="380" r="20" fill="#fde3a7" stroke="#e07b00" stroke-width="4"/>
+  <circle cx="150" cy="320" r="20" fill="#fff" stroke="#111" stroke-width="1.8"/>
+  <text x="210" y="206" text-anchor="start" font-size="22" fill="#3e5496" font-weight="bold" font-style="normal">most friends</text>
+  <text x="300" y="440" text-anchor="middle" font-size="22" fill="#a85c00" font-weight="bold" font-style="normal">largest group of mutual friends</text>
+</svg>

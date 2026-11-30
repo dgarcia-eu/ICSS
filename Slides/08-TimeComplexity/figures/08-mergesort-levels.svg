@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 440" width="600" height="440" font-family="Arial, Helvetica, sans-serif">
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#111"/></marker><marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#666"/></marker></defs>
+  <rect x="86.0" y="10" width="380.0" height="46" rx="0" fill="#cceef9" stroke="#111" stroke-width="1.3"/>
+  <text x="276.0" y="42" text-anchor="middle" font-size="25" fill="#111" font-weight="normal" font-style="italic">n</text>
+  <text x="490" y="42" text-anchor="start" font-size="25" fill="#3e5496" font-weight="bold" font-style="normal">c · n</text>
+  <line x1="276.0" y1="56" x2="178.5" y2="88" stroke="#666" stroke-width="1.3"/>
+  <line x1="276.0" y1="56" x2="373.5" y2="88" stroke="#666" stroke-width="1.3"/>
+  <rect x="86.0" y="88" width="185.0" height="46" rx="0" fill="#cceef9" stroke="#111" stroke-width="1.3"/>
+  <text x="178.5" y="120" text-anchor="middle" font-size="25" fill="#111" font-weight="normal" font-style="italic">n/2</text>
+  <rect x="281.0" y="88" width="185.0" height="46" rx="0" fill="#cceef9" stroke="#111" stroke-width="1.3"/>
+  <text x="373.5" y="120" text-anchor="middle" font-size="25" fill="#111" font-weight="normal" font-style="italic">n/2</text>
+  <text x="490" y="120" text-anchor="start" font-size="25" fill="#3e5496" font-weight="bold" font-style="normal">c · n</text>
+  <line x1="178.5" y1="134" x2="129.8" y2="166" stroke="#666" stroke-width="1.3"/>
+  <line x1="178.5" y1="134" x2="227.2" y2="166" stroke="#666" stroke-width="1.3"/>
+  <line x1="373.5" y1="134" x2="324.8" y2="166" stroke="#666" stroke-width="1.3"/>
+  <line x1="373.5" y1="134" x2="422.2" y2="166" stroke="#666" stroke-width="1.3"/>
+  <rect x="86.0" y="166" width="87.5" height="46" rx="0" fill="#cceef9" stroke="#111" stroke-width="1.3"/>
+  <text x="129.8" y="198" text-anchor="middle" font-size="25" fill="#111" font-weight="normal" font-style="italic">n/4</text>
+  <rect x="183.5" y="166" width="87.5" height="46" rx="0" fill="#cceef9" stroke="#111" stroke-width="1.3"/>
+  <text x="227.2" y="198" text-anchor="middle" font-size="25" fill="#111" font-weight="normal" font-style="italic">n/4</text>
+  <rect x="281.0" y="166" width="87.5" height="46" rx="0" fill="#cceef9" stroke="#111" stroke-width="1.3"/>
+  <text x="324.8" y="198" text-anchor="middle" font-size="25" fill="#111" font-weight="normal" font-style="italic">n/4</text>
+  <rect x="378.5" y="166" width="87.5" height="46" rx="0" fill="#cceef9" stroke="#111" stroke-width="1.3"/>
+  <text x="422.2" y="198" text-anchor="middle" font-size="25" fill="#111" font-weight="normal" font-style="italic">n/4</text>
+  <text x="490" y="198" text-anchor="start" font-size="25" fill="#3e5496" font-weight="bold" font-style="normal">c · n</text>
+  <rect x="86.0" y="296" width="20.0" height="46" rx="0" fill="#a6e1f4" stroke="#111" stroke-width="1.3"/>
+  <rect x="110.0" y="296" width="20.0" height="46" rx="0" fill="#a6e1f4" stroke="#111" stroke-width="1.3"/>
+  <rect x="134.0" y="296" width="20.0" height="46" rx="0" fill="#a6e1f4" stroke="#111" stroke-width="1.3"/>
+  <rect x="158.0" y="296" width="20.0" height="46" rx="0" fill="#a6e1f4" stroke="#111" stroke-width="1.3"/>
+  <rect x="182.0" y="296" width="20.0" height="46" rx="0" fill="#a6e1f4" stroke="#111" stroke-width="1.3"/>
+  <rect x="206.0" y="296" width="20.0" height="46" rx="0" fill="#a6e1f4" stroke="#111" stroke-width="1.3"/>
+  <rect x="230.0" y="296" width="20.0" height="46" rx="0" fill="#a6e1f4" stroke="#111" stroke-width="1.3"/>
+  <rect x="254.0" y="296" width="20.0" height="46" rx="0" fill="#a6e1f4" stroke="#111" stroke-width="1.3"/>
+  <rect x="278.0" y="296" width="20.0" height="46" rx="0" fill="#a6e1f4" stroke="#111" stroke-width="1.3"/>
+  <rect x="302.0" y="296" width="20.0" height="46" rx="0" fill="#a6e1f4" stroke="#111" stroke-width="1.3"/>
+  <rect x="326.0" y="296" width="20.0" height="46" rx="0" fill="#a6e1f4" stroke="#111" stroke-width="1.3"/>
+  <rect x="350.0" y="296" width="20.0" height="46" rx="0" fill="#a6e1f4" stroke="#111" stroke-width="1.3"/>
+  <rect x="374.0" y="296" width="20.0" height="46" rx="0" fill="#a6e1f4" stroke="#111" stroke-width="1.3"/>
+  <rect x="398.0" y="296" width="20.0" height="46" rx="0" fill="#a6e1f4" stroke="#111" stroke-width="1.3"/>
+  <rect x="422.0" y="296" width="20.0" height="46" rx="0" fill="#a6e1f4" stroke="#111" stroke-width="1.3"/>
+  <rect x="446.0" y="296" width="20.0" height="46" rx="0" fill="#a6e1f4" stroke="#111" stroke-width="1.3"/>
+  <text x="490" y="328" text-anchor="start" font-size="25" fill="#3e5496" font-weight="bold" font-style="normal">c · n</text>
+  <text x="276.0" y="266" text-anchor="middle" font-size="30" fill="#666" font-weight="normal" font-style="normal">⋮</text>
+  <text x="516" y="266" text-anchor="middle" font-size="30" fill="#3e5496" font-weight="normal" font-style="normal">⋮</text>
+  <text x="276.0" y="370" text-anchor="middle" font-size="23" fill="#444" font-weight="normal" font-style="normal">n subarrays of one element</text>
+  <path d="M 76 10 Q 66 10 66 24 L 66 164.0 L 57 176.0 L 66 188.0 L 66 328 Q 66 342 76 342" fill="none" stroke="#111" stroke-width="1.8"/>
+  <text x="40" y="176.0" text-anchor="middle" font-size="25" transform="rotate(-90 40 176.0)">log<tspan font-size="18" dy="6">2</tspan><tspan dy="-6" dx="4">n levels</tspan></text>
+  <line x1="86" y1="388" x2="590" y2="388" stroke="#111" stroke-width="1.6"/>
+  <text x="590" y="424" text-anchor="end" font-size="25" fill="#111" font-weight="bold" font-style="normal">in total c · n · log<tspan font-size="18" dy="6">2</tspan><tspan dy="-6" dx="4">n</tspan></text>
+</svg>

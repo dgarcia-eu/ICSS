@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 392" width="1000" height="392" font-family="Arial, Helvetica, sans-serif">
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#111"/></marker><marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#666"/></marker></defs>
+  <defs><marker id="ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#3e5496"/></marker></defs>
+  <text x="14" y="41" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="15" xml:space="preserve" fill="#111">def selectionsort(seq):</text>
+  <text x="478" y="41" text-anchor="start" font-size="16" fill="#111" font-weight="bold" font-style="normal">Operations</text>
+  <text x="816.0" y="41" text-anchor="middle" font-size="16" fill="#111" font-weight="bold" font-style="normal">Time units</text>
+  <text x="924.0" y="41" text-anchor="middle" font-size="16" fill="#111" font-weight="bold" font-style="normal">Runs at most</text>
+  <line x1="468" y1="55" x2="988" y2="55" stroke="#111" stroke-width="1.6"/>
+  <rect x="6" y="61" width="988" height="40" rx="5" fill="#cceef9" stroke="none" stroke-width="1.4"/>
+  <text x="14" y="87" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="15" xml:space="preserve" fill="#111">    for i in range(len(seq) - 1):</text>
+  <text x="408" y="87" text-anchor="middle" font-size="16" fill="#3e5496" font-weight="bold" font-style="normal"># 1</text>
+  <line x1="428" y1="81.0" x2="462" y2="81.0" stroke="#3e5496" stroke-width="2" marker-end="url(#ak)"/>
+  <text x="478" y="87" text-anchor="start" font-size="15" fill="#111" font-weight="normal" font-style="normal">range, get the length, arithmetic operation</text>
+  <text x="816.0" y="87" text-anchor="middle" font-size="16" fill="#111" font-weight="normal" font-style="normal">3</text>
+  <text x="924.0" y="87" text-anchor="middle" font-size="16" fill="#111" font-weight="normal" font-style="normal">n − 1 times</text>
+  <rect x="6" y="107" width="988" height="40" rx="5" fill="#cceef9" stroke="none" stroke-width="1.4"/>
+  <text x="14" y="133" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="15" xml:space="preserve" fill="#111">        k = i</text>
+  <text x="408" y="133" text-anchor="middle" font-size="16" fill="#3e5496" font-weight="bold" font-style="normal"># 2</text>
+  <line x1="428" y1="127.0" x2="462" y2="127.0" stroke="#3e5496" stroke-width="2" marker-end="url(#ak)"/>
+  <text x="478" y="133" text-anchor="start" font-size="15" fill="#111" font-weight="normal" font-style="normal">assignment</text>
+  <text x="816.0" y="133" text-anchor="middle" font-size="16" fill="#111" font-weight="normal" font-style="normal">1</text>
+  <text x="924.0" y="133" text-anchor="middle" font-size="16" fill="#111" font-weight="normal" font-style="normal">n − 1 times</text>
+  <rect x="6" y="153" width="988" height="40" rx="5" fill="#fde3a7" stroke="none" stroke-width="1.4"/>
+  <text x="14" y="179" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="15" xml:space="preserve" fill="#111">        for j in range(i + 1, len(seq)):</text>
+  <text x="408" y="179" text-anchor="middle" font-size="16" fill="#3e5496" font-weight="bold" font-style="normal"># 3</text>
+  <line x1="428" y1="173.0" x2="462" y2="173.0" stroke="#3e5496" stroke-width="2" marker-end="url(#ak)"/>
+  <text x="478" y="179" text-anchor="start" font-size="15" fill="#111" font-weight="normal" font-style="normal">range, arithmetic operation, get the length</text>
+  <text x="816.0" y="179" text-anchor="middle" font-size="16" fill="#111" font-weight="normal" font-style="normal">3</text>
+  <text x="924.0" y="179" text-anchor="middle" font-size="16" fill="#111" font-weight="normal" font-style="normal">(n − 1)² times</text>
+  <rect x="6" y="199" width="988" height="40" rx="5" fill="#fde3a7" stroke="none" stroke-width="1.4"/>
+  <text x="14" y="225" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="15" xml:space="preserve" fill="#111">            if seq[j] &lt; seq[k]:</text>
+  <text x="408" y="225" text-anchor="middle" font-size="16" fill="#3e5496" font-weight="bold" font-style="normal"># 4</text>
+  <line x1="428" y1="219.0" x2="462" y2="219.0" stroke="#3e5496" stroke-width="2" marker-end="url(#ak)"/>
+  <text x="478" y="225" text-anchor="start" font-size="15" fill="#111" font-weight="normal" font-style="normal">comparison</text>
+  <text x="816.0" y="225" text-anchor="middle" font-size="16" fill="#111" font-weight="normal" font-style="normal">1</text>
+  <text x="924.0" y="225" text-anchor="middle" font-size="16" fill="#111" font-weight="normal" font-style="normal">(n − 1)² times</text>
+  <rect x="6" y="245" width="988" height="40" rx="5" fill="#fde3a7" stroke="none" stroke-width="1.4"/>
+  <text x="14" y="271" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="15" xml:space="preserve" fill="#111">                k = j</text>
+  <text x="408" y="271" text-anchor="middle" font-size="16" fill="#3e5496" font-weight="bold" font-style="normal"># 5</text>
+  <line x1="428" y1="265.0" x2="462" y2="265.0" stroke="#3e5496" stroke-width="2" marker-end="url(#ak)"/>
+  <text x="478" y="271" text-anchor="start" font-size="15" fill="#111" font-weight="normal" font-style="normal">assignment</text>
+  <text x="816.0" y="271" text-anchor="middle" font-size="16" fill="#111" font-weight="normal" font-style="normal">1</text>
+  <text x="924.0" y="271" text-anchor="middle" font-size="16" fill="#111" font-weight="normal" font-style="normal">(n − 1)² times</text>
+  <rect x="6" y="291" width="988" height="40" rx="5" fill="#cceef9" stroke="none" stroke-width="1.4"/>
+  <text x="14" y="317" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="15" xml:space="preserve" fill="#111">        seq[i], seq[k] = seq[k], seq[i]</text>
+  <text x="408" y="317" text-anchor="middle" font-size="16" fill="#3e5496" font-weight="bold" font-style="normal"># 6</text>
+  <line x1="428" y1="311.0" x2="462" y2="311.0" stroke="#3e5496" stroke-width="2" marker-end="url(#ak)"/>
+  <text x="478" y="317" text-anchor="start" font-size="15" fill="#111" font-weight="normal" font-style="normal">double assignment</text>
+  <text x="816.0" y="317" text-anchor="middle" font-size="16" fill="#111" font-weight="normal" font-style="normal">2</text>
+  <text x="924.0" y="317" text-anchor="middle" font-size="16" fill="#111" font-weight="normal" font-style="normal">n − 1 times</text>
+  <text x="14" y="363" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="15" xml:space="preserve" fill="#111">    return seq</text>
+</svg>

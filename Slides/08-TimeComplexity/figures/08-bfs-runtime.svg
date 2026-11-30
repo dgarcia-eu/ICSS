@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 620" width="1000" height="620" font-family="Arial, Helvetica, sans-serif">
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#111"/></marker><marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#666"/></marker></defs>
+  <defs><marker id="ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#3e5496"/></marker></defs>
+  <text x="14" y="34" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="15" xml:space="preserve" fill="#111">Procedure BFS(G, s)</text>
+  <text x="14" y="70" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="15" xml:space="preserve" fill="#111">INITIALIZE-BFS(G, s)</text>
+  <text x="14" y="106" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="15" xml:space="preserve" fill="#111">Q ← ∅</text>
+  <rect x="6" y="120" width="988" height="32" rx="5" fill="#cceef9" stroke="none" stroke-width="1.4"/>
+  <line x1="430" y1="136.0" x2="478" y2="136.0" stroke="#3e5496" stroke-width="2" marker-end="url(#ak)"/>
+  <text x="486" y="142" text-anchor="start" font-size="16" fill="#111" font-weight="normal" font-style="normal">the starting vertex enters the queue</text>
+  <text x="14" y="142" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="15" xml:space="preserve" fill="#111">ENQUEUE(Q, s)</text>
+  <text x="14" y="178" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="15" xml:space="preserve" fill="#111">While Q ≠ ∅:</text>
+  <rect x="6" y="192" width="988" height="32" rx="5" fill="#cceef9" stroke="none" stroke-width="1.4"/>
+  <line x1="430" y1="208.0" x2="478" y2="208.0" stroke="#3e5496" stroke-width="2" marker-end="url(#ak)"/>
+  <text x="486" y="214" text-anchor="start" font-size="16" fill="#111" font-weight="normal" font-style="normal">each vertex leaves the queue once</text>
+  <text x="14" y="214" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="15" xml:space="preserve" fill="#111">      u ← DEQUEUE(Q)</text>
+  <rect x="6" y="228" width="988" height="32" rx="5" fill="#fde3a7" stroke="none" stroke-width="1.4"/>
+  <line x1="430" y1="244.0" x2="478" y2="244.0" stroke="#3e5496" stroke-width="2" marker-end="url(#ak)"/>
+  <text x="486" y="250" text-anchor="start" font-size="16" fill="#111" font-weight="normal" font-style="normal">each entry of the adjacency list of u</text>
+  <text x="14" y="250" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="15" xml:space="preserve" fill="#111">      For each vertex v in neighbors(u):</text>
+  <rect x="6" y="264" width="988" height="32" rx="5" fill="#fde3a7" stroke="none" stroke-width="1.4"/>
+  <line x1="430" y1="280.0" x2="478" y2="280.0" stroke="#3e5496" stroke-width="2" marker-end="url(#ak)"/>
+  <text x="486" y="286" text-anchor="start" font-size="16" fill="#111" font-weight="normal" font-style="normal">one test for each of these entries</text>
+  <text x="14" y="286" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="15" xml:space="preserve" fill="#111">            If color[v] = WHITE</text>
+  <text x="14" y="322" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="15" xml:space="preserve" fill="#111">                  then color[v] ← GRAY</text>
+  <text x="14" y="358" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="15" xml:space="preserve" fill="#111">                       d[v] ← d[u] + 1</text>
+  <text x="14" y="394" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="15" xml:space="preserve" fill="#111">                       π[v] ← u</text>
+  <rect x="6" y="408" width="988" height="32" rx="5" fill="#cceef9" stroke="none" stroke-width="1.4"/>
+  <line x1="430" y1="424.0" x2="478" y2="424.0" stroke="#3e5496" stroke-width="2" marker-end="url(#ak)"/>
+  <text x="486" y="430" text-anchor="start" font-size="16" fill="#111" font-weight="normal" font-style="normal">each other vertex enters the queue once</text>
+  <text x="14" y="430" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="15" xml:space="preserve" fill="#111">                       ENQUEUE(Q, v)</text>
+  <text x="14" y="466" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="15" xml:space="preserve" fill="#111">      color[u] ← BLACK</text>
+  <line x1="6" y1="486" x2="994" y2="486" stroke="#999" stroke-width="1.2"/>
+  <rect x="14" y="498" width="30" height="24" rx="0" fill="#cceef9" stroke="#111" stroke-width="1.2"/>
+  <text x="56" y="517" text-anchor="start" font-size="17" fill="#111" font-weight="normal" font-style="normal">Blue lines: each vertex is enqueued and dequeued exactly once</text>
+  <text x="980" y="517" text-anchor="end" font-size="20" fill="#111" font-weight="bold" font-style="italic">|V|</text>
+  <rect x="14" y="538" width="30" height="24" rx="0" fill="#fde3a7" stroke="#111" stroke-width="1.2"/>
+  <text x="56" y="557" text-anchor="start" font-size="17" fill="#111" font-weight="normal" font-style="normal">Yellow lines: each edge appears in two adjacency lists, so it is checked twice</text>
+  <text x="980" y="557" text-anchor="end" font-size="20" fill="#111" font-weight="bold" font-style="italic">2|E|</text>
+  <line x1="870" y1="572" x2="988" y2="572" stroke="#111" stroke-width="1.6"/>
+  <text x="56" y="599" text-anchor="start" font-size="17" fill="#111" font-weight="bold" font-style="normal">With adjacency lists, the running time of BFS grows with</text>
+  <text x="980" y="599" text-anchor="end" font-size="20" fill="#111" font-weight="bold" font-style="italic">|V| + 2|E|</text>
+</svg>

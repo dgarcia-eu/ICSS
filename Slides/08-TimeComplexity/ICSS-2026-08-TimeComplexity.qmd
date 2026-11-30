@@ -1,0 +1,1218 @@
+---
+title: "<span class='course'>Introduction to Computing for the Social Sciences</span><br><span class='session'>Session 8 &ndash; Time Complexity</span>"
+author: "David Garcia<br><span class='semester'>Winter Semester 2026-2027</span>"
+format:
+  revealjs:
+    theme: [default, ../theme/unikn.scss]
+    width: 1280
+    height: 720
+    margin: 0.06
+    center: false
+    slide-number: c
+    show-slide-number: all
+    progress: true
+    controls: true
+    history: true
+    logo: ../theme/unikn-logo.png
+    footer: "<span class='fbar-left'>Session 08</span><span class='fbar-mid'>Introduction to Computing for the Social Sciences</span><span class='fbar-right'>Winter Semester 2026-2027</span>"
+    highlight-style: github
+    link-external-newwindow: true
+    fig-align: left
+---
+
+## Course Outline
+
+:::: {.columns}
+::: {.column width="50%"}
+::: {.sm}
+- *Session 1: Introduction*
+- *Session 2: Information Coding*
+- *Session 3: Data Structures*
+- *Session 4: Software*
+- *Session 5: Algorithms*
+- *Session 6: Recursion*
+- *Session 7: Sorting Algorithms*
+:::
+:::
+
+::: {.column width="50%"}
+::: {.sm}
+- **Session 8: Time Complexity**
+- Session 9: Theoretical Computer Science
+- Session 10: Databases
+- Session 11: Machine Learning
+- Session 12: Parallel Programming
+- Session 13: Social Science Applications
+- Session 14: Exam Review
+:::
+:::
+::::
+
+```{=html}
+<style>
+/* session 8 only: sizes of the tables and code that sit next to each other */
+.reveal .pycol pre { font-size: 0.62em; }
+.reveal .pycol pre code { line-height: 1.45; }
+.reveal .rt-tbl table { font-size: 0.8em; margin: 0.2em auto 0.6em auto; }
+.reveal .rt-tbl table th, .reveal .rt-tbl table td { padding: 0.28em 0.6em; }
+.reveal .rt-tbl table th { white-space: nowrap; }
+.reveal .est table { font-size: 0.74em; }
+.reveal .est table th, .reveal .est table td { white-space: nowrap; }
+.reveal .growth table { font-size: 0.76em; margin: 0.2em auto; }
+.reveal .unroll { font-size: 0.86em; }
+.reveal .growth table th, .reveal .growth table td { padding: 0.22em 0.8em; }
+.reveal .bound-def { font-size: 0.8em; }
+</style>
+```
+
+## Outline
+
+::: {.outline .focus}
+1. [Time complexity]{.current}
+2. O-notation
+:::
+
+
+<!-- MOTIVATION:M08-A:BEGIN -->
+## Most friends and largest group of friends {.fit1}
+
+:::: {.columns}
+::: {.column width="56%"}
+::: {.motivation}
+[Motivating example]{.label}
+The friendship network of **60** social media users has 600 friendships.
+Two problems sound similar:
+
+1. **Who has the most friends?** Trying every user takes **60 steps**.
+2. **Which is the largest group of mutual friends?** Trying every group
+   takes **37 years** at a billion groups per second.
+:::
+:::
+
+::: {.column width="44%"}
+::: {.center-h}
+![](figures/08-clique.svg){height="11.4em"}
+:::
+:::
+::::
+
+[Why does trying every candidate work for one problem and not for the other?]{.ask}
+<!-- MOTIVATION:M08-A:END -->
+
+<!-- MOTIVATION:M08-B:BEGIN -->
+## A computer 10,000 times faster
+
+::: {.motivation}
+[Motivating example]{.label}
+Your analysis of a set of social media posts takes **one day** on your laptop.
+You get access to a supercomputer that is **10,000 times faster**. How much more
+data can you analyze in one day?
+:::
+
+:::: {.figures}
+::: {.fq}
+[10,000×]{.big}[more posts if the program reads every post once]{.cap}
+:::
+::: {.fq}
+[100×]{.big}[more posts if it compares every pair of posts]{.cap}
+:::
+::: {.fq}
+[+13 users]{.big}[if it tries every group of friends]{.cap}
+:::
+::::
+
+[The machine is the same in the three cases. What is it about a program that decides how much a faster computer helps?]{.ask}
+<!-- MOTIVATION:M08-B:END -->
+
+## Recap: Selection sort
+
+<pre class="pseudocode" style="font-size:0.9em;width:fit-content"><b>Procedure</b> SELECTION-SORT(<i>A</i>, <i>n</i>)
+<i>Inputs:</i>
+  <i>A</i>: an array
+  <i>n</i>: the number of elements in <i>A</i> to sort
+<i>Result:</i> the elements of <i>A</i> are sorted into nondecreasing order
+<b>For</b> <i>i</i> = 1 to <i>n</i> - 1:
+      <i>smallest</i> &larr; <i>i</i>
+      <b>For</b> <i>j</i> = <i>i</i> + 1 to <i>n</i>:
+            <b>If</b> <i>A</i>[<i>j</i>] &lt; <i>A</i>[<i>smallest</i>]
+                  <b>then</b> <i>smallest</i> &larr; <i>j</i>
+      swap <i>A</i>[<i>i</i>] with <i>A</i>[<i>smallest</i>]</pre>
+
+## Efficiency of selection sort
+
+::: {.sm}
+- For a list of length $n$ we have to search $n-1$ times for the minimum on a list of decreasing length
+  - the first search looks at $n-1$ elements
+  - the search after the first swap looks at $n-2$ elements
+  - the search after the second swap looks at $n-3$ elements, etc.
+  - in total we look at &nbsp; $\sum_{i=1}^{n-1} i = \dfrac{(n-1)\,n}{2} \simeq \dfrac{n^2}{2}$ &nbsp; elements
+- What does that mean?
+  - sorting a list of **double** the size takes **four times** as long
+  - sorting a list of **ten times** the size takes **100 times** as long
+:::
+
+## What is complexity in Computer Science? {.fit1}
+
+::: {.sm}
+- **algorithmic complexity**
+  - typically refers to the time complexity of a given algorithm
+  - depends on a particular implementation
+- **memory complexity**
+  - required memory during calculation
+  - mergesort needs a stack (due to recursion) and a temporary second list
+  - the optimal implementation of quicksort only requires the stack
+- **problem complexity**
+  - minimal effort needed to solve a problem, analyzed for typical cases
+  - independent of the specific algorithm but dependent on the algorithms known to solve the problem (more in the Theoretical Computer Science session)
+:::
+
+## A more general meaning of Complexity
+
+:::: {.columns}
+::: {.column width="36%"}
+::: {.center-h style="margin-top:0.6em"}
+![](figures/gears.jpg){height="5.6em"}
+
+![](figures/network-complex.png){height="5.6em"}
+:::
+:::
+
+::: {.column width="64%"}
+::: {.sm}
+- A **complicated** system has many pieces with specific functions and well-defined relationships. It has been carefully engineered or designed
+- A **complex** system is composed of many particles that interact following some forces or dynamics. Its behavior follows from natural principles
+- A program with lots of lines of code, functions, objects, etc. is *complicated*
+- A problem with elements that depend on each other (e.g. a graph) can be *complex*
+- The time required to solve a problem depends on its complexity **and** our algorithms to solve it
+:::
+:::
+::::
+
+## Why do we care about complexity?
+
+::: {.sm}
+- Problem complexity decides whether we can in principle solve a problem in a reasonable amount of time
+- Algorithmic and memory complexity determine whether solutions are feasible to implement with the available memory of computers
+  - Example of run time estimates (algorithmic complexity) if a home computer executes $10^8$ operations per second and a supercomputer executes $10^{12}$
+:::
+
+:::: {.columns}
+::: {.column width="50%"}
+::: {.center-h .sm}
+**selection sort ($n^2$)**
+:::
+
+::: {.tbl-seeblau .est}
+| computer | thousand | million | billion |
+|:---|:---:|:---:|:---:|
+| home | instant | 2.8 hours | 317 years |
+| super | instant | 1 second | 1.6 weeks |
+:::
+:::
+
+::: {.column width="50%"}
+::: {.center-h .sm}
+**mergesort ($n \log n$)**
+:::
+
+::: {.tbl-seeblau .est}
+| computer | thousand | million | billion |
+|:---|:---:|:---:|:---:|
+| home | instant | 0.2 sec | 5 min |
+| super | instant | instant | instant |
+:::
+:::
+::::
+
+## Time complexity
+
+:::: {.columns}
+::: {.column width="56%"}
+::: {.sm}
+- Memory complexity and time complexity could be different
+  - the tradeoff between memory and time needs is often relevant in practice
+- Today we focus on *time complexity*
+- Time complexity varies in how it changes with the number of elements $n$
+  - e.g. slowly rising, then sharp increase (A) vs. sharp increase, then slowly rising (B)
+  - makes certain algorithms more favorable for small $n$ or for large $n$
+:::
+:::
+
+::: {.column width="44%"}
+::: {.center-h}
+![](figures/08-crossover.svg){width="100%"}
+:::
+:::
+::::
+
+## Simplified analysis of time complexity {.fit1}
+
+::: {.sm}
+- Complexity may vary depending on the data, so we distinguish between
+  - **worst case** complexity, **average case** complexity and **best case** complexity
+- Simplified analysis of an algorithm's efficiency
+  - **approximate calculation of time complexity in terms of input size $n$**
+  - machine independent, it is a property of the algorithm
+  - time is measured in number of basic computer steps
+:::
+
+::: {.example style="width:86%;margin:0.5em auto"}
+::: {.sm}
+**The cases depend on the data.** In the example of searching a value in a list of $n$ elements one by one:
+
+- in the best case the value is the first element (1 comparison)
+- in the worst case it is the last element or is missing ($n$ comparisons)
+:::
+:::
+
+## Runtime Analysis
+
+The **runtime** sums up the time units needed per instruction
+
+::: {.tbl-grid .tbl-roomy}
+| Instruction | Time units |
+|:---|:---|
+| **primitive operations** (assignments, comparisons, arithmetic operations, …) | simplified measure as 1 time unit |
+| **loops** | (number of iterations) × (time units per iteration) |
+| **method calls** | time units for the method |
+| **recursive calls** | sum of all calls inside the recursion |
+:::
+
+## Runtime Analysis Example: Selection Sort
+
+:::: {.columns}
+::: {.column width="56%"}
+**Algorithm in Python**
+
+::: {.pycol}
+```{.python code-line-numbers="false"}
+def selectionsort(seq):
+    for i in range(len(seq) - 1):          # 1
+        k = i                              # 2
+        for j in range(i + 1, len(seq)):   # 3
+            if seq[j] < seq[k]:            # 4
+                k = j                      # 5
+        seq[i], seq[k] = seq[k], seq[i]    # 6
+    return seq
+```
+:::
+:::
+
+::: {.column width="44%"}
+::: {.tbl-grid .rt-tbl}
+| # | Operations | Time units |
+|:---:|:---|:---:|
+| 1 | range, get length, arithmetic operation | 3 |
+| 2 | assignment | 1 |
+| 3 | range, arithmetic operation, get length | 3 |
+| 4 | comparison | 1 |
+| 5 | assignment | 1 |
+| 6 | double assignment | 2 |
+:::
+:::
+::::
+
+
+## Runtime Analysis Example: Selection Sort
+
+:::: {.columns}
+::: {.column width="56%"}
+**Algorithm in Python**
+
+::: {.pycol}
+```{.python code-line-numbers="false"}
+def selectionsort(seq):
+    for i in range(len(seq) - 1):          # 1
+        k = i                              # 2
+        for j in range(i + 1, len(seq)):   # 3
+            if seq[j] < seq[k]:            # 4
+                k = j                      # 5
+        seq[i], seq[k] = seq[k], seq[i]    # 6
+    return seq
+```
+:::
+:::
+
+::: {.column width="44%"}
+::: {.sm}
+- **# 1** is a loop with a maximum of $n-1$ iterations
+- **# 3** is a nested loop with a maximum of $n-1$ iterations
+:::
+
+::: {.tag .xs}
+Upper bound approximation
+:::
+:::
+::::
+
+::: {.center-h .sm}
+The nested loop really runs $n-1$ times, then $n-2$ times, … and finally once,<br>so $n-1$ is an upper bound
+:::
+
+
+## Runtime Analysis Example: Selection Sort
+
+:::: {.columns}
+::: {.column width="56%"}
+**Algorithm in Python**
+
+::: {.pycol}
+```{.python code-line-numbers="false"}
+def selectionsort(seq):
+    for i in range(len(seq) - 1):          # 1
+        k = i                              # 2
+        for j in range(i + 1, len(seq)):   # 3
+            if seq[j] < seq[k]:            # 4
+                k = j                      # 5
+        seq[i], seq[k] = seq[k], seq[i]    # 6
+    return seq
+```
+:::
+:::
+
+::: {.column width="44%"}
+::: {.tbl-grid .rt-tbl}
+| # | Time units | Runs at most |
+|:---:|:---:|:---:|
+| 1 | 3 | $n-1$ times |
+| 2 | 1 | $n-1$ times |
+| 3 | 3 | $(n-1)^2$ times |
+| 4 | 1 | $(n-1)^2$ times |
+| 5 | 1 | $(n-1)^2$ times |
+| 6 | 2 | $n-1$ times |
+:::
+:::
+::::
+
+::: {.center-h .sm}
+worst-case running time: $(n-1) \times \big(3 + 1 + (n-1) \times (3 + 1 + 1) + 2\big)$
+:::
+
+
+## Runtime Analysis Example: Selection Sort
+
+::: {.sm}
+- An iteration of the outer loop takes $3 + 1 + 2$ time units for # 1, # 2 and # 6
+- An iteration of the nested loop takes $3 + 1 + 1$ time units for # 3, # 4 and # 5
+- The worst-case running time $T(n)$ adds them up
+:::
+
+::: {.unroll style="font-size:1.1em"}
+$$
+\begin{aligned}
+T(n) &= (n-1) \times \big(3 + 1 + (n-1) \times (3 + 1 + 1) + 2\big) \\
+ &= (n-1) \times \big(6 + 5\,(n-1)\big) \\
+ &= 6n - 6 + 5\,(n-1)^2 \\
+ &= 6n - 6 + 5n^2 - 10n + 5 \\
+ &= 5n^2 - 4n - 1
+\end{aligned}
+$$
+:::
+
+## Runtime Analysis Example: Selection Sort
+
+::: {.center-h}
+worst-case running time: $5n^2 - 4n - 1$
+:::
+
+::: {.tbl-grid .tbl-roomy}
+| $n$ | $5n^2$ | $4n + 1$ | $5n^2 - 4n - 1$ |
+|:---:|:---:|:---:|:---:|
+| 10 | 500 | 41 | 459 |
+| 100 | 50,000 | 401 | 49,599 |
+| 1,000 | 5,000,000 | 4,001 | 4,995,999 |
+:::
+
+- the asymptotically dominant term is $n^2$
+- constant terms and lower order terms asymptotically influence runtime only marginally: **O-Notation**
+
+## Average, best and worst running time {.fit1}
+
+::: {.sm}
+- The **average** running time is the mean over all possible problem cases, assuming that they are all equally likely
+- The **worst-case** running time is the total maximum over any possible problem case
+- The **best-case** running time is the total minimum over any possible problem case
+:::
+
+::: {.example style="width:80%;margin:0.6em auto"}
+::: {.sm}
+**What the cases are depends on the problem.** In the example of sorting:
+
+- Problem cases are possible initial orders of the list
+- When selecting algorithms we should have an idea of the distribution of problem cases to measure average running time
+- We mostly care about the average but should check that the worst case is not too bad or too frequent
+:::
+:::
+
+## Example: Insertion sort
+
+:::: {.columns}
+::: {.column width="57%"}
+<pre class="pseudocode" style="font-size:0.68em"><b>Procedure</b> INSERTION-SORT(<i>A</i>, <i>n</i>)
+<i>Inputs:</i>
+      <i>A</i>: an array
+      <i>n</i>: the number of elements in <i>A</i> to sort
+<i>Result:</i> the elements of <i>A</i> are sorted into nondecreasing order
+<b>For</b> <i>i</i> = 2 to <i>n</i>:
+      <i>key</i> &larr; <i>A</i>[<i>i</i>]
+      <i>j</i> &larr; <i>i</i> - 1
+      <b>While</b> <i>j</i> &gt; 0 and <i>A</i>[<i>j</i>] &gt; <i>key</i>:
+            <i>A</i>[<i>j</i> + 1] &larr; <i>A</i>[<i>j</i>]
+            <i>j</i> &larr; <i>j</i> - 1
+      <i>A</i>[<i>j</i> + 1] &larr; <i>key</i></pre>
+:::
+
+::: {.column width="43%"}
+::: {.center-h}
+![](figures/08-insertion-sort.svg){height="11.4em"}
+:::
+:::
+::::
+
+::: {.sm}
+**Rationale:** incrementally sort by pushing each value to the position where it belongs
+:::
+
+
+## Insertion sort: worst-case runtime analysis
+
+:::: {.columns}
+::: {.column width="57%"}
+<pre class="pseudocode" style="font-size:0.68em"><b>Procedure</b> INSERTION-SORT(<i>A</i>, <i>n</i>)
+<i>Inputs:</i>
+      <i>A</i>: an array
+      <i>n</i>: the number of elements in <i>A</i> to sort
+<i>Result:</i> the elements of <i>A</i> are sorted into nondecreasing order
+<span class="hl"><b>For</b> <i>i</i> = 2 to <i>n</i>:</span>
+<span class="hl">      <i>key</i> &larr; <i>A</i>[<i>i</i>]</span>
+<span class="hl">      <i>j</i> &larr; <i>i</i> - 1</span>
+      <b>While</b> <i>j</i> &gt; 0 and <i>A</i>[<i>j</i>] &gt; <i>key</i>:
+            <i>A</i>[<i>j</i> + 1] &larr; <i>A</i>[<i>j</i>]
+            <i>j</i> &larr; <i>j</i> - 1
+<span class="hl">      <i>A</i>[<i>j</i> + 1] &larr; <i>key</i></span></pre>
+:::
+
+::: {.column width="43%"}
+::: {.sm}
+**The outer loop runs $n - 1$ times**
+
+- Each iteration takes 2 time units for the two assignments before the inner loop
+- and 1 time unit for the assignment after it
+:::
+:::
+::::
+
+
+## Insertion sort: worst-case runtime analysis
+
+:::: {.columns}
+::: {.column width="57%"}
+<pre class="pseudocode" style="font-size:0.68em"><b>Procedure</b> INSERTION-SORT(<i>A</i>, <i>n</i>)
+<i>Inputs:</i>
+      <i>A</i>: an array
+      <i>n</i>: the number of elements in <i>A</i> to sort
+<i>Result:</i> the elements of <i>A</i> are sorted into nondecreasing order
+<b>For</b> <i>i</i> = 2 to <i>n</i>:
+      <i>key</i> &larr; <i>A</i>[<i>i</i>]
+      <i>j</i> &larr; <i>i</i> - 1
+<span class="hl">      <b>While</b> <i>j</i> &gt; 0 and <i>A</i>[<i>j</i>] &gt; <i>key</i>:</span>
+<span class="hl">            <i>A</i>[<i>j</i> + 1] &larr; <i>A</i>[<i>j</i>]</span>
+<span class="hl">            <i>j</i> &larr; <i>j</i> - 1</span>
+      <i>A</i>[<i>j</i> + 1] &larr; <i>key</i></pre>
+:::
+
+::: {.column width="43%"}
+::: {.sm}
+**The inner loop runs backwards, potentially until $j = 0$**
+
+- i.e. up to $n - 1$ iterations
+- Each iteration takes 2 time units for the two comparisons and 2 for the two assignments
+:::
+:::
+::::
+
+::: {.center-h .sm}
+worst-case running time: $(n-1) \times \big(2 + (n-1) \times (2 + 2) + 1\big)$<br>which grows with $n^2$
+:::
+
+
+## Insertion sort: best case
+
+:::: {.columns}
+::: {.column width="57%"}
+<pre class="pseudocode" style="font-size:0.68em"><b>Procedure</b> INSERTION-SORT(<i>A</i>, <i>n</i>)
+<i>Inputs:</i>
+      <i>A</i>: an array
+      <i>n</i>: the number of elements in <i>A</i> to sort
+<i>Result:</i> the elements of <i>A</i> are sorted into nondecreasing order
+<b>For</b> <i>i</i> = 2 to <i>n</i>:
+      <i>key</i> &larr; <i>A</i>[<i>i</i>]
+      <i>j</i> &larr; <i>i</i> - 1
+<span class="hl">      <b>While</b> <i>j</i> &gt; 0 and <i>A</i>[<i>j</i>] &gt; <i>key</i>:</span>
+            <i>A</i>[<i>j</i> + 1] &larr; <i>A</i>[<i>j</i>]
+            <i>j</i> &larr; <i>j</i> - 1
+      <i>A</i>[<i>j</i> + 1] &larr; <i>key</i></pre>
+:::
+
+::: {.column width="43%"}
+::: {.center-h}
+![](figures/08-insertion-sort-best.svg){height="10.4em"}
+:::
+:::
+::::
+
+::: {.sm}
+For an already sorted list the inner loop always stops at its first test. The outer loop runs $n - 1$ times, so the best-case running time is **linear**, i.e. it grows with $n$
+:::
+
+
+## Insertion sort: best case
+
+:::: {.columns}
+::: {.column width="57%"}
+<pre class="pseudocode" style="font-size:0.68em"><b>Procedure</b> INSERTION-SORT(<i>A</i>, <i>n</i>)
+<i>Inputs:</i>
+      <i>A</i>: an array
+      <i>n</i>: the number of elements in <i>A</i> to sort
+<i>Result:</i> the elements of <i>A</i> are sorted into nondecreasing order
+<b>For</b> <i>i</i> = 2 to <i>n</i>:
+      <i>key</i> &larr; <i>A</i>[<i>i</i>]
+      <i>j</i> &larr; <i>i</i> - 1
+<span class="hl">      <b>While</b> <i>j</i> &gt; 0 and <i>A</i>[<i>j</i>] &gt; <i>key</i>:</span>
+            <i>A</i>[<i>j</i> + 1] &larr; <i>A</i>[<i>j</i>]
+            <i>j</i> &larr; <i>j</i> - 1
+      <i>A</i>[<i>j</i> + 1] &larr; <i>key</i></pre>
+:::
+
+::: {.column width="43%"}
+::: {.tbl-grid .rt-tbl}
+| Case | Input | Grows with |
+|:---|:---|:---:|
+| best | already sorted | $n$ |
+| average | any order | $n^2$ |
+| worst | sorted in reverse | $n^2$ |
+:::
+
+::: {.refresh .sm}
+Exercise: what is the best and worst-case runtime for quicksort?
+:::
+:::
+::::
+
+
+## Another example: Complexity of Mergesort
+
+:::: {.columns}
+::: {.column width="52%"}
+<pre class="pseudocode" style="font-size:0.72em"><b>Procedure</b> MERGE-SORT(<i>A</i>, <i>p</i>, <i>r</i>)
+<i>Inputs:</i>
+      <i>A</i>: an array
+      <i>p</i>, <i>r</i>: the starting and ending index of the subarray
+<i>Result:</i> <i>A</i>[<i>p</i>..<i>r</i>] is sorted
+<b>If</b> <i>p</i> &ge; <i>r</i>
+      <b>then</b> return without doing anything
+      <b>else</b> <i>q</i> &larr; ⌊(<i>p</i> + <i>r</i>) / 2⌋
+<span class="hl">            MERGE-SORT(<i>A</i>, <i>p</i>, <i>q</i>)</span>
+<span class="hl">            MERGE-SORT(<i>A</i>, <i>q</i> + 1, <i>r</i>)</span>
+<span class="hl">            MERGE(<i>A</i>, <i>p</i>, <i>q</i>, <i>r</i>)</span></pre>
+:::
+
+::: {.column width="48%"}
+::: {.sm}
+- $n$ is the length of $A$
+- The best case takes one operation
+- Two recursive calls to arrays of length $n/2$
+- Call to MERGE with an array of length $n$ takes $c \cdot n$ steps, where $c$ is some constant
+:::
+
+::: {.center-h .sm}
+$T(n) = T(n/2) + T(n/2) + c \cdot n$<br>$= 2 \cdot T(n/2) + c \cdot n$
+:::
+:::
+::::
+
+## Another example: Complexity of Mergesort
+
+::: {.sm}
+We replace $T$ on the right side by its own definition again and again
+:::
+
+::: {.unroll style="font-size:1.04em"}
+$$
+\begin{aligned}
+T(n) &= 2 \cdot T(n/2) + c \cdot n \\
+     &= 2 \cdot [2 \cdot T(n/4) + c \cdot n/2] + c \cdot n \\
+     &= 2^2 \cdot T(n/4) + c \cdot n + c \cdot n \\
+     &= 2^2 \cdot [2 \cdot T(n/8) + c \cdot n/4] + 2 c \cdot n \\
+     &= 2^3 \cdot T(n/8) + 3 c \cdot n \\
+     &\;\;\vdots \\
+     &= 2^k \cdot T(n/2^k) + k \cdot c \cdot n
+\end{aligned}
+$$
+:::
+
+## Another example: Complexity of Mergesort
+
+:::: {.columns}
+::: {.column width="46%"}
+::: {.sm}
+$$T(n) = 2^k \cdot T(n/2^k) + k \cdot c \cdot n$$
+
+- If $k$ is enough for $n/2^k = 1$, then $k = \log_2 n$
+
+- $T(1) = 1$, because the best case takes one operation
+
+$$\begin{aligned} T(n) &= 2^{\log_2 n} + c \cdot n \log_2 n \\[0.4em] &= n + c \cdot n \log_2 n \end{aligned}$$
+:::
+:::
+
+::: {.column width="54%"}
+::: {.center-h}
+![](figures/08-mergesort-levels.svg){width="100%"}
+:::
+:::
+::::
+
+## Another example: Complexity of BFS
+
+:::: {.columns}
+::: {.column width="54%"}
+<pre class="pseudocode" style="font-size:0.68em"><b>Procedure</b> BFS(<i>G</i>, <i>s</i>)
+<i>Inputs:</i> …
+<i>Result:</i> …
+INITIALIZE-BFS(<i>G</i>, <i>s</i>)
+<i>Q</i> &larr; &empty;
+ENQUEUE(<i>Q</i>, <i>s</i>)
+<b>While</b> <i>Q</i> &ne; &empty;:
+      <i>u</i> &larr; DEQUEUE(<i>Q</i>)
+      <b>For</b> each vertex <i>v</i> in neighbors(<i>u</i>):
+            <b>If</b> color[<i>v</i>] = WHITE
+                  <b>then</b> color[<i>v</i>] &larr; GRAY
+                       <i>d</i>[<i>v</i>] &larr; <i>d</i>[<i>u</i>] + 1
+                       &pi;[<i>v</i>] &larr; <i>u</i>
+                       ENQUEUE(<i>Q</i>, <i>v</i>)
+      color[<i>u</i>] &larr; BLACK</pre>
+:::
+
+::: {.column width="46%"}
+::: {.sm}
+The size of a graph is measured by two quantities:
+
+- Number of vertices $|V|$
+- Number of edges $|E|$
+
+:::
+
+:::
+::::
+
+## Another example: Complexity of BFS
+
+:::: {.columns}
+::: {.column width="54%"}
+<pre class="pseudocode" style="font-size:0.68em"><b>Procedure</b> BFS(<i>G</i>, <i>s</i>)
+<i>Inputs:</i> …
+<i>Result:</i> …
+INITIALIZE-BFS(<i>G</i>, <i>s</i>)
+<i>Q</i> &larr; &empty;
+<span class="hl">ENQUEUE(<i>Q</i>, <i>s</i>)</span>
+<b>While</b> <i>Q</i> &ne; &empty;:
+<span class="hl">      <i>u</i> &larr; DEQUEUE(<i>Q</i>)</span>
+      <b>For</b> each vertex <i>v</i> in neighbors(<i>u</i>):
+            <b>If</b> color[<i>v</i>] = WHITE
+                  <b>then</b> color[<i>v</i>] &larr; GRAY
+                       <i>d</i>[<i>v</i>] &larr; <i>d</i>[<i>u</i>] + 1
+                       &pi;[<i>v</i>] &larr; <i>u</i>
+<span class="hl">                       ENQUEUE(<i>Q</i>, <i>v</i>)</span>
+      color[<i>u</i>] &larr; BLACK</pre>
+:::
+
+::: {.column width="46%"}
+::: {.sm}
+The size of a graph is measured by two quantities:
+
+- Number of vertices $|V|$
+- Number of edges $|E|$
+
+
+- We enqueue and dequeue each vertex exactly once
+:::
+
+:::
+::::
+
+## Another example: Complexity of BFS
+
+:::: {.columns}
+::: {.column width="54%"}
+<pre class="pseudocode" style="font-size:0.68em"><b>Procedure</b> BFS(<i>G</i>, <i>s</i>)
+<i>Inputs:</i> …
+<i>Result:</i> …
+INITIALIZE-BFS(<i>G</i>, <i>s</i>)
+<i>Q</i> &larr; &empty;
+ENQUEUE(<i>Q</i>, <i>s</i>)
+<b>While</b> <i>Q</i> &ne; &empty;:
+      <i>u</i> &larr; DEQUEUE(<i>Q</i>)
+<span class="hl">      <b>For</b> each vertex <i>v</i> in neighbors(<i>u</i>):</span>
+<span class="hl">            <b>If</b> color[<i>v</i>] = WHITE</span>
+                  <b>then</b> color[<i>v</i>] &larr; GRAY
+                       <i>d</i>[<i>v</i>] &larr; <i>d</i>[<i>u</i>] + 1
+                       &pi;[<i>v</i>] &larr; <i>u</i>
+                       ENQUEUE(<i>Q</i>, <i>v</i>)
+      color[<i>u</i>] &larr; BLACK</pre>
+:::
+
+::: {.column width="46%"}
+::: {.sm}
+The size of a graph is measured by two quantities:
+
+- Number of vertices $|V|$
+- Number of edges $|E|$
+
+
+- We enqueue and dequeue each vertex exactly once
+- With **adjacency lists**, neighbors($u$) is the list of $u$, so each edge is checked exactly twice
+:::
+
+:::
+::::
+
+## Another example: Complexity of BFS
+
+:::: {.columns}
+::: {.column width="54%"}
+<pre class="pseudocode" style="font-size:0.68em"><b>Procedure</b> BFS(<i>G</i>, <i>s</i>)
+<i>Inputs:</i> …
+<i>Result:</i> …
+INITIALIZE-BFS(<i>G</i>, <i>s</i>)
+<i>Q</i> &larr; &empty;
+<span class="hl">ENQUEUE(<i>Q</i>, <i>s</i>)</span>
+<b>While</b> <i>Q</i> &ne; &empty;:
+<span class="hl">      <i>u</i> &larr; DEQUEUE(<i>Q</i>)</span>
+<span class="hl">      <b>For</b> each vertex <i>v</i> in neighbors(<i>u</i>):</span>
+<span class="hl">            <b>If</b> color[<i>v</i>] = WHITE</span>
+                  <b>then</b> color[<i>v</i>] &larr; GRAY
+                       <i>d</i>[<i>v</i>] &larr; <i>d</i>[<i>u</i>] + 1
+                       &pi;[<i>v</i>] &larr; <i>u</i>
+<span class="hl">                       ENQUEUE(<i>Q</i>, <i>v</i>)</span>
+      color[<i>u</i>] &larr; BLACK</pre>
+:::
+
+::: {.column width="46%"}
+::: {.sm}
+The size of a graph is measured by two quantities:
+
+- Number of vertices $|V|$
+- Number of edges $|E|$
+
+
+- We enqueue and dequeue each vertex exactly once
+- With **adjacency lists**, neighbors($u$) is the list of $u$, so each edge is checked exactly twice
+:::
+
+::: {.tag .xs}
+With adjacency lists, the running time of BFS grows with $|V| + 2|E|$
+:::
+:::
+::::
+
+## Complexity of BFS: lists or matrix
+
+:::: {.columns}
+::: {.column width="48%"}
+::: {.center-h}
+**Adjacency lists**
+:::
+
+::: {.sm}
+- neighbors($u$) is the list of $u$
+- over all vertices, the lists have $2|E|$ entries
+- the running time grows with $|V| + 2|E|$
+:::
+:::
+
+::: {.column width="48%"}
+::: {.center-h}
+**Adjacency matrix**
+:::
+
+::: {.sm}
+- to find neighbors($u$) we go through the row of $u$, which has $|V|$ cells
+- we do this once for each vertex
+- the running time grows with $|V|^2$
+:::
+:::
+::::
+
+::: {.example .sm}
+**Example:** a social network with $10^6$ users and $10^7$ friendships
+
+About $2 \times 10^7$ steps with adjacency lists and $10^{12}$ steps with an adjacency matrix
+:::
+
+## A mentor on algorithms: Manuel Blum {.fit1}
+
+:::: {.columns}
+::: {.column width="42%"}
+![](figures/manuel-blum.png){width="100%"}
+:::
+
+::: {.column width="58%"}
+::: {.sm}
+- Born in Venezuela, 1938
+- CS professor at UC Berkeley and, since 2001, at Carnegie Mellon University
+- Inventor of the $k$-minimum selection algorithm (and the calculation of its complexity)
+- Turing Award for his contributions to the foundations of computational complexity theory and its application to cryptography and program checking
+- Inventor of CAPTCHA as a Turing test
+:::
+:::
+::::
+
+::: {.sm}
+Known for being the mentor of very influential computer scientists: 3 Turing Awards, various Gödel and Knuth Prizes, 20 CS professors in top US universities
+:::
+
+::: {.source}
+<https://www.technologyreview.com/2023/10/24/1081478/manuel-blum-theoretical-computer-science-turing-award-academic-advisor/>
+:::
+
+## Outline
+
+::: {.outline .focus}
+1. Time complexity
+2. [O-notation]{.current}
+:::
+
+## Asymptotic behavior of functions {.fit1}
+
+::: {.sm}
+The **asymptotic behavior** of a function $f(x)$ describes its value towards infinity
+
+- values of $f(x)$ when $x \rightarrow \infty$ or $x \rightarrow -\infty$
+- values of $x$ where $f(x) \rightarrow \infty$ or $f(x) \rightarrow -\infty$
+:::
+
+::: {.center-h}
+![](figures/08-asymptotic.svg){height="11.6em"}
+:::
+
+## Definition of O-Notation
+
+::: {.sm}
+- O-Notation describes **classes of functions** with specific asymptotic properties
+- also referred to as *Big O* notation (pronounced big-oh, Landau's symbol)
+- values of a given function are after a given (large) value $n_0$
+  - always larger or equal, or
+  - always smaller or equal to a given function
+- constants are not considered or expressed by an (arbitrary) chosen pre-factor
+- separates into three different notations, where $O$ is the most commonly used
+  - $O$ refers to the **upper bound**
+  - $\Omega$ to the **lower bound**
+  - $\Theta$ to the **tight bound**
+:::
+
+## Upper Bound: $O$
+
+::: {.bound-def}
+$$
+\begin{aligned}
+O(g(n)) = \{\, f(n) : {}& \text{there exist positive constants } c \text{ and } n_0 \text{ such that} \\
+& 0 \le f(n) \le c\,g(n) \text{ for all } n \ge n_0 \,\}
+\end{aligned}
+$$
+:::
+
+::: {.center-h}
+![](figures/08-bound-upper.svg){.nostretch height="12.6em"}
+:::
+
+## Example: is $3n^2 + 10n + 5$ in $O(n^2)$?
+
+::: {.bound-def}
+$$
+\begin{aligned}
+O({\color{#3e5496}{g(n)}}) = \{\, {\color{#e07b00}{f(n)}} : {}& \text{there exist positive constants } {\color{#cc2222}{c}} \text{ and } {\color{#2e9e4f}{n_0}} \text{ such that} \\
+& 0 \le {\color{#e07b00}{f(n)}} \le {\color{#cc2222}{c}}\,{\color{#3e5496}{g(n)}} \text{ for all } n \ge {\color{#2e9e4f}{n_0}} \,\}
+\end{aligned}
+$$
+:::
+
+::: {.sm}
+- Here ${\color{#e07b00}{f(n) = 3n^2 + 10n + 5}}$ and ${\color{#3e5496}{g(n) = n^2}}$
+- $10n \le n^2$ and $5 \le n^2$ both hold for all $n \ge {\color{#2e9e4f}{10}}$, so
+:::
+
+$$
+{\color{#e07b00}{3n^2 + 10n + 5}} \;\le\; 3n^2 + n^2 + n^2 \;=\; {\color{#cc2222}{5}}\,{\color{#3e5496}{n^2}}
+$$
+
+::: {.sm}
+- The definition holds with ${\color{#cc2222}{c = 5}}$ and ${\color{#2e9e4f}{n_0 = 10}}$, so $3n^2 + 10n + 5 \in O(n^2)$
+- These are only example values. Other values work too, and finding one pair is enough
+:::
+
+## Example: is $2n^3 + n$ in $O(n^2)$?
+
+::: {.sm}
+- No pair of constants works here, as the **limit of the ratio** of the two functions shows
+:::
+
+$$
+\lim_{n \to \infty} \frac{f(n)}{g(n)} \;=\; \lim_{n \to \infty} \frac{2n^3 + n}{n^2} \;=\; \lim_{n \to \infty} \left( 2n + \frac{1}{n} \right) \;=\; \infty
+$$
+
+::: {.sm}
+- The ratio grows beyond every constant $c$, so $2n^3 + n \notin O(n^2)$
+- In general, $f \in O(g)$ if the limit of $f/g$ is finite, and $f \notin O(g)$ if it is $\infty$
+:::
+
+::: {.example .sm}
+**L'Hôpital's rule:** if $f$ and $g$ both go to $\infty$, the limit of $f/g$ is the limit of $f'/g'$
+
+For example, $\lim\, n / \ln n = \lim\, 1 / (1/n) = \infty$, so $n \notin O(\log n)$
+:::
+
+## Lower Bound: $\Omega$
+
+::: {.bound-def}
+$$
+\begin{aligned}
+\Omega(g(n)) = \{\, f(n) : {}& \text{there exist positive constants } c \text{ and } n_0 \text{ such that} \\
+& 0 \le c\,g(n) \le f(n) \text{ for all } n \ge n_0 \,\}
+\end{aligned}
+$$
+:::
+
+::: {.center-h}
+![](figures/08-bound-lower.svg){.nostretch height="12.6em"}
+:::
+
+## Exact Bound: $\Theta$
+
+::: {.bound-def}
+$$
+\begin{aligned}
+\Theta(g(n)) = \{\, f(n) : {}& \text{there exist positive constants } c_1, c_2 \text{ and } n_0 \text{ such that} \\
+& 0 \le c_1\,g(n) \le f(n) \le c_2\,g(n) \text{ for all } n \ge n_0 \,\}
+\end{aligned}
+$$
+:::
+
+::: {.center-h}
+![](figures/08-bound-exact.svg){.nostretch height="12.6em"}
+:::
+
+## Using O-Notation to classify functions
+
+::: {.sm}
+- people often write $f = O(g)$ instead of $f \in O(g)$
+  - this is a tolerated abuse of notation
+- describes asymptotic upper, lower and exact bounds of a given function for large values
+- interest is in **dominant terms** for large values only
+  - more precise analyses are often very cumbersome and unnecessary
+  - constant factors may often not be of interest
+  - linear acceleration is typically easy to achieve (new hardware, …)
+- the goal is to describe complexity through classes of functions
+  - literally, "it cannot get worse than $f$" if the complexity is $O(f)$
+:::
+
+## $O$ is an upper bound
+
+::: {.sm}
+- $O$ only says that a function does not grow faster than another one
+- The running time of selection sort, $5n^2 - 4n - 1$, is in all of these classes:
+:::
+
+$$
+O(n^2) \qquad O(n^3) \qquad O(2^n) \qquad O(n!)
+$$
+
+::: {.sm}
+- All four statements are true, but only $O(n^2)$ is informative
+- We look for the **tightest** upper bound that we can prove
+:::
+
+::: {.example style="font-size:1.1em"}
+"An algorithm is $O(n^2)$" means that its running time grows like $n^2$ [at&nbsp;worst]{.hl}
+:::
+
+## O-Notation - General rules
+
+:::: {.columns}
+::: {.column width="43%"}
+::: {.sm}
+- Ignore constants
+- Certain terms "dominate" others
+  - $O(1) \subset O(\log n) \subset O(n)$
+  - $O(n) \subset O(n \log n) \subset O(n^2)$
+  - $O(n^2) \subset O(2^n) \subset O(n!)$
+  - i.e., ignore lower order terms
+- Each class is a **set**: all the functions that stay below its curve
+:::
+:::
+
+::: {.column width="57%"}
+![](figures/08-growth-chart.svg){height="13.2em"}
+:::
+::::
+
+## Growth of Functions
+
+::: {.tbl-grid .growth}
+| $n$ | 1 | 10 | 100 | 1,000 | 10,000 |
+|:---:|:---:|:---:|:---:|:---:|:---:|
+| $\log_{10} n$ | 0 | 1 | 2 | 3 | 4 |
+| $\log_2 n$ | 0 | $\approx 3$ | $\approx 7$ | $\approx 10$ | $\approx 13$ |
+| $\sqrt{n}$ | 1 | $\approx 3$ | 10 | $\approx 32$ | 100 |
+| $n^2$ | 1 | 100 | 10,000 | 1,000,000 | 100,000,000 |
+| $n^3$ | 1 | 1,000 | 1,000,000 | 1,000,000,000 | $10^{12}$ |
+| $2^n$ | 2 | 1,024 | $\approx 10^{30}$ | $\approx 10^{301}$ | $> 10^{3{,}000}$ |
+| $1.1^n$ | $\approx 1$ | $\approx 3$ | $\approx 13{,}781$ | $\approx 2 \cdot 10^{41}$ | $> 10^{414}$ |
+| $n!$ | 1 | 3,628,800 | $\approx 9 \cdot 10^{157}$ | $\approx 4 \cdot 10^{2{,}567}$ | $\approx 3 \cdot 10^{35{,}659}$ |
+| $n^n$ | 1 | 10,000,000,000 | $10^{200}$ | $10^{3{,}000}$ | $10^{40{,}000}$ |
+:::
+
+## What does O-Notation imply?
+
+::: {.sm}
+- Remember our earlier examples of run time estimates
+:::
+
+:::: {.columns}
+::: {.column width="48%"}
+::: {.center-h .sm}
+**selection sort [$O(n^2)$]{.hl}**
+:::
+
+::: {.tbl-seeblau .est}
+| computer | thousand | million | billion |
+|:---|:---:|:---:|:---:|
+| home | instant | 2.8 hours | 317 years |
+| super | instant | 1 second | 1.6 weeks |
+:::
+:::
+
+::: {.column width="48%"}
+::: {.center-h .sm}
+**mergesort [$O(n \log n)$]{.hl}**
+:::
+
+::: {.tbl-seeblau .est}
+| computer | thousand | million | billion |
+|:---|:---:|:---:|:---:|
+| home | instant | 0.2 sec | 5 min |
+| super | instant | instant | instant |
+:::
+:::
+::::
+
+::: {.refresh}
+Using your laptop for an $O(n^2)$ algorithm will be unfeasible for $n$ above a few million
+:::
+
+## Common use of O-Notation {.fit1}
+
+::: {.sm}
+O-notation is a language to describe **upper bounds** on complexity
+:::
+
+:::: {.columns}
+::: {.column width="66%"}
+::: {.sm}
+- The complexity of BFS is $O(|V|+|E|)$ because the runtime of BFS grows with $|V|+2|E|$
+- Mergesort is much better than selection sort because mergesort's complexity is $O(n \log n)$ and selection sort's complexity is $O(n^2)$
+- Inverting matrices with the method we learn in high school is $O(n^3)$
+- Testing if a number $k$ is prime with a brute-force algorithm (dividing by all numbers up to $k-1$) is $O(k)$
+- Finding a Hamiltonian path in a graph with a brute-force algorithm (explore all paths) is $O(|V|!)$
+:::
+:::
+
+::: {.column width="34%"}
+![](figures/08-hamiltonian.svg){width="100%"}
+
+::: {.center-h .xs}
+A Hamiltonian path visits every vertex exactly once
+:::
+:::
+::::
+
+## The largest clique problem {.fit1}
+
+:::: {.columns}
+::: {.column width="64%"}
+::: {.sm}
+- A **clique** is a group of vertices in which every pair is connected
+- **Brute force:** trying all $2^{|V|}$ groups is $O(2^{|V|} \cdot |V|^2)$
+- **Leave out hopeless candidates:** a member of a clique of size $k$ needs at least $k-1$ friends
+- **Grow groups step by step:** start with one user and add only users who are friends with all members so far
+- **Accept a good answer:** a greedy algorithm is fast but can miss the largest clique
+- The best known exact algorithms are about $O(1.2^{|V|})$. Is that fast enough?
+:::
+:::
+
+::: {.column width="36%"}
+::: {.center-h style="margin-top:1.2em"}
+![](figures/08-clique.svg){height="9.6em"}
+:::
+:::
+::::
+
+## The largest clique problem is intractable {.fit1}
+
+:::: {.columns}
+::: {.column width="50%"}
+::: {.center-h .sm}
+Running time at a billion steps per second
+:::
+
+::: {.tbl-grid .rt-tbl}
+| $|V|$ | $2^{|V|}$ steps | $1.2^{|V|}$ steps |
+|:---:|:---:|:---:|
+| 20 | instant | instant |
+| 60 | 37 years | instant |
+| 100 | $4 \times 10^{13}$ years | 0.1 seconds |
+| 200 | $5 \times 10^{43}$ years | 79 days |
+| 300 | $6 \times 10^{73}$ years | 18 million years |
+:::
+:::
+
+::: {.column width="50%"}
+::: {.sm}
+- $1.2^{|V|}$ is far better than $2^{|V|}$, but it is still exponential, because every 4 more users double the time
+- A problem is **intractable** if all known algorithms for it need more than polynomial time, so they are useless beyond small inputs
+- No polynomial algorithm is known for the largest clique problem
+- Next session: complexity classes, which group problems by how hard they are
+:::
+:::
+::::
+
+## Why does this matter? Practical Python examples
+
+:::: {.columns}
+::: {.column width="55%"}
+![](figures/08-python-examples-notebook.png){width="100%"}
+:::
+
+::: {.column width="45%"}
+::: {.sm}
+- **Three ways to find duplicates:** comparing every pair, sorting, or one pass with a hash set
+- **Reading the exponent off a plot:** the slope on a log-log plot predicts seconds, hours or centuries on large data
+- **The same code, three running times:** best, average and worst case of a linear search
+:::
+:::
+::::
+
+::: {.source style="text-align:center"}
+<https://github.com/dgarcia-eu/ICSS/blob/main/PythonExamples/Examples08-TimeComplexity.ipynb>
+:::
+
+## Summary
+
+- **Time complexity** counts basic steps as a function of the input size $n$
+- **Runtime analysis** adds up the time units of instructions, loops and calls
+- The **best**, **average** and **worst case** of one algorithm can differ
+- **O-notation** keeps the dominant term and describes an upper bound
+- Selection sort is $O(n^2)$, mergesort $O(n \log n)$ and BFS $O(|V| + |E|)$
+- The growth rate decides what is feasible on large data
+
+**Next session:** Theoretical Computer Science
