@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 360" width="520" height="360" font-family="Arial, Helvetica, sans-serif">
+  <line x1="237.4" y1="56.6" x2="157.6" y2="115.4" stroke="#111" stroke-width="1.6"/>
+  <line x1="282.6" y1="56.6" x2="362.4" y2="115.4" stroke="#111" stroke-width="1.6"/>
+  <line x1="119.3" y1="155.2" x2="88.2" y2="200.8" stroke="#111" stroke-width="1.6"/>
+  <line x1="150.7" y1="155.2" x2="181.8" y2="200.8" stroke="#111" stroke-width="1.6"/>
+  <line x1="369.3" y1="155.2" x2="338.2" y2="200.8" stroke="#111" stroke-width="1.6"/>
+  <line x1="400.7" y1="155.2" x2="431.8" y2="200.8" stroke="#111" stroke-width="1.6"/>
+  <line x1="63.5" y1="250.5" x2="50.3" y2="289.5" stroke="#111" stroke-width="1.6"/>
+  <circle cx="260.0" cy="40" r="28" fill="#fff" stroke="#111" stroke-width="1.6"/>
+  <text x="260.0" y="48.6" text-anchor="middle" font-size="24" fill="#111" font-weight="normal" font-style="normal">7</text>
+  <circle cx="135.0" cy="132" r="28" fill="#fff" stroke="#111" stroke-width="1.6"/>
+  <text x="135.0" y="140.6" text-anchor="middle" font-size="24" fill="#111" font-weight="normal" font-style="normal">4</text>
+  <circle cx="385.0" cy="132" r="28" fill="#fff" stroke="#111" stroke-width="1.6"/>
+  <text x="385.0" y="140.6" text-anchor="middle" font-size="24" fill="#111" font-weight="normal" font-style="normal">5</text>
+  <circle cx="72.5" cy="224" r="28" fill="#fff" stroke="#111" stroke-width="1.6"/>
+  <text x="72.5" y="232.6" text-anchor="middle" font-size="24" fill="#111" font-weight="normal" font-style="normal">8</text>
+  <circle cx="197.5" cy="224" r="28" fill="#fff" stroke="#111" stroke-width="1.6"/>
+  <text x="197.5" y="232.6" text-anchor="middle" font-size="24" fill="#111" font-weight="normal" font-style="normal">3</text>
+  <circle cx="322.5" cy="224" r="28" fill="#fff" stroke="#111" stroke-width="1.6"/>
+  <text x="322.5" y="232.6" text-anchor="middle" font-size="24" fill="#111" font-weight="normal" font-style="normal">2</text>
+  <circle cx="447.5" cy="224" r="28" fill="#fff" stroke="#111" stroke-width="1.6"/>
+  <text x="447.5" y="232.6" text-anchor="middle" font-size="24" fill="#111" font-weight="normal" font-style="normal">6</text>
+  <circle cx="41.2" cy="316" r="28" fill="#fff" stroke="#111" stroke-width="1.6"/>
+  <text x="41.2" y="324.6" text-anchor="middle" font-size="24" fill="#111" font-weight="normal" font-style="normal">1</text>
+</svg>

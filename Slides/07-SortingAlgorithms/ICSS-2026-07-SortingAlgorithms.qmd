@@ -1,0 +1,2289 @@
+---
+title: "<span class='course'>Introduction to Computing for the Social Sciences</span><br><span class='session'>Session 7 &ndash; Sorting Algorithms</span>"
+author: "David Garcia<br><span class='semester'>Winter Semester 2026-2027</span>"
+format:
+  revealjs:
+    theme: [default, ../theme/unikn.scss]
+    width: 1280
+    height: 720
+    margin: 0.06
+    center: false
+    slide-number: c
+    show-slide-number: all
+    progress: true
+    controls: true
+    history: true
+    logo: ../theme/unikn-logo.png
+    footer: "<span class='fbar-left'>Session 07</span><span class='fbar-mid'>Introduction to Computing for the Social Sciences</span><span class='fbar-right'>Winter Semester 2026-2027</span>"
+    highlight-style: github
+    link-external-newwindow: true
+    fig-align: left
+---
+
+## Course Outline
+
+:::: {.columns}
+::: {.column width="50%"}
+::: {.sm}
+- *Session 1: Introduction*
+- *Session 2: Information Coding*
+- *Session 3: Data Structures*
+- *Session 4: Software*
+- *Session 5: Algorithms*
+- *Session 6: Recursion*
+- **Session 7: Sorting Algorithms**
+:::
+:::
+
+::: {.column width="50%"}
+::: {.sm}
+- Session 8: Time Complexity
+- Session 9: Theoretical Computer Science
+- Session 10: Databases
+- Session 11: Machine Learning
+- Session 12: Parallel Programming
+- Session 13: Social Science Applications
+- Session 14: Exam Review
+:::
+:::
+::::
+
+## Outline
+
+::: {.outline}
+1. Sorting
+2. Iterative sorting: Selection sort
+3. Divide and Conquer: Mergesort and Quicksort
+4. Data structures for sorting: Heapsort
+:::
+
+
+<!-- MOTIVATION:M07-A:BEGIN -->
+## Sorted by date, then by user, and the model is wrong {.fit1}
+
+::: {.motivation}
+[Motivating example]{.label}
+How much does the daily activity of a social media user depend on the day before?
+
+1. You sort the table of 200 users by **date**.
+2. You sort it by **user**, so that the rows of each user are together.
+3. You fit an **autoregressive model** on the rows of each user.
+
+If the sort of step 2 is not stable, the days of each user come back shuffled.
+:::
+
+:::: {.figures}
+::: {.fq}
+[0.80]{.big}[true effect of the day before]{.cap}
+:::
+::: {.fq}
+[0.32]{.big}[estimate with selection sort]{.cap}
+:::
+::: {.fq}
+[0.81]{.big}[estimate with a stable sort]{.cap}
+:::
+::::
+
+[Both sorts put the users in order. Which property keeps the dates in order too?]{.ask}
+<!-- MOTIVATION:M07-A:END -->
+
+<!-- MOTIVATION:M07-B:BEGIN -->
+## Two seconds, or fourteen hours
+
+::: {.motivation}
+[Motivating example]{.label}
+You have to sort a million social media **posts** by their timestamp.
+**Selection sort** compares every post against every other, i.e. about
+**5 × 10¹¹** comparisons. **Mergesort** halves the problem repeatedly and needs
+about **2 × 10⁷**. At ten million comparisons a second, that is the difference
+between **fourteen hours** and **two seconds**.
+:::
+
+:::: {.figures}
+::: {.fq}
+[5 × 10¹¹]{.big}[comparisons, selection sort]{.cap}
+:::
+::: {.fq}
+[2 × 10⁷]{.big}[comparisons, mergesort]{.cap}
+:::
+::: {.fq}
+[25,000×]{.big}[fewer, same result]{.cap}
+:::
+::::
+
+[Both are correct. What in the *structure* of one procedure makes it so slow at scale?]{.ask}
+<!-- MOTIVATION:M07-B:END -->
+
+## Why do we sort?
+
+::: {.sm}
+- **We sort more often than we think.** Rankings, timelines and most tables we show or analyze are sorted first
+- **Finding duplicates.** After sorting, equal items are next to each other, so one pass over the list finds them
+- **Searching.** Looking up a code in a codebook of 6,000 entries takes up to 6,000 comparisons, but only 13 with binary search if the codebook is sorted
+- **Sorting has a cost.** With one lookup it is wasted effort, and with millions of lookups it is what makes the job possible
+- **Comparing sets.** Two sorted lists can be compared item by item
+- **Noticing data issues.** Impossible values and outliers gather at the two ends of a sorted column
+:::
+
+## Why do we sort? Comparing sets
+
+::: {.center-h .sm}
+**Are the number sets different?**
+:::
+
+::: {.imgrow .middle}
+![](figures/tiles-setA-scattered.jpg){height="11em"}
+![](figures/tiles-setB-scattered.jpg){height="11em"}
+:::
+
+## Why do we sort? Comparing sets
+
+::: {.center-h .sm}
+**Are the number sets different?**
+:::
+
+::: {.imgrow .middle}
+![](figures/tiles-setA-sorted.png){height="13em"}
+![](figures/tiles-setB-sorted.png){height="13em"}
+:::
+
+## The sorting problem
+
+::: {.sm}
+- We operate on:
+  - a set of objects $U$
+  - a set of keys $S$ with a linear order relation $\leq$
+  - a sorting function $s: U \rightarrow S$ that maps every object to its key
+- We search for a permutation $i_1 \dots i_n$ of the indices of the objects in $U$ such that:
+:::
+
+::: {.center-h}
+$$\forall\, 1 \leq k \leq n-1: \; s(u_{i_k}) \leq s(u_{i_{k+1}})$$
+:::
+
+::: {.example .sm}
+**Example:** three objects with the keys $s(u_1) = 7$, $s(u_2) = 2$ and $s(u_3) = 5$
+
+The permutation $2, 3, 1$ sorts them, because $s(u_2) \leq s(u_3) \leq s(u_1)$
+:::
+
+## Stable vs. unstable sorting
+
+:::: {.columns}
+::: {.column width="70%"}
+- Different objects can have the same key value used for sorting, e.g., all the posts of one user
+- A sorting algorithm is **stable** if it does not change the sequence in which objects with the same key appear. Otherwise it is **unstable**
+- Objects with the same value for a sorting function $s_1$ can have different values for another function $s_2$
+- Stable sorting according to $s_1$ does not change the order of these objects by $s_2$
+:::
+
+::: {.column width="30%"}
+![](figures/07-stable-unstable.svg){height="13em"}
+:::
+::::
+
+## Example: stable and unstable sorting by user
+
+:::: {.columns}
+::: {.column width="33%"}
+::: {.center-h}
+**Input, sorted by date**
+:::
+
+::: {.tbl-grid}
+| User | Date |
+|:---|:---|
+| [ana]{.hl} | [1 March]{.hl} |
+| ben | 1 March |
+| [ana]{.hl} | [2 March]{.hl} |
+| ben | 2 March |
+| [ana]{.hl} | [3 March]{.hl} |
+| ben | 3 March |
+:::
+:::
+
+::: {.column width="33%"}
+::: {.center-h}
+**Stable sort by user**
+:::
+
+::: {.tbl-grid}
+| User | Date |
+|:---|:---|
+| [ana]{.hl} | [1 March]{.hl} |
+| [ana]{.hl} | [2 March]{.hl} |
+| [ana]{.hl} | [3 March]{.hl} |
+| ben | 1 March |
+| ben | 2 March |
+| ben | 3 March |
+:::
+:::
+
+::: {.column width="33%"}
+::: {.center-h}
+**Unstable sort by user**
+:::
+
+::: {.tbl-grid}
+| User | Date |
+|:---|:---|
+| [ana]{.hl} | [1 March]{.hl} |
+| [ana]{.hl} | [2 March]{.hl} |
+| [ana]{.hl} | [3 March]{.hl} |
+| ben | [2 March]{.hl-orange} |
+| ben | [1 March]{.hl-orange} |
+| ben | 3 March |
+:::
+:::
+::::
+
+::: {.sm}
+Both results are sorted by user, but only the stable one keeps the dates of each user in the order of the input. The unstable result is what selection sort gives.
+:::
+
+## Iterative Sorting: Repeated Minimum Search
+
+::: {}
+**Sorting through selection as fundamental principle**
+
+- Intuitive strategy: find the minimum of a set, move it to the front and apply the same logic to the remaining set
+- Algorithmic strategy (**repeated minimum search**):
+  - split the list into a sorted part $L$ on the left and an unsorted part $R$ on the right
+  - at the start $L = \emptyset$ and $R$ is the entire list
+  - find the minimum in $R$ and append it to $L$
+  - stop if $\text{length}(R) = 1$
+:::
+
+## [Sorting algorithm 1]{.pretitle} Repeated minimum search
+
+::: {.codewrap style="font-size:1.12em"}
+<pre class="pseudocode" style="width:74%"><b>Procedure</b> REPEATED-MINIMUM-SEARCH(<i>A</i>, <i>n</i>)
+<i>Inputs:</i>
+      <i>A</i>: a list
+      <i>n</i>: the number of elements in <i>A</i>
+<i>Result:</i> the elements of <i>A</i> are sorted into nondecreasing order
+<b>For</b> <i>i</i> = 1 to <i>n</i> - 1:
+      <i>m</i> &larr; <i>i</i>
+      <b>For</b> <i>j</i> = <i>i</i> + 1 to <i>n</i>:
+            <b>If</b> <i>A</i>[<i>j</i>] &lt; <i>A</i>[<i>m</i>]
+                  <b>then</b> <i>m</i> &larr; <i>j</i>
+      <i>x</i> &larr; <i>A</i>[<i>m</i>]
+      remove the element at position <i>m</i> from <i>A</i>
+      insert <i>x</i> into <i>A</i> at position <i>i</i></pre>
+:::
+
+## Example: Repeated minimum search
+
+::: {.center-h}
+![](figures/07-repeated-minimum.svg){height="15.6em"}
+:::
+
+## [Sorting algorithm 2]{.pretitle} Selection sort
+
+::: {.codewrap style="font-size:1.22em"}
+<pre class="pseudocode" style="width:92%"><b>Procedure</b> SELECTION-SORT(<i>A</i>, <i>n</i>)
+<i>Inputs:</i>
+      <i>A</i>: an array
+      <i>n</i>: the number of elements in <i>A</i> to sort
+<i>Result:</i> the elements of <i>A</i> are sorted into nondecreasing order
+<b>For</b> <i>i</i> = 1 to <i>n</i> - 1:
+<span class="cc">      <i>smallest</i> &larr; <i>i</i></span># find the smallest in <i>R</i>
+      <b>For</b> <i>j</i> = <i>i</i> + 1 to <i>n</i>:
+            <b>If</b> <i>A</i>[<i>j</i>] &lt; <i>A</i>[<i>smallest</i>]
+                  <b>then</b> <i>smallest</i> &larr; <i>j</i>
+<span class="cc">      swap <i>A</i>[<i>i</i>] with <i>A</i>[<i>smallest</i>]</span># swap it to be the last of <i>L</i></pre>
+:::
+
+::: {.source}
+From *Algorithms Unlocked*. Thomas Cormen, 2013, pp. 32&ndash;34
+:::
+
+<!-- SELECTION-TRACE:BEGIN -->
+## Example: Selection sort
+
+::: {.sm}
+**Round 1: the inner loop finds the smallest element of R, which is 1**
+:::
+
+:::: {.columns}
+::: {.column width="52%"}
+::: {.codewrap style="font-size:0.95em"}
+<pre class="pseudocode" style="width:100%;box-sizing:border-box"><b>Procedure</b> SELECTION-SORT(<i>A</i>, <i>n</i>)
+<i>Inputs:</i>
+      <i>A</i>: an array
+      <i>n</i>: the number of elements in <i>A</i> to sort
+<i>Result:</i> the elements of <i>A</i> are sorted
+into nondecreasing order
+<b>For</b> <i>i</i> = 1 to <i>n</i> - 1:
+<span class="hl">      <i>smallest</i> &larr; <i>i</i></span>
+<span class="hl">      <b>For</b> <i>j</i> = <i>i</i> + 1 to <i>n</i>:</span>
+<span class="hl">            <b>If</b> <i>A</i>[<i>j</i>] &lt; <i>A</i>[<i>smallest</i>]</span>
+<span class="hl">                  <b>then</b> <i>smallest</i> &larr; <i>j</i></span>
+      swap <i>A</i>[<i>i</i>] with <i>A</i>[<i>smallest</i>]</pre>
+:::
+:::
+
+::: {.column width="48%"}
+![](figures/07-selection-trace-01.svg){height="13.3em"}
+:::
+::::
+
+## Example: Selection sort
+
+::: {.sm}
+**Round 1: 1 is swapped with 3, the first element of R, and is now the last of L**
+:::
+
+:::: {.columns}
+::: {.column width="52%"}
+::: {.codewrap style="font-size:0.95em"}
+<pre class="pseudocode" style="width:100%;box-sizing:border-box"><b>Procedure</b> SELECTION-SORT(<i>A</i>, <i>n</i>)
+<i>Inputs:</i>
+      <i>A</i>: an array
+      <i>n</i>: the number of elements in <i>A</i> to sort
+<i>Result:</i> the elements of <i>A</i> are sorted
+into nondecreasing order
+<b>For</b> <i>i</i> = 1 to <i>n</i> - 1:
+      <i>smallest</i> &larr; <i>i</i>
+      <b>For</b> <i>j</i> = <i>i</i> + 1 to <i>n</i>:
+            <b>If</b> <i>A</i>[<i>j</i>] &lt; <i>A</i>[<i>smallest</i>]
+                  <b>then</b> <i>smallest</i> &larr; <i>j</i>
+<span class="hl">      swap <i>A</i>[<i>i</i>] with <i>A</i>[<i>smallest</i>]</span></pre>
+:::
+:::
+
+::: {.column width="48%"}
+![](figures/07-selection-trace-02.svg){height="13.3em"}
+:::
+::::
+
+## Example: Selection sort
+
+::: {.sm}
+**Round 2: the inner loop finds the smallest element of R, which is 2**
+:::
+
+:::: {.columns}
+::: {.column width="52%"}
+::: {.codewrap style="font-size:0.95em"}
+<pre class="pseudocode" style="width:100%;box-sizing:border-box"><b>Procedure</b> SELECTION-SORT(<i>A</i>, <i>n</i>)
+<i>Inputs:</i>
+      <i>A</i>: an array
+      <i>n</i>: the number of elements in <i>A</i> to sort
+<i>Result:</i> the elements of <i>A</i> are sorted
+into nondecreasing order
+<b>For</b> <i>i</i> = 1 to <i>n</i> - 1:
+<span class="hl">      <i>smallest</i> &larr; <i>i</i></span>
+<span class="hl">      <b>For</b> <i>j</i> = <i>i</i> + 1 to <i>n</i>:</span>
+<span class="hl">            <b>If</b> <i>A</i>[<i>j</i>] &lt; <i>A</i>[<i>smallest</i>]</span>
+<span class="hl">                  <b>then</b> <i>smallest</i> &larr; <i>j</i></span>
+      swap <i>A</i>[<i>i</i>] with <i>A</i>[<i>smallest</i>]</pre>
+:::
+:::
+
+::: {.column width="48%"}
+![](figures/07-selection-trace-03.svg){height="13.3em"}
+:::
+::::
+
+## Example: Selection sort
+
+::: {.sm}
+**Round 2: 2 is swapped with 6, the first element of R, and is now the last of L**
+:::
+
+:::: {.columns}
+::: {.column width="52%"}
+::: {.codewrap style="font-size:0.95em"}
+<pre class="pseudocode" style="width:100%;box-sizing:border-box"><b>Procedure</b> SELECTION-SORT(<i>A</i>, <i>n</i>)
+<i>Inputs:</i>
+      <i>A</i>: an array
+      <i>n</i>: the number of elements in <i>A</i> to sort
+<i>Result:</i> the elements of <i>A</i> are sorted
+into nondecreasing order
+<b>For</b> <i>i</i> = 1 to <i>n</i> - 1:
+      <i>smallest</i> &larr; <i>i</i>
+      <b>For</b> <i>j</i> = <i>i</i> + 1 to <i>n</i>:
+            <b>If</b> <i>A</i>[<i>j</i>] &lt; <i>A</i>[<i>smallest</i>]
+                  <b>then</b> <i>smallest</i> &larr; <i>j</i>
+<span class="hl">      swap <i>A</i>[<i>i</i>] with <i>A</i>[<i>smallest</i>]</span></pre>
+:::
+:::
+
+::: {.column width="48%"}
+![](figures/07-selection-trace-04.svg){height="13.3em"}
+:::
+::::
+
+## Example: Selection sort
+
+::: {.sm}
+**Round 3: the inner loop finds the smallest element of R, which is 3**
+:::
+
+:::: {.columns}
+::: {.column width="52%"}
+::: {.codewrap style="font-size:0.95em"}
+<pre class="pseudocode" style="width:100%;box-sizing:border-box"><b>Procedure</b> SELECTION-SORT(<i>A</i>, <i>n</i>)
+<i>Inputs:</i>
+      <i>A</i>: an array
+      <i>n</i>: the number of elements in <i>A</i> to sort
+<i>Result:</i> the elements of <i>A</i> are sorted
+into nondecreasing order
+<b>For</b> <i>i</i> = 1 to <i>n</i> - 1:
+<span class="hl">      <i>smallest</i> &larr; <i>i</i></span>
+<span class="hl">      <b>For</b> <i>j</i> = <i>i</i> + 1 to <i>n</i>:</span>
+<span class="hl">            <b>If</b> <i>A</i>[<i>j</i>] &lt; <i>A</i>[<i>smallest</i>]</span>
+<span class="hl">                  <b>then</b> <i>smallest</i> &larr; <i>j</i></span>
+      swap <i>A</i>[<i>i</i>] with <i>A</i>[<i>smallest</i>]</pre>
+:::
+:::
+
+::: {.column width="48%"}
+![](figures/07-selection-trace-05.svg){height="13.3em"}
+:::
+::::
+
+## Example: Selection sort
+
+::: {.sm}
+**Round 3: 3 is swapped with 8, the first element of R, and is now the last of L**
+:::
+
+:::: {.columns}
+::: {.column width="52%"}
+::: {.codewrap style="font-size:0.95em"}
+<pre class="pseudocode" style="width:100%;box-sizing:border-box"><b>Procedure</b> SELECTION-SORT(<i>A</i>, <i>n</i>)
+<i>Inputs:</i>
+      <i>A</i>: an array
+      <i>n</i>: the number of elements in <i>A</i> to sort
+<i>Result:</i> the elements of <i>A</i> are sorted
+into nondecreasing order
+<b>For</b> <i>i</i> = 1 to <i>n</i> - 1:
+      <i>smallest</i> &larr; <i>i</i>
+      <b>For</b> <i>j</i> = <i>i</i> + 1 to <i>n</i>:
+            <b>If</b> <i>A</i>[<i>j</i>] &lt; <i>A</i>[<i>smallest</i>]
+                  <b>then</b> <i>smallest</i> &larr; <i>j</i>
+<span class="hl">      swap <i>A</i>[<i>i</i>] with <i>A</i>[<i>smallest</i>]</span></pre>
+:::
+:::
+
+::: {.column width="48%"}
+![](figures/07-selection-trace-06.svg){height="13.3em"}
+:::
+::::
+
+## Example: Selection sort
+
+::: {.sm}
+**Round 4: the inner loop finds the smallest element of R, which is 4**
+:::
+
+:::: {.columns}
+::: {.column width="52%"}
+::: {.codewrap style="font-size:0.95em"}
+<pre class="pseudocode" style="width:100%;box-sizing:border-box"><b>Procedure</b> SELECTION-SORT(<i>A</i>, <i>n</i>)
+<i>Inputs:</i>
+      <i>A</i>: an array
+      <i>n</i>: the number of elements in <i>A</i> to sort
+<i>Result:</i> the elements of <i>A</i> are sorted
+into nondecreasing order
+<b>For</b> <i>i</i> = 1 to <i>n</i> - 1:
+<span class="hl">      <i>smallest</i> &larr; <i>i</i></span>
+<span class="hl">      <b>For</b> <i>j</i> = <i>i</i> + 1 to <i>n</i>:</span>
+<span class="hl">            <b>If</b> <i>A</i>[<i>j</i>] &lt; <i>A</i>[<i>smallest</i>]</span>
+<span class="hl">                  <b>then</b> <i>smallest</i> &larr; <i>j</i></span>
+      swap <i>A</i>[<i>i</i>] with <i>A</i>[<i>smallest</i>]</pre>
+:::
+:::
+
+::: {.column width="48%"}
+![](figures/07-selection-trace-07.svg){height="13.3em"}
+:::
+::::
+
+## Example: Selection sort
+
+::: {.sm}
+**Round 4: 4 is already the first element of R, so the swap changes nothing**
+:::
+
+:::: {.columns}
+::: {.column width="52%"}
+::: {.codewrap style="font-size:0.95em"}
+<pre class="pseudocode" style="width:100%;box-sizing:border-box"><b>Procedure</b> SELECTION-SORT(<i>A</i>, <i>n</i>)
+<i>Inputs:</i>
+      <i>A</i>: an array
+      <i>n</i>: the number of elements in <i>A</i> to sort
+<i>Result:</i> the elements of <i>A</i> are sorted
+into nondecreasing order
+<b>For</b> <i>i</i> = 1 to <i>n</i> - 1:
+      <i>smallest</i> &larr; <i>i</i>
+      <b>For</b> <i>j</i> = <i>i</i> + 1 to <i>n</i>:
+            <b>If</b> <i>A</i>[<i>j</i>] &lt; <i>A</i>[<i>smallest</i>]
+                  <b>then</b> <i>smallest</i> &larr; <i>j</i>
+<span class="hl">      swap <i>A</i>[<i>i</i>] with <i>A</i>[<i>smallest</i>]</span></pre>
+:::
+:::
+
+::: {.column width="48%"}
+![](figures/07-selection-trace-08.svg){height="13.3em"}
+:::
+::::
+
+## Example: Selection sort
+
+::: {.sm}
+**Round 5: the inner loop finds the smallest element of R, which is 6**
+:::
+
+:::: {.columns}
+::: {.column width="52%"}
+::: {.codewrap style="font-size:0.95em"}
+<pre class="pseudocode" style="width:100%;box-sizing:border-box"><b>Procedure</b> SELECTION-SORT(<i>A</i>, <i>n</i>)
+<i>Inputs:</i>
+      <i>A</i>: an array
+      <i>n</i>: the number of elements in <i>A</i> to sort
+<i>Result:</i> the elements of <i>A</i> are sorted
+into nondecreasing order
+<b>For</b> <i>i</i> = 1 to <i>n</i> - 1:
+<span class="hl">      <i>smallest</i> &larr; <i>i</i></span>
+<span class="hl">      <b>For</b> <i>j</i> = <i>i</i> + 1 to <i>n</i>:</span>
+<span class="hl">            <b>If</b> <i>A</i>[<i>j</i>] &lt; <i>A</i>[<i>smallest</i>]</span>
+<span class="hl">                  <b>then</b> <i>smallest</i> &larr; <i>j</i></span>
+      swap <i>A</i>[<i>i</i>] with <i>A</i>[<i>smallest</i>]</pre>
+:::
+:::
+
+::: {.column width="48%"}
+![](figures/07-selection-trace-09.svg){height="13.3em"}
+:::
+::::
+
+## Example: Selection sort
+
+::: {.sm}
+**Round 5: 6 is swapped with 8, the first element of R, and is now the last of L**
+:::
+
+:::: {.columns}
+::: {.column width="52%"}
+::: {.codewrap style="font-size:0.95em"}
+<pre class="pseudocode" style="width:100%;box-sizing:border-box"><b>Procedure</b> SELECTION-SORT(<i>A</i>, <i>n</i>)
+<i>Inputs:</i>
+      <i>A</i>: an array
+      <i>n</i>: the number of elements in <i>A</i> to sort
+<i>Result:</i> the elements of <i>A</i> are sorted
+into nondecreasing order
+<b>For</b> <i>i</i> = 1 to <i>n</i> - 1:
+      <i>smallest</i> &larr; <i>i</i>
+      <b>For</b> <i>j</i> = <i>i</i> + 1 to <i>n</i>:
+            <b>If</b> <i>A</i>[<i>j</i>] &lt; <i>A</i>[<i>smallest</i>]
+                  <b>then</b> <i>smallest</i> &larr; <i>j</i>
+<span class="hl">      swap <i>A</i>[<i>i</i>] with <i>A</i>[<i>smallest</i>]</span></pre>
+:::
+:::
+
+::: {.column width="48%"}
+![](figures/07-selection-trace-10.svg){height="13.3em"}
+:::
+::::
+
+## Example: Selection sort
+
+::: {.sm}
+**Round 6: the inner loop finds the smallest element of R, which is 7**
+:::
+
+:::: {.columns}
+::: {.column width="52%"}
+::: {.codewrap style="font-size:0.95em"}
+<pre class="pseudocode" style="width:100%;box-sizing:border-box"><b>Procedure</b> SELECTION-SORT(<i>A</i>, <i>n</i>)
+<i>Inputs:</i>
+      <i>A</i>: an array
+      <i>n</i>: the number of elements in <i>A</i> to sort
+<i>Result:</i> the elements of <i>A</i> are sorted
+into nondecreasing order
+<b>For</b> <i>i</i> = 1 to <i>n</i> - 1:
+<span class="hl">      <i>smallest</i> &larr; <i>i</i></span>
+<span class="hl">      <b>For</b> <i>j</i> = <i>i</i> + 1 to <i>n</i>:</span>
+<span class="hl">            <b>If</b> <i>A</i>[<i>j</i>] &lt; <i>A</i>[<i>smallest</i>]</span>
+<span class="hl">                  <b>then</b> <i>smallest</i> &larr; <i>j</i></span>
+      swap <i>A</i>[<i>i</i>] with <i>A</i>[<i>smallest</i>]</pre>
+:::
+:::
+
+::: {.column width="48%"}
+![](figures/07-selection-trace-11.svg){height="13.3em"}
+:::
+::::
+
+## Example: Selection sort
+
+::: {.sm}
+**Round 6: 7 is swapped with 8. One element is left in R, so the list is sorted**
+:::
+
+:::: {.columns}
+::: {.column width="52%"}
+::: {.codewrap style="font-size:0.95em"}
+<pre class="pseudocode" style="width:100%;box-sizing:border-box"><b>Procedure</b> SELECTION-SORT(<i>A</i>, <i>n</i>)
+<i>Inputs:</i>
+      <i>A</i>: an array
+      <i>n</i>: the number of elements in <i>A</i> to sort
+<i>Result:</i> the elements of <i>A</i> are sorted
+into nondecreasing order
+<b>For</b> <i>i</i> = 1 to <i>n</i> - 1:
+      <i>smallest</i> &larr; <i>i</i>
+      <b>For</b> <i>j</i> = <i>i</i> + 1 to <i>n</i>:
+            <b>If</b> <i>A</i>[<i>j</i>] &lt; <i>A</i>[<i>smallest</i>]
+                  <b>then</b> <i>smallest</i> &larr; <i>j</i>
+<span class="hl">      swap <i>A</i>[<i>i</i>] with <i>A</i>[<i>smallest</i>]</span></pre>
+:::
+:::
+
+::: {.column width="48%"}
+![](figures/07-selection-trace-12.svg){height="13.3em"}
+:::
+::::
+<!-- SELECTION-TRACE:END -->
+
+## Repeated minimum search vs selection sort
+
+::: {}
+**Characteristics of iterative sorting algorithms**
+
+- Both algorithms are **partially correct**, because any element still in $R$ is larger than or equal to any element in $L$, and $L$ is sorted
+- Both algorithms **terminate**, because $R$ shrinks in every step and eventually has length 1
+- Their use depends on the data structure of the list:
+  - repeated minimum search inserts in the middle of the list, so it is better for **linked lists**
+  - selection sort uses swaps, so it is better for **arrays**
+:::
+
+## Repeated minimum search vs selection sort: stability
+
+::: {}
+- Repeated minimum search is **stable**, because in case of ambiguity it takes the first minimum in $R$, which preserves any other ordering
+- Selection sort is **unstable**, because swapping does not necessarily preserve other ordering in $R$
+:::
+
+::: {.center-h}
+![](figures/07-selection-unstable.svg){height="7.4em"}
+:::
+
+::: {.sm .center-h}
+Selection sort on two records with key 2 and one record with key 1
+:::
+
+## Divide and Conquer
+
+::: {.outline .focus}
+1. Sorting
+2. Iterative sorting: Selection sort
+3. [Divide and Conquer: Mergesort and Quicksort]{.current}
+4. Data structures for sorting: Heapsort
+:::
+
+## Divide and Conquer: the principle
+
+:::: {.columns}
+::: {.column width="43%"}
+::: {}
+- Fundamental algorithmic principle inspired by military history: *divide et impera*
+  - separate a problem into separate sub-problems
+  - continue until those sub-problems are solvable
+  - then recombine partial results to full solution
+:::
+:::
+
+::: {.column width="57%"}
+::: {.center-h}
+![](figures/07-divide-and-conquer.svg){height="11.6em"}
+:::
+:::
+::::
+
+## Divide and Conquer is not recursion
+
+::: {}
+**Divide and conquer $\neq$ recursion**
+
+- it is not the same as recursion, i.e., recursive calls of the same function
+- recursion is a natural implementation strategy for algorithms following a divide and conquer approach
+  - by definition, the sub-problems in divide and conquer are self-similar
+  - generate overall solution by combining solutions of sub-problems
+- However, we can also implement a divide and conquer strategy iteratively
+:::
+
+## [Sorting algorithm 3]{.pretitle} Mergesort: the idea
+
+::: {.sm}
+- **Mergesort** first divides the list into equal halves and then combines them in a sorted manner, i.e. it sorts by *merging* (sub-)lists
+- principle:
+  - a list with one element is trivially sorted
+  - merging two sorted lists is simple: compare the first element of each sub-list, append the smaller of the two to the merged list, remove it from its sub-list and continue with the remaining sub-lists
+- algorithmic strategy
+  - repeated division of list until just one element is remaining per list
+  - repeated merging of sorted sub-lists until only one sorted list remains
+:::
+
+## The MERGE operation
+
+::: {.sm}
+- Both lists are sorted, so the smallest element that is left is always at the front of one of them
+- MERGE compares the two front elements and moves the smaller one to the merged list
+:::
+
+::: {.center-h}
+![](figures/07-merge-idea.svg){height="9.4em"}
+:::
+
+## The MERGE procedure
+
+::: {.codewrap style="font-size:0.98em"}
+<pre class="pseudocode" style="width:88%"><b>Procedure</b> MERGE(<i>A</i>, <i>p</i>, <i>q</i>, <i>r</i>)
+<i>Inputs:</i>
+      <i>A</i>: an array
+      <i>p</i>, <i>q</i>, <i>r</i>: indices such that <i>A</i>[<i>p</i>..<i>q</i>] and <i>A</i>[<i>q</i>+1..<i>r</i>] are sorted
+<i>Result:</i> <i>A</i>[<i>p</i>..<i>r</i>] contains the elements of both subarrays, sorted
+<i>n</i><sub>1</sub> &larr; <i>q</i> - <i>p</i> + 1; <i>n</i><sub>2</sub> &larr; <i>r</i> - <i>q</i>
+<i>B</i>[1..<i>n</i><sub>1</sub>] &larr; copy of <i>A</i>[<i>p</i>..<i>q</i>]; <i>C</i>[1..<i>n</i><sub>2</sub>] &larr; copy of <i>A</i>[<i>q</i>+1..<i>r</i>]
+<i>B</i>[<i>n</i><sub>1</sub> + 1] &larr; &infin;; <i>C</i>[<i>n</i><sub>2</sub> + 1] &larr; &infin;        # sentinels, never copied
+<i>i</i> &larr; 1; <i>j</i> &larr; 1
+<b>For</b> <i>k</i> = <i>p</i> to <i>r</i>:
+      <b>If</b> <i>B</i>[<i>i</i>] &le; <i>C</i>[<i>j</i>]
+            <b>then</b> <i>A</i>[<i>k</i>] &larr; <i>B</i>[<i>i</i>]
+                      <i>i</i> &larr; <i>i</i> + 1
+            <b>else</b> <i>A</i>[<i>k</i>] &larr; <i>C</i>[<i>j</i>]
+                    <i>j</i> &larr; <i>j</i> + 1</pre>
+:::
+
+<!-- MERGE-TRACE:BEGIN -->
+## Example: MERGE on two sorted lists
+
+::: {.sm}
+**MERGE copies the two sorted halves of $A$ into $B$ and $C$ and adds the sentinels**
+:::
+
+:::: {.columns}
+::: {.column width="54%"}
+::: {.codewrap style="font-size:0.97em"}
+<pre class="pseudocode" style="width:100%;box-sizing:border-box"><b>Procedure</b> MERGE(<i>A</i>, <i>p</i>, <i>q</i>, <i>r</i>)
+<span class="hl"><i>n</i><sub>1</sub> &larr; <i>q</i> - <i>p</i> + 1; <i>n</i><sub>2</sub> &larr; <i>r</i> - <i>q</i></span>
+<span class="hl"><i>B</i>[1..<i>n</i><sub>1</sub>] &larr; copy of <i>A</i>[<i>p</i>..<i>q</i>]; <i>C</i>[1..<i>n</i><sub>2</sub>] &larr; copy of <i>A</i>[<i>q</i>+1..<i>r</i>]</span>
+<span class="hl"><i>B</i>[<i>n</i><sub>1</sub> + 1] &larr; &infin;; <i>C</i>[<i>n</i><sub>2</sub> + 1] &larr; &infin;        # sentinels</span>
+<span class="hl"><i>i</i> &larr; 1; <i>j</i> &larr; 1</span>
+<b>For</b> <i>k</i> = <i>p</i> to <i>r</i>:
+      <b>If</b> <i>B</i>[<i>i</i>] &le; <i>C</i>[<i>j</i>]
+            <b>then</b> <i>A</i>[<i>k</i>] &larr; <i>B</i>[<i>i</i>]
+                      <i>i</i> &larr; <i>i</i> + 1
+            <b>else</b> <i>A</i>[<i>k</i>] &larr; <i>C</i>[<i>j</i>]
+                    <i>j</i> &larr; <i>j</i> + 1</pre>
+:::
+:::
+
+::: {.column width="46%"}
+![](figures/07-merge-step-0.svg){height="11.4em"}
+:::
+::::
+
+## Example: MERGE on two sorted lists
+
+::: {.sm}
+**$k = 1$: $B[1] = 2 > C[1] = 1$, so 1 is copied to $A[1]$ and $j$ advances**
+:::
+
+:::: {.columns}
+::: {.column width="54%"}
+::: {.codewrap style="font-size:0.97em"}
+<pre class="pseudocode" style="width:100%;box-sizing:border-box"><b>Procedure</b> MERGE(<i>A</i>, <i>p</i>, <i>q</i>, <i>r</i>)
+<i>n</i><sub>1</sub> &larr; <i>q</i> - <i>p</i> + 1; <i>n</i><sub>2</sub> &larr; <i>r</i> - <i>q</i>
+<i>B</i>[1..<i>n</i><sub>1</sub>] &larr; copy of <i>A</i>[<i>p</i>..<i>q</i>]; <i>C</i>[1..<i>n</i><sub>2</sub>] &larr; copy of <i>A</i>[<i>q</i>+1..<i>r</i>]
+<i>B</i>[<i>n</i><sub>1</sub> + 1] &larr; &infin;; <i>C</i>[<i>n</i><sub>2</sub> + 1] &larr; &infin;        # sentinels
+<i>i</i> &larr; 1; <i>j</i> &larr; 1
+<span class="hl"><b>For</b> <i>k</i> = <i>p</i> to <i>r</i>:</span>
+<span class="hl">      <b>If</b> <i>B</i>[<i>i</i>] &le; <i>C</i>[<i>j</i>]</span>
+            <b>then</b> <i>A</i>[<i>k</i>] &larr; <i>B</i>[<i>i</i>]
+                      <i>i</i> &larr; <i>i</i> + 1
+<span class="hl">            <b>else</b> <i>A</i>[<i>k</i>] &larr; <i>C</i>[<i>j</i>]</span>
+<span class="hl">                    <i>j</i> &larr; <i>j</i> + 1</span></pre>
+:::
+:::
+
+::: {.column width="46%"}
+![](figures/07-merge-step-1.svg){height="11.4em"}
+:::
+::::
+
+## Example: MERGE on two sorted lists
+
+::: {.sm}
+**$k = 2$: $B[1] = 2 \le C[2] = 5$, so 2 is copied to $A[2]$ and $i$ advances**
+:::
+
+:::: {.columns}
+::: {.column width="54%"}
+::: {.codewrap style="font-size:0.97em"}
+<pre class="pseudocode" style="width:100%;box-sizing:border-box"><b>Procedure</b> MERGE(<i>A</i>, <i>p</i>, <i>q</i>, <i>r</i>)
+<i>n</i><sub>1</sub> &larr; <i>q</i> - <i>p</i> + 1; <i>n</i><sub>2</sub> &larr; <i>r</i> - <i>q</i>
+<i>B</i>[1..<i>n</i><sub>1</sub>] &larr; copy of <i>A</i>[<i>p</i>..<i>q</i>]; <i>C</i>[1..<i>n</i><sub>2</sub>] &larr; copy of <i>A</i>[<i>q</i>+1..<i>r</i>]
+<i>B</i>[<i>n</i><sub>1</sub> + 1] &larr; &infin;; <i>C</i>[<i>n</i><sub>2</sub> + 1] &larr; &infin;        # sentinels
+<i>i</i> &larr; 1; <i>j</i> &larr; 1
+<span class="hl"><b>For</b> <i>k</i> = <i>p</i> to <i>r</i>:</span>
+<span class="hl">      <b>If</b> <i>B</i>[<i>i</i>] &le; <i>C</i>[<i>j</i>]</span>
+<span class="hl">            <b>then</b> <i>A</i>[<i>k</i>] &larr; <i>B</i>[<i>i</i>]</span>
+<span class="hl">                      <i>i</i> &larr; <i>i</i> + 1</span>
+            <b>else</b> <i>A</i>[<i>k</i>] &larr; <i>C</i>[<i>j</i>]
+                    <i>j</i> &larr; <i>j</i> + 1</pre>
+:::
+:::
+
+::: {.column width="46%"}
+![](figures/07-merge-step-2.svg){height="11.4em"}
+:::
+::::
+
+## Example: MERGE on two sorted lists
+
+::: {.sm}
+**$k = 3$: $B[2] = 3 \le C[2] = 5$, so 3 is copied to $A[3]$ and $i$ advances**
+:::
+
+:::: {.columns}
+::: {.column width="54%"}
+::: {.codewrap style="font-size:0.97em"}
+<pre class="pseudocode" style="width:100%;box-sizing:border-box"><b>Procedure</b> MERGE(<i>A</i>, <i>p</i>, <i>q</i>, <i>r</i>)
+<i>n</i><sub>1</sub> &larr; <i>q</i> - <i>p</i> + 1; <i>n</i><sub>2</sub> &larr; <i>r</i> - <i>q</i>
+<i>B</i>[1..<i>n</i><sub>1</sub>] &larr; copy of <i>A</i>[<i>p</i>..<i>q</i>]; <i>C</i>[1..<i>n</i><sub>2</sub>] &larr; copy of <i>A</i>[<i>q</i>+1..<i>r</i>]
+<i>B</i>[<i>n</i><sub>1</sub> + 1] &larr; &infin;; <i>C</i>[<i>n</i><sub>2</sub> + 1] &larr; &infin;        # sentinels
+<i>i</i> &larr; 1; <i>j</i> &larr; 1
+<span class="hl"><b>For</b> <i>k</i> = <i>p</i> to <i>r</i>:</span>
+<span class="hl">      <b>If</b> <i>B</i>[<i>i</i>] &le; <i>C</i>[<i>j</i>]</span>
+<span class="hl">            <b>then</b> <i>A</i>[<i>k</i>] &larr; <i>B</i>[<i>i</i>]</span>
+<span class="hl">                      <i>i</i> &larr; <i>i</i> + 1</span>
+            <b>else</b> <i>A</i>[<i>k</i>] &larr; <i>C</i>[<i>j</i>]
+                    <i>j</i> &larr; <i>j</i> + 1</pre>
+:::
+:::
+
+::: {.column width="46%"}
+![](figures/07-merge-step-3.svg){height="11.4em"}
+:::
+::::
+
+## Example: MERGE on two sorted lists
+
+::: {.sm}
+**$k = 4$: $B[3] = 4 \le C[2] = 5$, so 4 is copied to $A[4]$ and $i$ advances**
+:::
+
+:::: {.columns}
+::: {.column width="54%"}
+::: {.codewrap style="font-size:0.97em"}
+<pre class="pseudocode" style="width:100%;box-sizing:border-box"><b>Procedure</b> MERGE(<i>A</i>, <i>p</i>, <i>q</i>, <i>r</i>)
+<i>n</i><sub>1</sub> &larr; <i>q</i> - <i>p</i> + 1; <i>n</i><sub>2</sub> &larr; <i>r</i> - <i>q</i>
+<i>B</i>[1..<i>n</i><sub>1</sub>] &larr; copy of <i>A</i>[<i>p</i>..<i>q</i>]; <i>C</i>[1..<i>n</i><sub>2</sub>] &larr; copy of <i>A</i>[<i>q</i>+1..<i>r</i>]
+<i>B</i>[<i>n</i><sub>1</sub> + 1] &larr; &infin;; <i>C</i>[<i>n</i><sub>2</sub> + 1] &larr; &infin;        # sentinels
+<i>i</i> &larr; 1; <i>j</i> &larr; 1
+<span class="hl"><b>For</b> <i>k</i> = <i>p</i> to <i>r</i>:</span>
+<span class="hl">      <b>If</b> <i>B</i>[<i>i</i>] &le; <i>C</i>[<i>j</i>]</span>
+<span class="hl">            <b>then</b> <i>A</i>[<i>k</i>] &larr; <i>B</i>[<i>i</i>]</span>
+<span class="hl">                      <i>i</i> &larr; <i>i</i> + 1</span>
+            <b>else</b> <i>A</i>[<i>k</i>] &larr; <i>C</i>[<i>j</i>]
+                    <i>j</i> &larr; <i>j</i> + 1</pre>
+:::
+:::
+
+::: {.column width="46%"}
+![](figures/07-merge-step-4.svg){height="11.4em"}
+:::
+::::
+
+## Example: MERGE on two sorted lists
+
+::: {.sm}
+**$k = 5$: $B[4] = 6 > C[2] = 5$, so 5 is copied to $A[5]$ and $j$ advances**
+:::
+
+:::: {.columns}
+::: {.column width="54%"}
+::: {.codewrap style="font-size:0.97em"}
+<pre class="pseudocode" style="width:100%;box-sizing:border-box"><b>Procedure</b> MERGE(<i>A</i>, <i>p</i>, <i>q</i>, <i>r</i>)
+<i>n</i><sub>1</sub> &larr; <i>q</i> - <i>p</i> + 1; <i>n</i><sub>2</sub> &larr; <i>r</i> - <i>q</i>
+<i>B</i>[1..<i>n</i><sub>1</sub>] &larr; copy of <i>A</i>[<i>p</i>..<i>q</i>]; <i>C</i>[1..<i>n</i><sub>2</sub>] &larr; copy of <i>A</i>[<i>q</i>+1..<i>r</i>]
+<i>B</i>[<i>n</i><sub>1</sub> + 1] &larr; &infin;; <i>C</i>[<i>n</i><sub>2</sub> + 1] &larr; &infin;        # sentinels
+<i>i</i> &larr; 1; <i>j</i> &larr; 1
+<span class="hl"><b>For</b> <i>k</i> = <i>p</i> to <i>r</i>:</span>
+<span class="hl">      <b>If</b> <i>B</i>[<i>i</i>] &le; <i>C</i>[<i>j</i>]</span>
+            <b>then</b> <i>A</i>[<i>k</i>] &larr; <i>B</i>[<i>i</i>]
+                      <i>i</i> &larr; <i>i</i> + 1
+<span class="hl">            <b>else</b> <i>A</i>[<i>k</i>] &larr; <i>C</i>[<i>j</i>]</span>
+<span class="hl">                    <i>j</i> &larr; <i>j</i> + 1</span></pre>
+:::
+:::
+
+::: {.column width="46%"}
+![](figures/07-merge-step-5.svg){height="11.4em"}
+:::
+::::
+
+## Example: MERGE on two sorted lists
+
+::: {.sm}
+**$k = 6$: $B[4] = 6 \le C[3] = 7$, so 6 is copied to $A[6]$ and $i$ advances**
+:::
+
+:::: {.columns}
+::: {.column width="54%"}
+::: {.codewrap style="font-size:0.97em"}
+<pre class="pseudocode" style="width:100%;box-sizing:border-box"><b>Procedure</b> MERGE(<i>A</i>, <i>p</i>, <i>q</i>, <i>r</i>)
+<i>n</i><sub>1</sub> &larr; <i>q</i> - <i>p</i> + 1; <i>n</i><sub>2</sub> &larr; <i>r</i> - <i>q</i>
+<i>B</i>[1..<i>n</i><sub>1</sub>] &larr; copy of <i>A</i>[<i>p</i>..<i>q</i>]; <i>C</i>[1..<i>n</i><sub>2</sub>] &larr; copy of <i>A</i>[<i>q</i>+1..<i>r</i>]
+<i>B</i>[<i>n</i><sub>1</sub> + 1] &larr; &infin;; <i>C</i>[<i>n</i><sub>2</sub> + 1] &larr; &infin;        # sentinels
+<i>i</i> &larr; 1; <i>j</i> &larr; 1
+<span class="hl"><b>For</b> <i>k</i> = <i>p</i> to <i>r</i>:</span>
+<span class="hl">      <b>If</b> <i>B</i>[<i>i</i>] &le; <i>C</i>[<i>j</i>]</span>
+<span class="hl">            <b>then</b> <i>A</i>[<i>k</i>] &larr; <i>B</i>[<i>i</i>]</span>
+<span class="hl">                      <i>i</i> &larr; <i>i</i> + 1</span>
+            <b>else</b> <i>A</i>[<i>k</i>] &larr; <i>C</i>[<i>j</i>]
+                    <i>j</i> &larr; <i>j</i> + 1</pre>
+:::
+:::
+
+::: {.column width="46%"}
+![](figures/07-merge-step-6.svg){height="11.4em"}
+:::
+::::
+
+## Example: MERGE on two sorted lists
+
+::: {.sm}
+**$k = 7$: $B[5] = \infty > C[3] = 7$, so 7 is copied to $A[7]$ and $j$ advances**
+:::
+
+:::: {.columns}
+::: {.column width="54%"}
+::: {.codewrap style="font-size:0.97em"}
+<pre class="pseudocode" style="width:100%;box-sizing:border-box"><b>Procedure</b> MERGE(<i>A</i>, <i>p</i>, <i>q</i>, <i>r</i>)
+<i>n</i><sub>1</sub> &larr; <i>q</i> - <i>p</i> + 1; <i>n</i><sub>2</sub> &larr; <i>r</i> - <i>q</i>
+<i>B</i>[1..<i>n</i><sub>1</sub>] &larr; copy of <i>A</i>[<i>p</i>..<i>q</i>]; <i>C</i>[1..<i>n</i><sub>2</sub>] &larr; copy of <i>A</i>[<i>q</i>+1..<i>r</i>]
+<i>B</i>[<i>n</i><sub>1</sub> + 1] &larr; &infin;; <i>C</i>[<i>n</i><sub>2</sub> + 1] &larr; &infin;        # sentinels
+<i>i</i> &larr; 1; <i>j</i> &larr; 1
+<span class="hl"><b>For</b> <i>k</i> = <i>p</i> to <i>r</i>:</span>
+<span class="hl">      <b>If</b> <i>B</i>[<i>i</i>] &le; <i>C</i>[<i>j</i>]</span>
+            <b>then</b> <i>A</i>[<i>k</i>] &larr; <i>B</i>[<i>i</i>]
+                      <i>i</i> &larr; <i>i</i> + 1
+<span class="hl">            <b>else</b> <i>A</i>[<i>k</i>] &larr; <i>C</i>[<i>j</i>]</span>
+<span class="hl">                    <i>j</i> &larr; <i>j</i> + 1</span></pre>
+:::
+:::
+
+::: {.column width="46%"}
+![](figures/07-merge-step-7.svg){height="11.4em"}
+:::
+::::
+
+## Example: MERGE on two sorted lists
+
+::: {.sm}
+**$k = 8$: $B[5] = \infty > C[4] = 8$, so 8 is copied to $A[8]$ and $j$ advances**
+:::
+
+:::: {.columns}
+::: {.column width="54%"}
+::: {.codewrap style="font-size:0.97em"}
+<pre class="pseudocode" style="width:100%;box-sizing:border-box"><b>Procedure</b> MERGE(<i>A</i>, <i>p</i>, <i>q</i>, <i>r</i>)
+<i>n</i><sub>1</sub> &larr; <i>q</i> - <i>p</i> + 1; <i>n</i><sub>2</sub> &larr; <i>r</i> - <i>q</i>
+<i>B</i>[1..<i>n</i><sub>1</sub>] &larr; copy of <i>A</i>[<i>p</i>..<i>q</i>]; <i>C</i>[1..<i>n</i><sub>2</sub>] &larr; copy of <i>A</i>[<i>q</i>+1..<i>r</i>]
+<i>B</i>[<i>n</i><sub>1</sub> + 1] &larr; &infin;; <i>C</i>[<i>n</i><sub>2</sub> + 1] &larr; &infin;        # sentinels
+<i>i</i> &larr; 1; <i>j</i> &larr; 1
+<span class="hl"><b>For</b> <i>k</i> = <i>p</i> to <i>r</i>:</span>
+<span class="hl">      <b>If</b> <i>B</i>[<i>i</i>] &le; <i>C</i>[<i>j</i>]</span>
+            <b>then</b> <i>A</i>[<i>k</i>] &larr; <i>B</i>[<i>i</i>]
+                      <i>i</i> &larr; <i>i</i> + 1
+<span class="hl">            <b>else</b> <i>A</i>[<i>k</i>] &larr; <i>C</i>[<i>j</i>]</span>
+<span class="hl">                    <i>j</i> &larr; <i>j</i> + 1</span></pre>
+:::
+:::
+
+::: {.column width="46%"}
+![](figures/07-merge-step-8.svg){height="11.4em"}
+:::
+::::
+<!-- MERGE-TRACE:END -->
+
+## The MERGE-SORT procedure
+
+::: {.codewrap style="font-size:1.30em"}
+<pre class="pseudocode" style="width:88%"><b>Procedure</b> MERGE-SORT(<i>A</i>, <i>p</i>, <i>r</i>)
+<i>Inputs:</i>
+      <i>A</i>: an array
+      <i>p</i>, <i>r</i>: the starting and ending index of the subarray
+<i>Result:</i> the elements of the subarray <i>A</i>[<i>p</i>..<i>r</i>] are sorted into nondecreasing order
+<b>If</b> <i>p</i> &ge; <i>r</i>
+      <b>then</b> return without doing anything    # A[p..r] has at most one element
+      <b>else</b> <i>q</i> &larr; ⌊(<i>p</i> + <i>r</i>) / 2⌋
+            MERGE-SORT(<i>A</i>, <i>p</i>, <i>q</i>)             # sort the left half recursively
+            MERGE-SORT(<i>A</i>, <i>q</i> + 1, <i>r</i>)         # sort the right half recursively
+            MERGE(<i>A</i>, <i>p</i>, <i>q</i>, <i>r</i>)             # merge the two sorted halves</pre>
+:::
+
+::: {.source}
+From *Algorithms Unlocked*. Thomas Cormen, 2013, pp. 40&ndash;47
+:::
+
+## Example: Mergesort
+
+::: {.sm style="height:2.7em"}
+- **Mergesort split:** the list is divided repeatedly into equal halves, without changing the sequence of items, until single elements are reached
+:::
+
+::: {.center-h}
+![](figures/07-mergesort-split.svg){height="11.6em"}
+:::
+
+## Example: Mergesort
+
+::: {.sm style="height:2.7em"}
+- **Mergesort merge:** after the split, every sublist has one element and is sorted
+:::
+
+::: {.center-h}
+![](figures/07-mergesort-merge-0.svg){height="11.6em"}
+:::
+
+## Example: Mergesort
+
+::: {.sm style="height:2.7em"}
+- **Mergesort merge:** MERGE combines the sublists in pairs into sorted sublists of two elements
+:::
+
+::: {.center-h}
+![](figures/07-mergesort-merge-1.svg){height="11.6em"}
+:::
+
+## Example: Mergesort
+
+::: {.sm style="height:2.7em"}
+- **Mergesort merge:** MERGE combines the sublists of two elements into sorted sublists of four
+:::
+
+::: {.center-h}
+![](figures/07-mergesort-merge-2.svg){height="11.6em"}
+:::
+
+## Example: Mergesort
+
+::: {.sm style="height:2.7em"}
+- **Mergesort merge:** the last call of MERGE combines the two sorted halves into the sorted list
+:::
+
+::: {.center-h}
+![](figures/07-mergesort-merge-3.svg){height="11.6em"}
+:::
+
+## Mergesort: divide and combine
+
+::: {}
+**Mergesort as a divide and conquer strategy**
+
+- **Divide:** splitting into two sub-lists (with half the size)
+  - recursive implementation of sub-list sorting
+    - call mergesort on itself
+    - assume that output is a sorted list in each recursion step
+    - requires well-defined base case (= list with one element)
+- **Combine:** merging two lists preserving order
+  - systematic and efficient merger of partial lists to one large sorted list
+  - the MERGE procedure does this in one pass over the two lists
+:::
+
+## Mergesort: properties
+
+::: {}
+**Characteristics of mergesort**
+
+- **correctness**
+  - merge steps sort correctly
+  - no changing of order outside of merging
+  - all elements are sorted and algorithm terminates
+- **memory and stability**
+  - need additional memory (in addition to list) for handling sub-lists
+  - stable algorithm because other ordering structure is preserved during merging
+:::
+
+## John von Neumann: more than mergesort's father {.fit1}
+
+:::: {.columns}
+::: {.column width="68%"}
+::: {.sm}
+**John von Neumann** (Neumann János Lajos, Budapest, 1903-1957)
+
+- One of the most influential figures of Computer Science, Math, and Physics in the 20th century
+- Inventor of the mergesort algorithm
+- Among the first to talk about the time complexity of algorithms in the 1950s
+- Popularized the modern computer architecture with main memory, ALU, registries, etc.
+- Proposed cellular automata that self-replicated
+- Warned about anthropogenic global warming as early as 1955
+:::
+:::
+
+::: {.column width="32%"}
+::: {.center-h style="margin-top:2.2em"}
+![](figures/von-neumann.png){height="9.4em"}
+:::
+:::
+::::
+
+## [Sorting algorithm 4]{.pretitle} Quicksort: the idea
+
+::: {}
+- Similar divide and conquer logic to mergesort, but the division into sub-lists is not necessarily regular
+- **Quicksort rationale:**
+  - pick **pivot** element from list
+  - sort list such that all elements left (right) of pivot are smaller (larger) than its value
+  - after this **partition** operation the pivot element is already in its final (sorted) position, so sorting now occurs only right/left of the pivot element
+  - split list at pivot and apply logic recursively to left and right sub-list
+:::
+
+## The QUICK-SORT procedure
+
+::: {.codewrap style="font-size:1.25em"}
+<pre class="pseudocode" style="width:92%;margin:0.4em auto"><b>Procedure</b> QUICK-SORT(<i>A</i>, <i>p</i>, <i>r</i>)
+<i>Inputs:</i>
+      <i>A</i>: an array
+      <i>p</i>, <i>r</i>: the starting and ending index of the subarray
+<i>Result:</i> the elements of the subarray <i>A</i>[<i>p</i>..<i>r</i>] are sorted into nondecreasing order
+<b>If</b> <i>p</i> &ge; <i>r</i>
+      <b>then</b> return without doing anything
+      <b>else</b> <i>q</i> &larr; PARTITION(<i>A</i>, <i>p</i>, <i>r</i>)      # A[q] is now in its final place
+             QUICK-SORT(<i>A</i>, <i>p</i>, <i>q</i> - 1)
+             QUICK-SORT(<i>A</i>, <i>q</i> + 1, <i>r</i>)</pre>
+:::
+
+::: {.source}
+From *Algorithms Unlocked*. Thomas Cormen, 2013, pp. 49&ndash;56
+:::
+
+## The PARTITION procedure
+
+::: {.codewrap style="font-size:0.93em"}
+<pre class="pseudocode" style="width:96%;margin:0 auto"><b>Procedure</b> PARTITION(<i>A</i>, <i>p</i>, <i>r</i>)
+<i>Inputs:</i>
+      <i>A</i>: an array
+      <i>p</i>, <i>r</i>: the starting and ending index of the subarray
+<i>Result:</i> <i>A</i>[<i>p</i>..<i>r</i>] is rearranged so that every element in <i>A</i>[<i>p</i>..<i>q</i> - 1] is less than or equal to <i>A</i>[<i>q</i>]
+and every element in <i>A</i>[<i>q</i> + 1..<i>r</i>] is greater than <i>A</i>[<i>q</i>]. The index <i>q</i> is returned to the caller
+<span class="cc"><i>q</i> &larr; <i>p</i></span># A[r] is the pivot
+<b>For</b> <i>u</i> = <i>p</i> to <i>r</i> - 1:
+      <b>If</b> <i>A</i>[<i>u</i>] &le; <i>A</i>[<i>r</i>]
+            <b>then</b> swap <i>A</i>[<i>q</i>] with <i>A</i>[<i>u</i>]
+                      <i>q</i> &larr; <i>q</i> + 1
+<span class="cc">swap <i>A</i>[<i>q</i>] with <i>A</i>[<i>r</i>]</span># the pivot moves to its final place
+<b>return</b> <i>q</i></pre>
+:::
+
+## Example: Quicksort
+
+::: {.sm style="height:2.7em"}
+- **PARTITION takes the last element of the list, 4, as the pivot**
+:::
+
+::: {.center-h}
+![](figures/07-quicksort-1.svg){height="12.2em"}
+:::
+
+## Example: Quicksort
+
+::: {.sm style="height:2.7em"}
+- **After PARTITION, 4 is in its final place, with the smaller elements on its left and the larger on its right**
+:::
+
+::: {.center-h}
+![](figures/07-quicksort-2.svg){height="12.2em"}
+:::
+
+## Example: Quicksort
+
+::: {.sm style="height:2.7em"}
+- **The two sublists are partitioned around their pivots 1 and 6**
+:::
+
+::: {.center-h}
+![](figures/07-quicksort-3.svg){height="12.2em"}
+:::
+
+## Example: Quicksort
+
+::: {.sm style="height:2.7em"}
+- **The sublists 3, 2 and 7, 8 are partitioned around 2 and 8. A sublist with one element, here 5, is already sorted**
+:::
+
+::: {.center-h}
+![](figures/07-quicksort-4.svg){height="12.2em"}
+:::
+
+## Example: Quicksort
+
+::: {.sm style="height:2.7em"}
+- **The sublists that are left have one element, so the list is sorted**
+:::
+
+::: {.center-h}
+![](figures/07-quicksort-5.svg){height="12.2em"}
+:::
+
+## Quicksort: properties
+
+::: {.sm}
+- **advantages**
+  - very memory efficient
+  - in-place procedure that is (usually) faster than mergesort
+- **disadvantages**
+  - efficiency depends on choice of pivot and the partition scheme chosen (more in the Time Complexity session)
+- **differences from mergesort:**
+  - in quicksort all the work is done while dividing the array into subarrays, while in mergesort all the real work happens during merging the subarrays
+  - in quicksort, the combine step does absolutely nothing
+:::
+
+## Data structures for sorting
+
+::: {.outline .focus}
+1. Sorting
+2. Iterative sorting: Selection sort
+3. Divide and Conquer: Mergesort and Quicksort
+4. [Data structures for sorting: Heapsort]{.current}
+:::
+
+## Heaps {.fit1}
+
+:::: {.columns}
+::: {.column width="52%"}
+- Sorting algorithms can use data structures for help, for example **heaps**
+- partially ordered binary trees without gaps (or holes)
+  - children of any node not larger than the node
+  - not a binary search tree, because the ordering is only local
+  - all levels filled, the last one from the left
+- Example: does this tree satisfy the heap property?
+:::
+
+::: {.column width="48%"}
+![](figures/07-heap-example.svg){height="10.6em"}
+:::
+::::
+
+## Heaps {.fit1}
+
+:::: {.columns}
+::: {.column width="52%"}
+- Sorting algorithms can use data structures for help, for example **heaps**
+- partially ordered binary trees without gaps (or holes)
+  - children of any node not larger than the node
+  - not a binary search tree, because the ordering is only local
+  - all levels filled, the last one from the left
+- Example: does this tree satisfy the heap property?
+:::
+
+::: {.column width="48%"}
+![](figures/07-heap-example-no.svg){height="10.6em"}
+
+::: {.center-h}
+**No:** 8 is larger than its parent 4
+:::
+:::
+::::
+
+## Heaps
+
+::: {.sm}
+- partially ordered binary trees without gaps (or holes)
+  - children of any node not larger than the node
+  - not a binary search tree, because the ordering is only local
+  - all levels filled, the last one from the left
+- Heap property can be efficiently "recovered"
+:::
+
+::: {.imgrow .middle}
+![](figures/07-heap-fix-1.svg){height="7.8em"}
+![](figures/07-heap-fix-2.svg){height="7.8em"}
+![](figures/07-heap-fix-3.svg){height="7.8em"}
+:::
+
+## Min-Heaps
+
+::: {.sm}
+- Same as a heap, with one difference:
+  - children of any node not **smaller** than the node
+  - all levels filled, the last one from the left
+:::
+
+::: {.center-h}
+![](figures/07-min-heap.svg){height="10.5em"}
+:::
+
+## Min-Heaps
+
+::: {.sm}
+- Same as a heap, with one difference:
+  - children of any node not **smaller** than the node
+  - all levels filled, the last one from the left
+:::
+
+::: {.center-h}
+![](figures/07-min-heap-array.svg){height="10.5em"}
+:::
+
+## Building a min-heap
+
+::: {.codewrap style="font-size:1.08em"}
+<pre class="pseudocode" style="width:94%"><b>Procedure</b> BUILD-MIN-HEAP(<i>A</i>, <i>n</i>)
+<i>Inputs:</i>
+      <i>A</i>: an array
+      <i>n</i>: the number of elements in <i>A</i>
+<i>Result:</i> the elements of <i>A</i> are rearranged so that <i>A</i> is a min-heap
+<b>For</b> <i>i</i> = 2 to <i>n</i>:
+<span class="cc">      <i>x</i> &larr; <i>i</i></span># add A[i] to the min-heap A[1..i - 1]
+      <b>While</b> <i>x</i> &gt; 1 and <i>A</i>[<i>x</i>] &lt; <i>A</i>[⌊<i>x</i> / 2⌋]:
+<span class="cc">            swap <i>A</i>[<i>x</i>] with <i>A</i>[⌊<i>x</i> / 2⌋]</span># it moves up while it is smaller than its parent
+            <i>x</i> &larr; ⌊<i>x</i> / 2⌋</pre>
+:::
+
+::: {.refresh}
+Exercise: run BUILD-MIN-HEAP on paper on [10,&nbsp;9,&nbsp;6,&nbsp;12,&nbsp;3,&nbsp;5]
+:::
+
+## [Sorting algorithm 5]{.pretitle} Heapsort: the idea
+
+::: {}
+- **conceptual foundation:**
+  - in a min-heap the smallest element is on top
+  - children are not smaller because of heap property
+  - same is recursively true for the entire tree
+  - we can start by building a heap of the list
+- **idea:**
+  - remove the top (smallest) element from tree
+  - replace it with the last element of the tree
+  - recover the heap property through permuting elements
+:::
+
+<!-- HEAPSORT-TRACE:BEGIN -->
+## Example: Heapsort
+
+::: {.sm}
+**Round 1: extract the top (minimum), 2, and place it in B[1]**
+:::
+
+:::: {.columns}
+::: {.column width="40%"}
+::: {.codewrap style="font-size:1.0em"}
+<pre class="pseudocode" style="width:100%;box-sizing:border-box">build a min-heap from the list
+<b>For</b> <i>i</i> = 1 to <i>n</i>:
+<span class="hl">      <i>B</i>[<i>i</i>] &larr; the top of the heap</span>
+      move the last element to the top
+      <b>While</b> it is larger than a child:
+            swap it with its smaller child</pre>
+:::
+
+::: {.sm}
+Elements that move have an orange ring. $B$ is the sorted output.
+:::
+:::
+
+::: {.column width="60%"}
+![](figures/07-heapsort-00.svg){height="12.5em"}
+:::
+::::
+
+## Example: Heapsort
+
+::: {.sm}
+**Round 1: move the last element, 16, to the top**
+:::
+
+:::: {.columns}
+::: {.column width="40%"}
+::: {.codewrap style="font-size:1.0em"}
+<pre class="pseudocode" style="width:100%;box-sizing:border-box">build a min-heap from the list
+<b>For</b> <i>i</i> = 1 to <i>n</i>:
+      <i>B</i>[<i>i</i>] &larr; the top of the heap
+<span class="hl">      move the last element to the top</span>
+      <b>While</b> it is larger than a child:
+            swap it with its smaller child</pre>
+:::
+
+::: {.sm}
+Elements that move have an orange ring. $B$ is the sorted output.
+:::
+:::
+
+::: {.column width="60%"}
+![](figures/07-heapsort-01.svg){height="12.5em"}
+:::
+::::
+
+## Example: Heapsort
+
+::: {.sm}
+**Round 1: recover the min-heap property by swapping 16 and 4**
+:::
+
+:::: {.columns}
+::: {.column width="40%"}
+::: {.codewrap style="font-size:1.0em"}
+<pre class="pseudocode" style="width:100%;box-sizing:border-box">build a min-heap from the list
+<b>For</b> <i>i</i> = 1 to <i>n</i>:
+      <i>B</i>[<i>i</i>] &larr; the top of the heap
+      move the last element to the top
+<span class="hl">      <b>While</b> it is larger than a child:</span>
+<span class="hl">            swap it with its smaller child</span></pre>
+:::
+
+::: {.sm}
+Elements that move have an orange ring. $B$ is the sorted output.
+:::
+:::
+
+::: {.column width="60%"}
+![](figures/07-heapsort-02.svg){height="12.5em"}
+:::
+::::
+
+## Example: Heapsort
+
+::: {.sm}
+**Round 1: recover the min-heap property by swapping 16 and 8**
+:::
+
+:::: {.columns}
+::: {.column width="40%"}
+::: {.codewrap style="font-size:1.0em"}
+<pre class="pseudocode" style="width:100%;box-sizing:border-box">build a min-heap from the list
+<b>For</b> <i>i</i> = 1 to <i>n</i>:
+      <i>B</i>[<i>i</i>] &larr; the top of the heap
+      move the last element to the top
+<span class="hl">      <b>While</b> it is larger than a child:</span>
+<span class="hl">            swap it with its smaller child</span></pre>
+:::
+
+::: {.sm}
+Elements that move have an orange ring. $B$ is the sorted output.
+:::
+:::
+
+::: {.column width="60%"}
+![](figures/07-heapsort-03.svg){height="12.5em"}
+:::
+::::
+
+## Example: Heapsort
+
+::: {.sm}
+**Round 2: extract the minimum, 4, and place it in B[2]**
+:::
+
+:::: {.columns}
+::: {.column width="40%"}
+::: {.codewrap style="font-size:1.0em"}
+<pre class="pseudocode" style="width:100%;box-sizing:border-box">build a min-heap from the list
+<b>For</b> <i>i</i> = 1 to <i>n</i>:
+<span class="hl">      <i>B</i>[<i>i</i>] &larr; the top of the heap</span>
+      move the last element to the top
+      <b>While</b> it is larger than a child:
+            swap it with its smaller child</pre>
+:::
+
+::: {.sm}
+Elements that move have an orange ring. $B$ is the sorted output.
+:::
+:::
+
+::: {.column width="60%"}
+![](figures/07-heapsort-04.svg){height="12.5em"}
+:::
+::::
+
+## Example: Heapsort
+
+::: {.sm}
+**Round 2: move the last element, 11, to the top**
+:::
+
+:::: {.columns}
+::: {.column width="40%"}
+::: {.codewrap style="font-size:1.0em"}
+<pre class="pseudocode" style="width:100%;box-sizing:border-box">build a min-heap from the list
+<b>For</b> <i>i</i> = 1 to <i>n</i>:
+      <i>B</i>[<i>i</i>] &larr; the top of the heap
+<span class="hl">      move the last element to the top</span>
+      <b>While</b> it is larger than a child:
+            swap it with its smaller child</pre>
+:::
+
+::: {.sm}
+Elements that move have an orange ring. $B$ is the sorted output.
+:::
+:::
+
+::: {.column width="60%"}
+![](figures/07-heapsort-05.svg){height="12.5em"}
+:::
+::::
+
+## Example: Heapsort
+
+::: {.sm}
+**Round 2: recover the min-heap property by swapping 11 and 8**
+:::
+
+:::: {.columns}
+::: {.column width="40%"}
+::: {.codewrap style="font-size:1.0em"}
+<pre class="pseudocode" style="width:100%;box-sizing:border-box">build a min-heap from the list
+<b>For</b> <i>i</i> = 1 to <i>n</i>:
+      <i>B</i>[<i>i</i>] &larr; the top of the heap
+      move the last element to the top
+<span class="hl">      <b>While</b> it is larger than a child:</span>
+<span class="hl">            swap it with its smaller child</span></pre>
+:::
+
+::: {.sm}
+Elements that move have an orange ring. $B$ is the sorted output.
+:::
+:::
+
+::: {.column width="60%"}
+![](figures/07-heapsort-06.svg){height="12.5em"}
+:::
+::::
+
+## Example: Heapsort
+
+::: {.sm}
+**Round 2: recover the min-heap property by swapping 11 and 10**
+:::
+
+:::: {.columns}
+::: {.column width="40%"}
+::: {.codewrap style="font-size:1.0em"}
+<pre class="pseudocode" style="width:100%;box-sizing:border-box">build a min-heap from the list
+<b>For</b> <i>i</i> = 1 to <i>n</i>:
+      <i>B</i>[<i>i</i>] &larr; the top of the heap
+      move the last element to the top
+<span class="hl">      <b>While</b> it is larger than a child:</span>
+<span class="hl">            swap it with its smaller child</span></pre>
+:::
+
+::: {.sm}
+Elements that move have an orange ring. $B$ is the sorted output.
+:::
+:::
+
+::: {.column width="60%"}
+![](figures/07-heapsort-07.svg){height="12.5em"}
+:::
+::::
+
+## Example: Heapsort
+
+::: {.sm}
+**Round 3: extract the minimum, 8, and place it in B[3]**
+:::
+
+:::: {.columns}
+::: {.column width="40%"}
+::: {.codewrap style="font-size:1.0em"}
+<pre class="pseudocode" style="width:100%;box-sizing:border-box">build a min-heap from the list
+<b>For</b> <i>i</i> = 1 to <i>n</i>:
+<span class="hl">      <i>B</i>[<i>i</i>] &larr; the top of the heap</span>
+      move the last element to the top
+      <b>While</b> it is larger than a child:
+            swap it with its smaller child</pre>
+:::
+
+::: {.sm}
+Elements that move have an orange ring. $B$ is the sorted output.
+:::
+:::
+
+::: {.column width="60%"}
+![](figures/07-heapsort-08.svg){height="12.5em"}
+:::
+::::
+
+## Example: Heapsort
+
+::: {.sm}
+**Round 3: move the last element, 17, to the top**
+:::
+
+:::: {.columns}
+::: {.column width="40%"}
+::: {.codewrap style="font-size:1.0em"}
+<pre class="pseudocode" style="width:100%;box-sizing:border-box">build a min-heap from the list
+<b>For</b> <i>i</i> = 1 to <i>n</i>:
+      <i>B</i>[<i>i</i>] &larr; the top of the heap
+<span class="hl">      move the last element to the top</span>
+      <b>While</b> it is larger than a child:
+            swap it with its smaller child</pre>
+:::
+
+::: {.sm}
+Elements that move have an orange ring. $B$ is the sorted output.
+:::
+:::
+
+::: {.column width="60%"}
+![](figures/07-heapsort-09.svg){height="12.5em"}
+:::
+::::
+
+## Example: Heapsort
+
+::: {.sm}
+**Round 3: recover the min-heap property by swapping 17 and 10**
+:::
+
+:::: {.columns}
+::: {.column width="40%"}
+::: {.codewrap style="font-size:1.0em"}
+<pre class="pseudocode" style="width:100%;box-sizing:border-box">build a min-heap from the list
+<b>For</b> <i>i</i> = 1 to <i>n</i>:
+      <i>B</i>[<i>i</i>] &larr; the top of the heap
+      move the last element to the top
+<span class="hl">      <b>While</b> it is larger than a child:</span>
+<span class="hl">            swap it with its smaller child</span></pre>
+:::
+
+::: {.sm}
+Elements that move have an orange ring. $B$ is the sorted output.
+:::
+:::
+
+::: {.column width="60%"}
+![](figures/07-heapsort-10.svg){height="12.5em"}
+:::
+::::
+
+## Example: Heapsort
+
+::: {.sm}
+**Round 3: recover the min-heap property by swapping 17 and 11**
+:::
+
+:::: {.columns}
+::: {.column width="40%"}
+::: {.codewrap style="font-size:1.0em"}
+<pre class="pseudocode" style="width:100%;box-sizing:border-box">build a min-heap from the list
+<b>For</b> <i>i</i> = 1 to <i>n</i>:
+      <i>B</i>[<i>i</i>] &larr; the top of the heap
+      move the last element to the top
+<span class="hl">      <b>While</b> it is larger than a child:</span>
+<span class="hl">            swap it with its smaller child</span></pre>
+:::
+
+::: {.sm}
+Elements that move have an orange ring. $B$ is the sorted output.
+:::
+:::
+
+::: {.column width="60%"}
+![](figures/07-heapsort-11.svg){height="12.5em"}
+:::
+::::
+
+## Example: Heapsort
+
+::: {.sm}
+**Round 4: extract the minimum, 10, and place it in B[4]**
+:::
+
+:::: {.columns}
+::: {.column width="40%"}
+::: {.codewrap style="font-size:1.0em"}
+<pre class="pseudocode" style="width:100%;box-sizing:border-box">build a min-heap from the list
+<b>For</b> <i>i</i> = 1 to <i>n</i>:
+<span class="hl">      <i>B</i>[<i>i</i>] &larr; the top of the heap</span>
+      move the last element to the top
+      <b>While</b> it is larger than a child:
+            swap it with its smaller child</pre>
+:::
+
+::: {.sm}
+Elements that move have an orange ring. $B$ is the sorted output.
+:::
+:::
+
+::: {.column width="60%"}
+![](figures/07-heapsort-12.svg){height="12.5em"}
+:::
+::::
+
+## Example: Heapsort
+
+::: {.sm}
+**Round 4: move the last element, 18, to the top**
+:::
+
+:::: {.columns}
+::: {.column width="40%"}
+::: {.codewrap style="font-size:1.0em"}
+<pre class="pseudocode" style="width:100%;box-sizing:border-box">build a min-heap from the list
+<b>For</b> <i>i</i> = 1 to <i>n</i>:
+      <i>B</i>[<i>i</i>] &larr; the top of the heap
+<span class="hl">      move the last element to the top</span>
+      <b>While</b> it is larger than a child:
+            swap it with its smaller child</pre>
+:::
+
+::: {.sm}
+Elements that move have an orange ring. $B$ is the sorted output.
+:::
+:::
+
+::: {.column width="60%"}
+![](figures/07-heapsort-13.svg){height="12.5em"}
+:::
+::::
+
+## Example: Heapsort
+
+::: {.sm}
+**Round 4: recover the min-heap property by swapping 18 and 11**
+:::
+
+:::: {.columns}
+::: {.column width="40%"}
+::: {.codewrap style="font-size:1.0em"}
+<pre class="pseudocode" style="width:100%;box-sizing:border-box">build a min-heap from the list
+<b>For</b> <i>i</i> = 1 to <i>n</i>:
+      <i>B</i>[<i>i</i>] &larr; the top of the heap
+      move the last element to the top
+<span class="hl">      <b>While</b> it is larger than a child:</span>
+<span class="hl">            swap it with its smaller child</span></pre>
+:::
+
+::: {.sm}
+Elements that move have an orange ring. $B$ is the sorted output.
+:::
+:::
+
+::: {.column width="60%"}
+![](figures/07-heapsort-14.svg){height="12.5em"}
+:::
+::::
+
+## Example: Heapsort
+
+::: {.sm}
+**Round 4: recover the min-heap property by swapping 18 and 16**
+:::
+
+:::: {.columns}
+::: {.column width="40%"}
+::: {.codewrap style="font-size:1.0em"}
+<pre class="pseudocode" style="width:100%;box-sizing:border-box">build a min-heap from the list
+<b>For</b> <i>i</i> = 1 to <i>n</i>:
+      <i>B</i>[<i>i</i>] &larr; the top of the heap
+      move the last element to the top
+<span class="hl">      <b>While</b> it is larger than a child:</span>
+<span class="hl">            swap it with its smaller child</span></pre>
+:::
+
+::: {.sm}
+Elements that move have an orange ring. $B$ is the sorted output.
+:::
+:::
+
+::: {.column width="60%"}
+![](figures/07-heapsort-15.svg){height="12.5em"}
+:::
+::::
+
+## Example: Heapsort
+
+::: {.sm}
+**Round 5: extract the minimum, 11, and place it in B[5]**
+:::
+
+:::: {.columns}
+::: {.column width="40%"}
+::: {.codewrap style="font-size:1.0em"}
+<pre class="pseudocode" style="width:100%;box-sizing:border-box">build a min-heap from the list
+<b>For</b> <i>i</i> = 1 to <i>n</i>:
+<span class="hl">      <i>B</i>[<i>i</i>] &larr; the top of the heap</span>
+      move the last element to the top
+      <b>While</b> it is larger than a child:
+            swap it with its smaller child</pre>
+:::
+
+::: {.sm}
+Elements that move have an orange ring. $B$ is the sorted output.
+:::
+:::
+
+::: {.column width="60%"}
+![](figures/07-heapsort-16.svg){height="12.5em"}
+:::
+::::
+
+## Example: Heapsort
+
+::: {.sm}
+**Round 5: move the last element, 15, to the top**
+:::
+
+:::: {.columns}
+::: {.column width="40%"}
+::: {.codewrap style="font-size:1.0em"}
+<pre class="pseudocode" style="width:100%;box-sizing:border-box">build a min-heap from the list
+<b>For</b> <i>i</i> = 1 to <i>n</i>:
+      <i>B</i>[<i>i</i>] &larr; the top of the heap
+<span class="hl">      move the last element to the top</span>
+      <b>While</b> it is larger than a child:
+            swap it with its smaller child</pre>
+:::
+
+::: {.sm}
+Elements that move have an orange ring. $B$ is the sorted output.
+:::
+:::
+
+::: {.column width="60%"}
+![](figures/07-heapsort-17.svg){height="12.5em"}
+:::
+::::
+
+## Example: Heapsort
+
+::: {.sm}
+**Round 5: recover the min-heap property by swapping 15 and 14**
+:::
+
+:::: {.columns}
+::: {.column width="40%"}
+::: {.codewrap style="font-size:1.0em"}
+<pre class="pseudocode" style="width:100%;box-sizing:border-box">build a min-heap from the list
+<b>For</b> <i>i</i> = 1 to <i>n</i>:
+      <i>B</i>[<i>i</i>] &larr; the top of the heap
+      move the last element to the top
+<span class="hl">      <b>While</b> it is larger than a child:</span>
+<span class="hl">            swap it with its smaller child</span></pre>
+:::
+
+::: {.sm}
+Elements that move have an orange ring. $B$ is the sorted output.
+:::
+:::
+
+::: {.column width="60%"}
+![](figures/07-heapsort-18.svg){height="12.5em"}
+:::
+::::
+
+## Example: Heapsort
+
+::: {.sm}
+**Round 6: extract the minimum, 14, and place it in B[6]**
+:::
+
+:::: {.columns}
+::: {.column width="40%"}
+::: {.codewrap style="font-size:1.0em"}
+<pre class="pseudocode" style="width:100%;box-sizing:border-box">build a min-heap from the list
+<b>For</b> <i>i</i> = 1 to <i>n</i>:
+<span class="hl">      <i>B</i>[<i>i</i>] &larr; the top of the heap</span>
+      move the last element to the top
+      <b>While</b> it is larger than a child:
+            swap it with its smaller child</pre>
+:::
+
+::: {.sm}
+Elements that move have an orange ring. $B$ is the sorted output.
+:::
+:::
+
+::: {.column width="60%"}
+![](figures/07-heapsort-19.svg){height="12.5em"}
+:::
+::::
+
+## Example: Heapsort
+
+::: {.sm}
+**Round 6: move the last element, 18, to the top**
+:::
+
+:::: {.columns}
+::: {.column width="40%"}
+::: {.codewrap style="font-size:1.0em"}
+<pre class="pseudocode" style="width:100%;box-sizing:border-box">build a min-heap from the list
+<b>For</b> <i>i</i> = 1 to <i>n</i>:
+      <i>B</i>[<i>i</i>] &larr; the top of the heap
+<span class="hl">      move the last element to the top</span>
+      <b>While</b> it is larger than a child:
+            swap it with its smaller child</pre>
+:::
+
+::: {.sm}
+Elements that move have an orange ring. $B$ is the sorted output.
+:::
+:::
+
+::: {.column width="60%"}
+![](figures/07-heapsort-20.svg){height="12.5em"}
+:::
+::::
+
+## Example: Heapsort
+
+::: {.sm}
+**Round 6: recover the min-heap property by swapping 18 and 15**
+:::
+
+:::: {.columns}
+::: {.column width="40%"}
+::: {.codewrap style="font-size:1.0em"}
+<pre class="pseudocode" style="width:100%;box-sizing:border-box">build a min-heap from the list
+<b>For</b> <i>i</i> = 1 to <i>n</i>:
+      <i>B</i>[<i>i</i>] &larr; the top of the heap
+      move the last element to the top
+<span class="hl">      <b>While</b> it is larger than a child:</span>
+<span class="hl">            swap it with its smaller child</span></pre>
+:::
+
+::: {.sm}
+Elements that move have an orange ring. $B$ is the sorted output.
+:::
+:::
+
+::: {.column width="60%"}
+![](figures/07-heapsort-21.svg){height="12.5em"}
+:::
+::::
+
+## Example: Heapsort
+
+::: {.sm}
+**Round 7: extract the minimum, 15, and place it in B[7]**
+:::
+
+:::: {.columns}
+::: {.column width="40%"}
+::: {.codewrap style="font-size:1.0em"}
+<pre class="pseudocode" style="width:100%;box-sizing:border-box">build a min-heap from the list
+<b>For</b> <i>i</i> = 1 to <i>n</i>:
+<span class="hl">      <i>B</i>[<i>i</i>] &larr; the top of the heap</span>
+      move the last element to the top
+      <b>While</b> it is larger than a child:
+            swap it with its smaller child</pre>
+:::
+
+::: {.sm}
+Elements that move have an orange ring. $B$ is the sorted output.
+:::
+:::
+
+::: {.column width="60%"}
+![](figures/07-heapsort-22.svg){height="12.5em"}
+:::
+::::
+
+## Example: Heapsort
+
+::: {.sm}
+**Round 7: move the last element, 17, to the top**
+:::
+
+:::: {.columns}
+::: {.column width="40%"}
+::: {.codewrap style="font-size:1.0em"}
+<pre class="pseudocode" style="width:100%;box-sizing:border-box">build a min-heap from the list
+<b>For</b> <i>i</i> = 1 to <i>n</i>:
+      <i>B</i>[<i>i</i>] &larr; the top of the heap
+<span class="hl">      move the last element to the top</span>
+      <b>While</b> it is larger than a child:
+            swap it with its smaller child</pre>
+:::
+
+::: {.sm}
+Elements that move have an orange ring. $B$ is the sorted output.
+:::
+:::
+
+::: {.column width="60%"}
+![](figures/07-heapsort-23.svg){height="12.5em"}
+:::
+::::
+
+## Example: Heapsort
+
+::: {.sm}
+**Round 7: recover the min-heap property by swapping 17 and 16**
+:::
+
+:::: {.columns}
+::: {.column width="40%"}
+::: {.codewrap style="font-size:1.0em"}
+<pre class="pseudocode" style="width:100%;box-sizing:border-box">build a min-heap from the list
+<b>For</b> <i>i</i> = 1 to <i>n</i>:
+      <i>B</i>[<i>i</i>] &larr; the top of the heap
+      move the last element to the top
+<span class="hl">      <b>While</b> it is larger than a child:</span>
+<span class="hl">            swap it with its smaller child</span></pre>
+:::
+
+::: {.sm}
+Elements that move have an orange ring. $B$ is the sorted output.
+:::
+:::
+
+::: {.column width="60%"}
+![](figures/07-heapsort-24.svg){height="12.5em"}
+:::
+::::
+
+## Example: Heapsort
+
+::: {.sm}
+**Round 8: extract the minimum, 16, and place it in B[8]**
+:::
+
+:::: {.columns}
+::: {.column width="40%"}
+::: {.codewrap style="font-size:1.0em"}
+<pre class="pseudocode" style="width:100%;box-sizing:border-box">build a min-heap from the list
+<b>For</b> <i>i</i> = 1 to <i>n</i>:
+<span class="hl">      <i>B</i>[<i>i</i>] &larr; the top of the heap</span>
+      move the last element to the top
+      <b>While</b> it is larger than a child:
+            swap it with its smaller child</pre>
+:::
+
+::: {.sm}
+Elements that move have an orange ring. $B$ is the sorted output.
+:::
+:::
+
+::: {.column width="60%"}
+![](figures/07-heapsort-25.svg){height="12.5em"}
+:::
+::::
+
+## Example: Heapsort
+
+::: {.sm}
+**Round 8: move the last element, 18, to the top**
+:::
+
+:::: {.columns}
+::: {.column width="40%"}
+::: {.codewrap style="font-size:1.0em"}
+<pre class="pseudocode" style="width:100%;box-sizing:border-box">build a min-heap from the list
+<b>For</b> <i>i</i> = 1 to <i>n</i>:
+      <i>B</i>[<i>i</i>] &larr; the top of the heap
+<span class="hl">      move the last element to the top</span>
+      <b>While</b> it is larger than a child:
+            swap it with its smaller child</pre>
+:::
+
+::: {.sm}
+Elements that move have an orange ring. $B$ is the sorted output.
+:::
+:::
+
+::: {.column width="60%"}
+![](figures/07-heapsort-26.svg){height="12.5em"}
+:::
+::::
+
+## Example: Heapsort
+
+::: {.sm}
+**Round 8: recover the min-heap property by swapping 18 and 17**
+:::
+
+:::: {.columns}
+::: {.column width="40%"}
+::: {.codewrap style="font-size:1.0em"}
+<pre class="pseudocode" style="width:100%;box-sizing:border-box">build a min-heap from the list
+<b>For</b> <i>i</i> = 1 to <i>n</i>:
+      <i>B</i>[<i>i</i>] &larr; the top of the heap
+      move the last element to the top
+<span class="hl">      <b>While</b> it is larger than a child:</span>
+<span class="hl">            swap it with its smaller child</span></pre>
+:::
+
+::: {.sm}
+Elements that move have an orange ring. $B$ is the sorted output.
+:::
+:::
+
+::: {.column width="60%"}
+![](figures/07-heapsort-27.svg){height="12.5em"}
+:::
+::::
+
+## Example: Heapsort
+
+::: {.sm}
+**Round 9: extract the minimum, 17, and place it in B[9]**
+:::
+
+:::: {.columns}
+::: {.column width="40%"}
+::: {.codewrap style="font-size:1.0em"}
+<pre class="pseudocode" style="width:100%;box-sizing:border-box">build a min-heap from the list
+<b>For</b> <i>i</i> = 1 to <i>n</i>:
+<span class="hl">      <i>B</i>[<i>i</i>] &larr; the top of the heap</span>
+      move the last element to the top
+      <b>While</b> it is larger than a child:
+            swap it with its smaller child</pre>
+:::
+
+::: {.sm}
+Elements that move have an orange ring. $B$ is the sorted output.
+:::
+:::
+
+::: {.column width="60%"}
+![](figures/07-heapsort-28.svg){height="12.5em"}
+:::
+::::
+
+## Example: Heapsort
+
+::: {.sm}
+**Round 9: move the last element, 18, to the top**
+:::
+
+:::: {.columns}
+::: {.column width="40%"}
+::: {.codewrap style="font-size:1.0em"}
+<pre class="pseudocode" style="width:100%;box-sizing:border-box">build a min-heap from the list
+<b>For</b> <i>i</i> = 1 to <i>n</i>:
+      <i>B</i>[<i>i</i>] &larr; the top of the heap
+<span class="hl">      move the last element to the top</span>
+      <b>While</b> it is larger than a child:
+            swap it with its smaller child</pre>
+:::
+
+::: {.sm}
+Elements that move have an orange ring. $B$ is the sorted output.
+:::
+:::
+
+::: {.column width="60%"}
+![](figures/07-heapsort-29.svg){height="12.5em"}
+:::
+::::
+
+## Example: Heapsort
+
+::: {.sm}
+**Round 10: extract the minimum, 18, and place it in B[10]**
+:::
+
+:::: {.columns}
+::: {.column width="40%"}
+::: {.codewrap style="font-size:1.0em"}
+<pre class="pseudocode" style="width:100%;box-sizing:border-box">build a min-heap from the list
+<b>For</b> <i>i</i> = 1 to <i>n</i>:
+<span class="hl">      <i>B</i>[<i>i</i>] &larr; the top of the heap</span>
+      move the last element to the top
+      <b>While</b> it is larger than a child:
+            swap it with its smaller child</pre>
+:::
+
+::: {.sm}
+Elements that move have an orange ring. $B$ is the sorted output.
+:::
+:::
+
+::: {.column width="60%"}
+![](figures/07-heapsort-30.svg){height="12.5em"}
+:::
+::::
+<!-- HEAPSORT-TRACE:END -->
+
+## Heapsort: Pseudocode
+
+::: {.codewrap style="font-size:1.05em"}
+<pre class="pseudocode" style="width:88%;margin:0 auto"><b>Procedure</b> HEAPSORT(<i>A</i>, <i>n</i>)
+<i>Inputs:</i>
+      <i>A</i>: an array
+      <i>n</i>: the number of elements in <i>A</i> to sort
+<i>Result:</i> an array <i>B</i> containing the elements of <i>A</i>, sorted
+
+build a binary min-heap <i>Q</i> from the elements of <i>A</i>
+let <i>B</i>[1..<i>n</i>] be a new array
+
+<b>For</b> <i>i</i> = 1 to <i>n</i>:
+      <i>B</i>[<i>i</i>] &larr; EXTRACT-MIN(<i>Q</i>)
+
+<b>return</b> <i>B</i></pre>
+:::
+
+::: {.source}
+See *Algorithms Unlocked* (Cormen, 2013, pp. 98&ndash;99)
+:::
+
+## To learn more about sorting
+
+:::: {.columns}
+::: {.column width="50%"}
+::: {.center-h}
+![](figures/sorting-visualisation.png){height="9.6em"}
+:::
+
+::: {.sm}
+**15 Sorting Algorithms in 6 Minutes** (Timo Bingmann): how the algorithms look and sound while they sort
+:::
+
+::: {.source}
+<https://www.youtube.com/watch?v=kPRA0W1kECg>
+:::
+:::
+
+::: {.column width="50%"}
+::: {.center-h}
+![](figures/sorting-folk-dance.jpg){height="9.6em"}
+:::
+
+::: {.sm}
+**Quick-sort with Hungarian folk dance** (AlgoRythmics): dancers with numbers act out the pivot and the partition
+:::
+
+::: {.source}
+<https://www.youtube.com/watch?v=ywWBy6J5gz8>
+:::
+:::
+::::
+
+## Why does this matter? Practical Python examples
+
+:::: {.columns}
+::: {.column width="55%"}
+![](figures/07-python-examples-notebook.png){width="100%"}
+:::
+
+::: {.column width="45%"}
+::: {.sm}
+- **Three algorithms, one list:** selection sort, mergesort and Python's `sorted` timed on growing lists
+- **Stability and ties:** selection sort reorders respondents of the same age
+- **Gains of a sorted list:** ten thousand lookups by binary search instead of linear scans
+:::
+:::
+::::
+
+::: {.source style="text-align:center"}
+<https://github.com/dgarcia-eu/ICSS/blob/main/PythonExamples/Examples07-SortingAlgorithms.ipynb>
+:::
+
+## Summary
+
+- A **stable** sort keeps equal keys in the order of the input
+- **Repeated minimum search** and **selection sort** move the minimum of the unsorted part to the sorted part. Inserting it is stable, swapping it is not
+- **Mergesort** divides the list in halves and does its work when it **merges** them. It is stable
+- **Quicksort** does its work when it **partitions** the list around a pivot, and it sorts in place
+- **Heapsort** builds a **min-heap** and extracts its minimum until the heap is empty
+
+**Next session:** Time Complexity

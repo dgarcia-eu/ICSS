@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 250" width="900" height="250" font-family="Arial, Helvetica, sans-serif">
+  <g transform="translate(0 0)">
+  <line x1="133.5" y1="53.4" x2="96.5" y2="92.6" stroke="#111" stroke-width="1.6"/>
+  <line x1="166.5" y1="53.4" x2="203.5" y2="92.6" stroke="#111" stroke-width="1.6"/>
+  <line x1="69.7" y1="131.7" x2="55.3" y2="162.3" stroke="#111" stroke-width="1.6"/>
+  <line x1="90.3" y1="131.7" x2="104.7" y2="162.3" stroke="#111" stroke-width="1.6"/>
+  <line x1="209.7" y1="131.7" x2="195.3" y2="162.3" stroke="#111" stroke-width="1.6"/>
+  <circle cx="150.0" cy="36" r="24" fill="#fff" stroke="#e07b00" stroke-width="5"/>
+  <text x="150.0" y="43.2" text-anchor="middle" font-size="20" fill="#111" font-weight="normal" font-style="normal">3</text>
+  <circle cx="80.0" cy="110" r="24" fill="#fff" stroke="#111" stroke-width="1.6"/>
+  <text x="80.0" y="117.2" text-anchor="middle" font-size="20" fill="#111" font-weight="normal" font-style="normal">9</text>
+  <circle cx="220.0" cy="110" r="24" fill="#fff" stroke="#111" stroke-width="1.6"/>
+  <text x="220.0" y="117.2" text-anchor="middle" font-size="20" fill="#111" font-weight="normal" font-style="normal">5</text>
+  <circle cx="45.0" cy="184" r="24" fill="#fff" stroke="#111" stroke-width="1.6"/>
+  <text x="45.0" y="191.2" text-anchor="middle" font-size="20" fill="#111" font-weight="normal" font-style="normal">10</text>
+  <circle cx="115.0" cy="184" r="24" fill="#fff" stroke="#111" stroke-width="1.6"/>
+  <text x="115.0" y="191.2" text-anchor="middle" font-size="20" fill="#111" font-weight="normal" font-style="normal">12</text>
+  <circle cx="185.0" cy="184" r="24" fill="#fff" stroke="#111" stroke-width="1.6"/>
+  <text x="185.0" y="191.2" text-anchor="middle" font-size="20" fill="#111" font-weight="normal" font-style="normal">6</text>
+  <text x="150.0" y="236.0" text-anchor="middle" font-size="17" fill="#444" font-weight="normal" font-style="normal">the minimum is 3</text>
+  </g>
+  <g transform="translate(300 0)">
+  <line x1="133.5" y1="53.4" x2="96.5" y2="92.6" stroke="#111" stroke-width="1.6"/>
+  <line x1="166.5" y1="53.4" x2="203.5" y2="92.6" stroke="#111" stroke-width="1.6"/>
+  <line x1="69.7" y1="131.7" x2="55.3" y2="162.3" stroke="#111" stroke-width="1.6"/>
+  <line x1="90.3" y1="131.7" x2="104.7" y2="162.3" stroke="#111" stroke-width="1.6"/>
+  <circle cx="185.0" cy="184" r="24" fill="none" stroke="#999" stroke-width="1.6" stroke-dasharray="6 5"/>
+  <circle cx="150.0" cy="36" r="24" fill="#fff" stroke="#e07b00" stroke-width="5"/>
+  <text x="150.0" y="43.2" text-anchor="middle" font-size="20" fill="#111" font-weight="normal" font-style="normal">6</text>
+  <circle cx="80.0" cy="110" r="24" fill="#fff" stroke="#111" stroke-width="1.6"/>
+  <text x="80.0" y="117.2" text-anchor="middle" font-size="20" fill="#111" font-weight="normal" font-style="normal">9</text>
+  <circle cx="220.0" cy="110" r="24" fill="#fff" stroke="#111" stroke-width="1.6"/>
+  <text x="220.0" y="117.2" text-anchor="middle" font-size="20" fill="#111" font-weight="normal" font-style="normal">5</text>
+  <circle cx="45.0" cy="184" r="24" fill="#fff" stroke="#111" stroke-width="1.6"/>
+  <text x="45.0" y="191.2" text-anchor="middle" font-size="20" fill="#111" font-weight="normal" font-style="normal">10</text>
+  <circle cx="115.0" cy="184" r="24" fill="#fff" stroke="#111" stroke-width="1.6"/>
+  <text x="115.0" y="191.2" text-anchor="middle" font-size="20" fill="#111" font-weight="normal" font-style="normal">12</text>
+  <text x="150.0" y="236.0" text-anchor="middle" font-size="17" fill="#444" font-weight="normal" font-style="normal">6 is moved to the top</text>
+  </g>
+  <g transform="translate(600 0)">
+  <line x1="133.5" y1="53.4" x2="96.5" y2="92.6" stroke="#111" stroke-width="1.6"/>
+  <line x1="166.5" y1="53.4" x2="203.5" y2="92.6" stroke="#e07b00" stroke-width="4.5"/>
+  <line x1="69.7" y1="131.7" x2="55.3" y2="162.3" stroke="#111" stroke-width="1.6"/>
+  <line x1="90.3" y1="131.7" x2="104.7" y2="162.3" stroke="#111" stroke-width="1.6"/>
+  <circle cx="150.0" cy="36" r="24" fill="#fff" stroke="#e07b00" stroke-width="5"/>
+  <text x="150.0" y="43.2" text-anchor="middle" font-size="20" fill="#111" font-weight="normal" font-style="normal">5</text>
+  <circle cx="80.0" cy="110" r="24" fill="#fff" stroke="#111" stroke-width="1.6"/>
+  <text x="80.0" y="117.2" text-anchor="middle" font-size="20" fill="#111" font-weight="normal" font-style="normal">9</text>
+  <circle cx="220.0" cy="110" r="24" fill="#fff" stroke="#e07b00" stroke-width="5"/>
+  <text x="220.0" y="117.2" text-anchor="middle" font-size="20" fill="#111" font-weight="normal" font-style="normal">6</text>
+  <circle cx="45.0" cy="184" r="24" fill="#fff" stroke="#111" stroke-width="1.6"/>
+  <text x="45.0" y="191.2" text-anchor="middle" font-size="20" fill="#111" font-weight="normal" font-style="normal">10</text>
+  <circle cx="115.0" cy="184" r="24" fill="#fff" stroke="#111" stroke-width="1.6"/>
+  <text x="115.0" y="191.2" text-anchor="middle" font-size="20" fill="#111" font-weight="normal" font-style="normal">12</text>
+  <text x="150.0" y="236.0" text-anchor="middle" font-size="17" fill="#444" font-weight="normal" font-style="normal">6 and 5 are swapped</text>
+  </g>
+</svg>

@@ -96,7 +96,8 @@ Recursion vs. iteration; Properties of recursive algorithms
 
 **Session 07: Sorting Algorithms** (02.12 – 08.12)  
 Selection sort; Insertion sort; Divide and conquer algorithms; Merge sort; Quick sort.  
-*Reference(s): Chapter 2, 3 of 'Algorithms Unlocked' by Cormen.*
+*Reference(s): Chapter 2, 3 of 'Algorithms Unlocked' by Cormen.*  
+[**Slides**](https://dgarcia-eu.github.io/ICSS/Slides/07-SortingAlgorithms/ICSS-2026-07-SortingAlgorithms.html) - [**Transcript**](https://dgarcia-eu.github.io/ICSS/Transcripts/07-SortingAlgorithms.html) - [**Exercise sheet**](https://dgarcia-eu.github.io/ICSS/Exercises/Exercise07.html)
 
 **Session 08: Algorithmic Complexity** (09.12 – 15.12)  
 Runtime analysis; Asymptotic notation; Applications to search and sorting  

@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 396" width="1000" height="396" font-family="Arial, Helvetica, sans-serif">
+  <line x1="473.6" y1="43.3" x2="311.4" y2="100.7" stroke="#111" stroke-width="1.6"/>
+  <line x1="526.4" y1="43.3" x2="688.6" y2="100.7" stroke="#111" stroke-width="1.6"/>
+  <line x1="262.1" y1="126.2" x2="200.4" y2="169.8" stroke="#111" stroke-width="1.6"/>
+  <line x1="307.9" y1="126.2" x2="369.6" y2="169.8" stroke="#111" stroke-width="1.6"/>
+  <line x1="692.1" y1="126.2" x2="630.4" y2="169.8" stroke="#111" stroke-width="1.6"/>
+  <line x1="737.9" y1="126.2" x2="799.6" y2="169.8" stroke="#111" stroke-width="1.6"/>
+  <line x1="161.3" y1="208.9" x2="139.9" y2="239.1" stroke="#111" stroke-width="1.6"/>
+  <line x1="193.7" y1="208.9" x2="215.1" y2="239.1" stroke="#111" stroke-width="1.6"/>
+  <line x1="376.3" y1="208.9" x2="354.9" y2="239.1" stroke="#111" stroke-width="1.6"/>
+  <circle cx="500.0" cy="34" r="28" fill="#fff" stroke="#111" stroke-width="1.6"/>
+  <text x="500.0" y="42.6" text-anchor="middle" font-size="24" fill="#111" font-weight="normal" font-style="normal">2</text>
+  <text x="535.0" y="41.0" text-anchor="start" font-size="20" fill="#1f6fb2" font-weight="normal" font-style="normal">1</text>
+  <circle cx="285.0" cy="110" r="28" fill="#fff" stroke="#111" stroke-width="1.6"/>
+  <text x="285.0" y="118.6" text-anchor="middle" font-size="24" fill="#111" font-weight="normal" font-style="normal">4</text>
+  <text x="320.0" y="117.0" text-anchor="start" font-size="20" fill="#1f6fb2" font-weight="normal" font-style="normal">2</text>
+  <circle cx="715.0" cy="110" r="28" fill="#fff" stroke="#111" stroke-width="1.6"/>
+  <text x="715.0" y="118.6" text-anchor="middle" font-size="24" fill="#111" font-weight="normal" font-style="normal">14</text>
+  <text x="750.0" y="117.0" text-anchor="start" font-size="20" fill="#1f6fb2" font-weight="normal" font-style="normal">3</text>
+  <circle cx="177.5" cy="186" r="28" fill="#fff" stroke="#111" stroke-width="1.6"/>
+  <text x="177.5" y="194.6" text-anchor="middle" font-size="24" fill="#111" font-weight="normal" font-style="normal">10</text>
+  <text x="212.5" y="193.0" text-anchor="start" font-size="20" fill="#1f6fb2" font-weight="normal" font-style="normal">4</text>
+  <circle cx="392.5" cy="186" r="28" fill="#fff" stroke="#111" stroke-width="1.6"/>
+  <text x="392.5" y="194.6" text-anchor="middle" font-size="24" fill="#111" font-weight="normal" font-style="normal">8</text>
+  <text x="427.5" y="193.0" text-anchor="start" font-size="20" fill="#1f6fb2" font-weight="normal" font-style="normal">5</text>
+  <circle cx="607.5" cy="186" r="28" fill="#fff" stroke="#111" stroke-width="1.6"/>
+  <text x="607.5" y="194.6" text-anchor="middle" font-size="24" fill="#111" font-weight="normal" font-style="normal">15</text>
+  <text x="642.5" y="193.0" text-anchor="start" font-size="20" fill="#1f6fb2" font-weight="normal" font-style="normal">6</text>
+  <circle cx="822.5" cy="186" r="28" fill="#fff" stroke="#111" stroke-width="1.6"/>
+  <text x="822.5" y="194.6" text-anchor="middle" font-size="24" fill="#111" font-weight="normal" font-style="normal">18</text>
+  <text x="857.5" y="193.0" text-anchor="start" font-size="20" fill="#1f6fb2" font-weight="normal" font-style="normal">7</text>
+  <circle cx="123.8" cy="262" r="28" fill="#fff" stroke="#111" stroke-width="1.6"/>
+  <text x="123.8" y="270.6" text-anchor="middle" font-size="24" fill="#111" font-weight="normal" font-style="normal">17</text>
+  <text x="158.8" y="269.0" text-anchor="start" font-size="20" fill="#1f6fb2" font-weight="normal" font-style="normal">8</text>
+  <circle cx="231.2" cy="262" r="28" fill="#fff" stroke="#111" stroke-width="1.6"/>
+  <text x="231.2" y="270.6" text-anchor="middle" font-size="24" fill="#111" font-weight="normal" font-style="normal">11</text>
+  <text x="266.2" y="269.0" text-anchor="start" font-size="20" fill="#1f6fb2" font-weight="normal" font-style="normal">9</text>
+  <circle cx="338.8" cy="262" r="28" fill="#fff" stroke="#111" stroke-width="1.6"/>
+  <text x="338.8" y="270.6" text-anchor="middle" font-size="24" fill="#111" font-weight="normal" font-style="normal">16</text>
+  <text x="373.8" y="269.0" text-anchor="start" font-size="20" fill="#1f6fb2" font-weight="normal" font-style="normal">10</text>
+  <text x="356.0" y="353.0" text-anchor="end" font-size="22" fill="#111" font-weight="normal" font-style="normal">Min-heap as an array:</text>
+  <rect x="372.0" y="322.0" width="58" height="44" fill="#fff" stroke="#111" stroke-width="1.4"/>
+  <text x="401.0" y="351.9" text-anchor="middle" font-size="22" fill="#111" font-weight="normal" font-style="normal">2</text>
+  <text x="401.0" y="388.0" text-anchor="middle" font-size="20" fill="#1f6fb2" font-weight="normal" font-style="normal">1</text>
+  <rect x="430.0" y="322.0" width="58" height="44" fill="#fff" stroke="#111" stroke-width="1.4"/>
+  <text x="459.0" y="351.9" text-anchor="middle" font-size="22" fill="#111" font-weight="normal" font-style="normal">4</text>
+  <text x="459.0" y="388.0" text-anchor="middle" font-size="20" fill="#1f6fb2" font-weight="normal" font-style="normal">2</text>
+  <rect x="488.0" y="322.0" width="58" height="44" fill="#fff" stroke="#111" stroke-width="1.4"/>
+  <text x="517.0" y="351.9" text-anchor="middle" font-size="22" fill="#111" font-weight="normal" font-style="normal">14</text>
+  <text x="517.0" y="388.0" text-anchor="middle" font-size="20" fill="#1f6fb2" font-weight="normal" font-style="normal">3</text>
+  <rect x="546.0" y="322.0" width="58" height="44" fill="#fff" stroke="#111" stroke-width="1.4"/>
+  <text x="575.0" y="351.9" text-anchor="middle" font-size="22" fill="#111" font-weight="normal" font-style="normal">10</text>
+  <text x="575.0" y="388.0" text-anchor="middle" font-size="20" fill="#1f6fb2" font-weight="normal" font-style="normal">4</text>
+  <rect x="604.0" y="322.0" width="58" height="44" fill="#fff" stroke="#111" stroke-width="1.4"/>
+  <text x="633.0" y="351.9" text-anchor="middle" font-size="22" fill="#111" font-weight="normal" font-style="normal">8</text>
+  <text x="633.0" y="388.0" text-anchor="middle" font-size="20" fill="#1f6fb2" font-weight="normal" font-style="normal">5</text>
+  <rect x="662.0" y="322.0" width="58" height="44" fill="#fff" stroke="#111" stroke-width="1.4"/>
+  <text x="691.0" y="351.9" text-anchor="middle" font-size="22" fill="#111" font-weight="normal" font-style="normal">15</text>
+  <text x="691.0" y="388.0" text-anchor="middle" font-size="20" fill="#1f6fb2" font-weight="normal" font-style="normal">6</text>
+  <rect x="720.0" y="322.0" width="58" height="44" fill="#fff" stroke="#111" stroke-width="1.4"/>
+  <text x="749.0" y="351.9" text-anchor="middle" font-size="22" fill="#111" font-weight="normal" font-style="normal">18</text>
+  <text x="749.0" y="388.0" text-anchor="middle" font-size="20" fill="#1f6fb2" font-weight="normal" font-style="normal">7</text>
+  <rect x="778.0" y="322.0" width="58" height="44" fill="#fff" stroke="#111" stroke-width="1.4"/>
+  <text x="807.0" y="351.9" text-anchor="middle" font-size="22" fill="#111" font-weight="normal" font-style="normal">17</text>
+  <text x="807.0" y="388.0" text-anchor="middle" font-size="20" fill="#1f6fb2" font-weight="normal" font-style="normal">8</text>
+  <rect x="836.0" y="322.0" width="58" height="44" fill="#fff" stroke="#111" stroke-width="1.4"/>
+  <text x="865.0" y="351.9" text-anchor="middle" font-size="22" fill="#111" font-weight="normal" font-style="normal">11</text>
+  <text x="865.0" y="388.0" text-anchor="middle" font-size="20" fill="#1f6fb2" font-weight="normal" font-style="normal">9</text>
+  <rect x="894.0" y="322.0" width="58" height="44" fill="#fff" stroke="#111" stroke-width="1.4"/>
+  <text x="923.0" y="351.9" text-anchor="middle" font-size="22" fill="#111" font-weight="normal" font-style="normal">16</text>
+  <text x="923.0" y="388.0" text-anchor="middle" font-size="20" fill="#1f6fb2" font-weight="normal" font-style="normal">10</text>
+</svg>

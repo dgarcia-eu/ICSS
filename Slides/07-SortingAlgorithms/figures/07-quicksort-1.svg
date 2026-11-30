@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 952 448" width="952" height="448" font-family="Arial, Helvetica, sans-serif">
+  <rect x="12" y="12" width="116" height="50" fill="#fff" stroke="#9a9a9a" stroke-width="1"/>
+  <text x="70.0" y="47.0" text-anchor="middle" font-size="28" fill="#111" font-weight="normal" font-style="normal">7</text>
+  <rect x="128" y="12" width="116" height="50" fill="#fff" stroke="#9a9a9a" stroke-width="1"/>
+  <text x="186.0" y="47.0" text-anchor="middle" font-size="28" fill="#111" font-weight="normal" font-style="normal">2</text>
+  <rect x="244" y="12" width="116" height="50" fill="#fff" stroke="#9a9a9a" stroke-width="1"/>
+  <text x="302.0" y="47.0" text-anchor="middle" font-size="28" fill="#111" font-weight="normal" font-style="normal">3</text>
+  <rect x="360" y="12" width="116" height="50" fill="#fff" stroke="#9a9a9a" stroke-width="1"/>
+  <text x="418.0" y="47.0" text-anchor="middle" font-size="28" fill="#111" font-weight="normal" font-style="normal">6</text>
+  <rect x="476" y="12" width="116" height="50" fill="#fff" stroke="#9a9a9a" stroke-width="1"/>
+  <text x="534.0" y="47.0" text-anchor="middle" font-size="28" fill="#111" font-weight="normal" font-style="normal">8</text>
+  <rect x="592" y="12" width="116" height="50" fill="#fff" stroke="#9a9a9a" stroke-width="1"/>
+  <text x="650.0" y="47.0" text-anchor="middle" font-size="28" fill="#111" font-weight="normal" font-style="normal">5</text>
+  <rect x="708" y="12" width="116" height="50" fill="#fff" stroke="#9a9a9a" stroke-width="1"/>
+  <text x="766.0" y="47.0" text-anchor="middle" font-size="28" fill="#111" font-weight="normal" font-style="normal">1</text>
+  <rect x="824" y="12" width="116" height="50" fill="#fff" stroke="#9a9a9a" stroke-width="1"/>
+  <rect x="829" y="17" width="106" height="40" fill="none" stroke="#e07b00" stroke-width="4.5"/>
+  <text x="882.0" y="47.0" text-anchor="middle" font-size="28" fill="#111" font-weight="normal" font-style="normal">4</text>
+  <rect x="12" y="12" width="928" height="50" fill="none" stroke="#111" stroke-width="3"/>
+  <rect x="12" y="418" width="30" height="24" fill="#cceef9" stroke="#111" stroke-width="1.2"/>
+  <text x="52.0" y="437.0" text-anchor="start" font-size="20" fill="#111" font-weight="normal" font-style="normal">in its final place</text>
+  <rect x="274" y="420" width="26" height="20" fill="none" stroke="#e07b00" stroke-width="4.5"/>
+  <text x="312.0" y="437.0" text-anchor="start" font-size="20" fill="#111" font-weight="normal" font-style="normal">pivot</text>
+  <rect x="422" y="418" width="30" height="24" fill="none" stroke="#111" stroke-width="3"/>
+  <text x="462.0" y="437.0" text-anchor="start" font-size="20" fill="#111" font-weight="normal" font-style="normal">sublist still to sort</text>
+</svg>

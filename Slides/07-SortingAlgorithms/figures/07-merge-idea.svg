@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 410" width="1060" height="410" font-family="Arial, Helvetica, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6"
+            orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#111"/></marker>
+    <marker id="ao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5"
+            orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#e07b00"/></marker>
+  </defs>
+  <text x="40.0" y="44.0" text-anchor="start" font-size="24" fill="#111" font-weight="bold" font-style="normal">sorted list B</text>
+  <text x="636.0" y="44.0" text-anchor="start" font-size="24" fill="#111" font-weight="bold" font-style="normal">sorted list C</text>
+  <text x="186.0" y="390.0" text-anchor="start" font-size="24" fill="#111" font-weight="bold" font-style="normal">merged list A</text>
+  <line x1="679.0" y1="120" x2="229.0" y2="292" stroke="#555" stroke-width="2" marker-end="url(#a)"/>
+  <line x1="83.0" y1="120" x2="315.0" y2="292" stroke="#555" stroke-width="2" marker-end="url(#a)"/>
+  <line x1="169.0" y1="120" x2="401.0" y2="292" stroke="#555" stroke-width="2" marker-end="url(#a)"/>
+  <line x1="255.0" y1="120" x2="487.0" y2="292" stroke="#555" stroke-width="2" marker-end="url(#a)"/>
+  <line x1="765.0" y1="120" x2="573.0" y2="292" stroke="#555" stroke-width="2" marker-end="url(#a)"/>
+  <line x1="341.0" y1="120" x2="659.0" y2="292" stroke="#555" stroke-width="2" marker-end="url(#a)"/>
+  <line x1="851.0" y1="120" x2="745.0" y2="292" stroke="#555" stroke-width="2" marker-end="url(#a)"/>
+  <line x1="937.0" y1="120" x2="831.0" y2="292" stroke="#555" stroke-width="2" marker-end="url(#a)"/>
+  <rect x="40.0" y="60.0" width="86" height="56" fill="#cceef9" stroke="#111" stroke-width="1.4"/>
+  <text x="83.0" y="98.1" text-anchor="middle" font-size="28" fill="#111" font-weight="normal" font-style="normal">2</text>
+  <rect x="126.0" y="60.0" width="86" height="56" fill="#cceef9" stroke="#111" stroke-width="1.4"/>
+  <text x="169.0" y="98.1" text-anchor="middle" font-size="28" fill="#111" font-weight="normal" font-style="normal">3</text>
+  <rect x="212.0" y="60.0" width="86" height="56" fill="#cceef9" stroke="#111" stroke-width="1.4"/>
+  <text x="255.0" y="98.1" text-anchor="middle" font-size="28" fill="#111" font-weight="normal" font-style="normal">4</text>
+  <rect x="298.0" y="60.0" width="86" height="56" fill="#cceef9" stroke="#111" stroke-width="1.4"/>
+  <text x="341.0" y="98.1" text-anchor="middle" font-size="28" fill="#111" font-weight="normal" font-style="normal">6</text>
+  <rect x="636.0" y="60.0" width="86" height="56" fill="#ffd75e" stroke="#111" stroke-width="1.4"/>
+  <text x="679.0" y="98.1" text-anchor="middle" font-size="28" fill="#111" font-weight="normal" font-style="normal">1</text>
+  <rect x="722.0" y="60.0" width="86" height="56" fill="#ffd75e" stroke="#111" stroke-width="1.4"/>
+  <text x="765.0" y="98.1" text-anchor="middle" font-size="28" fill="#111" font-weight="normal" font-style="normal">5</text>
+  <rect x="808.0" y="60.0" width="86" height="56" fill="#ffd75e" stroke="#111" stroke-width="1.4"/>
+  <text x="851.0" y="98.1" text-anchor="middle" font-size="28" fill="#111" font-weight="normal" font-style="normal">7</text>
+  <rect x="894.0" y="60.0" width="86" height="56" fill="#ffd75e" stroke="#111" stroke-width="1.4"/>
+  <text x="937.0" y="98.1" text-anchor="middle" font-size="28" fill="#111" font-weight="normal" font-style="normal">8</text>
+  <rect x="186.0" y="300.0" width="86" height="56" fill="#ffd75e" stroke="#111" stroke-width="1.4"/>
+  <text x="229.0" y="338.1" text-anchor="middle" font-size="28" fill="#111" font-weight="normal" font-style="normal">1</text>
+  <rect x="272.0" y="300.0" width="86" height="56" fill="#cceef9" stroke="#111" stroke-width="1.4"/>
+  <text x="315.0" y="338.1" text-anchor="middle" font-size="28" fill="#111" font-weight="normal" font-style="normal">2</text>
+  <rect x="358.0" y="300.0" width="86" height="56" fill="#cceef9" stroke="#111" stroke-width="1.4"/>
+  <text x="401.0" y="338.1" text-anchor="middle" font-size="28" fill="#111" font-weight="normal" font-style="normal">3</text>
+  <rect x="444.0" y="300.0" width="86" height="56" fill="#cceef9" stroke="#111" stroke-width="1.4"/>
+  <text x="487.0" y="338.1" text-anchor="middle" font-size="28" fill="#111" font-weight="normal" font-style="normal">4</text>
+  <rect x="530.0" y="300.0" width="86" height="56" fill="#ffd75e" stroke="#111" stroke-width="1.4"/>
+  <text x="573.0" y="338.1" text-anchor="middle" font-size="28" fill="#111" font-weight="normal" font-style="normal">5</text>
+  <rect x="616.0" y="300.0" width="86" height="56" fill="#cceef9" stroke="#111" stroke-width="1.4"/>
+  <text x="659.0" y="338.1" text-anchor="middle" font-size="28" fill="#111" font-weight="normal" font-style="normal">6</text>
+  <rect x="702.0" y="300.0" width="86" height="56" fill="#ffd75e" stroke="#111" stroke-width="1.4"/>
+  <text x="745.0" y="338.1" text-anchor="middle" font-size="28" fill="#111" font-weight="normal" font-style="normal">7</text>
+  <rect x="788.0" y="300.0" width="86" height="56" fill="#ffd75e" stroke="#111" stroke-width="1.4"/>
+  <text x="831.0" y="338.1" text-anchor="middle" font-size="28" fill="#111" font-weight="normal" font-style="normal">8</text>
+</svg>
