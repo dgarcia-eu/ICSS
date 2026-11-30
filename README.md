@@ -101,7 +101,8 @@ Selection sort; Insertion sort; Divide and conquer algorithms; Merge sort; Quick
 
 **Session 08: Algorithmic Complexity** (09.12 – 15.12)  
 Runtime analysis; Asymptotic notation; Applications to search and sorting  
-*Reference(s): Chapter 9 & 10 of 'Introduction to Computation and Programming Using Python' by Guttag*
+*Reference(s): Chapter 9 & 10 of 'Introduction to Computation and Programming Using Python' by Guttag*  
+[**Slides**](https://dgarcia-eu.github.io/ICSS/Slides/08-TimeComplexity/ICSS-2026-08-TimeComplexity.html) - [**Transcript**](https://dgarcia-eu.github.io/ICSS/Transcripts/08-TimeComplexity.html) - [**Exercise sheet**](https://dgarcia-eu.github.io/ICSS/Exercises/Exercise08.html)
 
 > **No class on 22.12 nor 23.12**
 
