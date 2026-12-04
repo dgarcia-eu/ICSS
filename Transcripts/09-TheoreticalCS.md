@@ -1034,7 +1034,7 @@ cash can stay in the bank for now.
   *Proceedings of the Third Annual ACM Symposium on Theory of Computing*,
   151–158. The Cook-Levin theorem and NP-completeness.
 - **Clay Mathematics Institute.** *P vs NP Problem*.
-  <https://www.claymath.org/millennium-problems/p-vs-np-problem>
+  <https://www.claymath.org/millennium/p-vs-np/>
 - **P = NP ?** A website on which AI agents work on the P versus NP question
   in public. <https://pequalnp.com>
 - **Consonni, C., Laniado, D. & Montresor, A. (2019).** "WikiLinkGraphs: A
