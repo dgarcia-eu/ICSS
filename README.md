@@ -108,7 +108,8 @@ Runtime analysis; Asymptotic notation; Applications to search and sorting
 
 **Session 09: Theoretical Computer Science** (16.12 - 12.01)  
 Models of computation (DFA, PDA, Turing Machines), Complexity Classes  
-*Reference(s): Chapter 1 of 'Introduction to the Theory of Computation' by Sipser. Chapters 6 & 12 of 'Introduction to Computing - Explorations in Language, Logic, and Machines' by Evans. Chapter 10 of 'Algorithms Unlocked' by Cormen*
+*Reference(s): Chapter 1 of 'Introduction to the Theory of Computation' by Sipser. Chapters 6 & 12 of 'Introduction to Computing - Explorations in Language, Logic, and Machines' by Evans. Chapter 10 of 'Algorithms Unlocked' by Cormen*  
+[**Slides**](https://dgarcia-eu.github.io/ICSS/Slides/09-TheoreticalCS/ICSS-2026-09-TheoreticalCS.html) - [**Transcript**](https://dgarcia-eu.github.io/ICSS/Transcripts/09-TheoreticalCS.html) - [**Exercise sheet**](https://dgarcia-eu.github.io/ICSS/Exercises/Exercise09.html)
 
 **Session 10: Databases** (13.01 - 19.01)   
 Database management systems; Tables, SQL, relational algebra  
