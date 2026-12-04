@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 446" width="580" height="446" font-family="Arial, Helvetica, sans-serif">
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#111"/></marker><marker id="ao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e07b00"/></marker></defs>
+  <text x="283.0" y="34" text-anchor="middle" font-size="24" fill="#111" font-weight="normal" font-style="normal">tape of infinitely many cells</text>
+  <text x="34" y="86" text-anchor="middle" font-size="26" fill="#111" font-weight="normal" font-style="normal">…</text>
+  <text x="532" y="86" text-anchor="middle" font-size="26" fill="#111" font-weight="normal" font-style="normal">…</text>
+  <rect x="58" y="54" width="50" height="50" fill="#fff" stroke="#111" stroke-width="1.6"/>
+  <text x="83.0" y="88.36" text-anchor="middle" font-size="26" fill="#111" font-weight="normal" font-style="normal">#</text>
+  <rect x="108" y="54" width="50" height="50" fill="#fff" stroke="#111" stroke-width="1.6"/>
+  <text x="133.0" y="88.36" text-anchor="middle" font-size="26" fill="#111" font-weight="normal" font-style="normal">#</text>
+  <rect x="158" y="54" width="50" height="50" fill="#fde3a7" stroke="#e07b00" stroke-width="4"/>
+  <text x="183.0" y="88.36" text-anchor="middle" font-size="26" fill="#111" font-weight="normal" font-style="normal">a</text>
+  <rect x="208" y="54" width="50" height="50" fill="#fff" stroke="#111" stroke-width="1.6"/>
+  <text x="233.0" y="88.36" text-anchor="middle" font-size="26" fill="#111" font-weight="normal" font-style="normal">b</text>
+  <rect x="258" y="54" width="50" height="50" fill="#fff" stroke="#111" stroke-width="1.6"/>
+  <text x="283.0" y="88.36" text-anchor="middle" font-size="26" fill="#111" font-weight="normal" font-style="normal">c</text>
+  <rect x="308" y="54" width="50" height="50" fill="#fff" stroke="#111" stroke-width="1.6"/>
+  <text x="333.0" y="88.36" text-anchor="middle" font-size="26" fill="#111" font-weight="normal" font-style="normal">b</text>
+  <rect x="358" y="54" width="50" height="50" fill="#fff" stroke="#111" stroke-width="1.6"/>
+  <text x="383.0" y="88.36" text-anchor="middle" font-size="26" fill="#111" font-weight="normal" font-style="normal">a</text>
+  <rect x="408" y="54" width="50" height="50" fill="#fff" stroke="#111" stroke-width="1.6"/>
+  <text x="433.0" y="88.36" text-anchor="middle" font-size="26" fill="#111" font-weight="normal" font-style="normal">#</text>
+  <rect x="458" y="54" width="50" height="50" fill="#fff" stroke="#111" stroke-width="1.6"/>
+  <text x="483.0" y="88.36" text-anchor="middle" font-size="26" fill="#111" font-weight="normal" font-style="normal">#</text>
+  <path d="M 183.0 196 L 183.0 112" fill="none" stroke="#e07b00" stroke-width="4" marker-end="url(#ao)"/>
+  <path d="M 171.0 124 L 117.0 124" fill="none" stroke="#e07b00" stroke-width="4" marker-end="url(#ao)"/>
+  <path d="M 195.0 124 L 249.0 124" fill="none" stroke="#e07b00" stroke-width="4" marker-end="url(#ao)"/>
+  <text x="267.0" y="132" text-anchor="start" font-size="24" fill="#111" font-weight="normal" font-style="normal">the head reads and writes</text>
+  <text x="267.0" y="160" text-anchor="start" font-size="24" fill="#111" font-weight="normal" font-style="normal">one cell, then moves left</text>
+  <text x="267.0" y="188" text-anchor="start" font-size="24" fill="#111" font-weight="normal" font-style="normal">or right, or stays</text>
+  <rect x="24" y="196" width="532" height="236" rx="6" fill="#cceef9" stroke="#111" stroke-width="2"/>
+  <text x="40" y="226" text-anchor="start" font-size="23" fill="#111" font-weight="bold" font-style="normal">control</text>
+  <circle cx="110" cy="292" r="34" fill="#fff" stroke="#111" stroke-width="2"/>
+  <text x="110" y="299.35" text-anchor="middle" font-size="21" fill="#111" font-weight="normal" font-style="normal">z0</text>
+  <circle cx="230" cy="292" r="34" fill="#fde3a7" stroke="#e07b00" stroke-width="4"/>
+  <text x="230" y="299.35" text-anchor="middle" font-size="21" fill="#111" font-weight="normal" font-style="normal">z1</text>
+  <circle cx="350" cy="292" r="34" fill="#fff" stroke="#111" stroke-width="2"/>
+  <text x="350" y="299.35" text-anchor="middle" font-size="21" fill="#111" font-weight="normal" font-style="normal">z2</text>
+  <path d="M 144.0 292.0 L 193.0 292.0" fill="none" stroke="#111" stroke-width="2" marker-end="url(#a)"/>
+  <path d="M 264.0 292.0 L 313.0 292.0" fill="none" stroke="#111" stroke-width="2" marker-end="url(#a)"/>
+  <path d="M 330 320 Q 230 372 132 320" fill="none" stroke="#111" stroke-width="2" marker-end="url(#a)"/>
+  <text x="470" y="284" text-anchor="middle" font-size="21" fill="#111" font-weight="normal" font-style="normal">current</text>
+  <text x="470" y="310" text-anchor="middle" font-size="21" fill="#111" font-weight="bold" font-style="normal">state: z1</text>
+  <rect x="40" y="364" width="500" height="54" rx="4" fill="#fff" stroke="#111" stroke-width="1.6"/>
+  <text x="290" y="388" text-anchor="middle" font-size="19" fill="#444" font-weight="normal" font-style="normal">table of instructions</text>
+  <text x="290" y="411" text-anchor="middle" font-size="19" fill="#111" font-weight="normal" font-style="normal">(state, symbol read)  →  (next state, symbol to write, move)</text>
+</svg>

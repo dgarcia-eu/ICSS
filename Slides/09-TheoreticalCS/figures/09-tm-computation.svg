@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 448" width="560" height="448" font-family="Arial, Helvetica, sans-serif">
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#111"/></marker><marker id="ao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e07b00"/></marker></defs>
+  <text x="100" y="34" text-anchor="middle" font-size="24" fill="#111" font-weight="normal" font-style="normal">Deterministic</text>
+  <text x="430" y="34" text-anchor="middle" font-size="24" fill="#111" font-weight="normal" font-style="normal">Nondeterministic</text>
+  <circle cx="100" cy="70" r="5" fill="#111"/>
+  <circle cx="100" cy="120" r="5" fill="#111"/>
+  <circle cx="100" cy="170" r="5" fill="#111"/>
+  <circle cx="100" cy="220" r="5" fill="#111"/>
+  <path d="M 100.0 75.0 L 100.0 112.0" fill="none" stroke="#111" stroke-width="1.8" marker-end="url(#a)"/>
+  <path d="M 100.0 125.0 L 100.0 162.0" fill="none" stroke="#111" stroke-width="1.8" marker-end="url(#a)"/>
+  <path d="M 100.0 175.0 L 100.0 212.0" fill="none" stroke="#111" stroke-width="1.8" marker-end="url(#a)"/>
+  <path d="M 100 225 L 100 262" fill="none" stroke="#111" stroke-width="1.8" marker-end="url(#a)"/>
+  <circle cx="100" cy="288" r="2.4" fill="#111"/>
+  <circle cx="100" cy="304" r="2.4" fill="#111"/>
+  <circle cx="100" cy="320" r="2.4" fill="#111"/>
+  <path d="M 100 342 L 100 372" fill="none" stroke="#111" stroke-width="1.8" marker-end="url(#a)"/>
+  <circle cx="100" cy="380" r="5" fill="#111"/>
+  <path d="M 100.0 385.0 L 100.0 418.0" fill="none" stroke="#111" stroke-width="1.8" marker-end="url(#a)"/>
+  <circle cx="100" cy="426" r="5" fill="#111"/>
+  <text x="116" y="434" text-anchor="start" font-size="24" fill="#111" font-weight="normal" font-style="normal">accept/reject</text>
+  <path d="M 426.7 73.7 L 390.4 114.1" fill="none" stroke="#111" stroke-width="1.8" marker-end="url(#a)"/>
+  <path d="M 433.3 73.7 L 469.6 114.1" fill="none" stroke="#111" stroke-width="1.8" marker-end="url(#a)"/>
+  <path d="M 381.9 123.9 L 350.9 163.7" fill="none" stroke="#111" stroke-width="1.8" marker-end="url(#a)"/>
+  <path d="M 384.5 125.0 L 380.8 162.0" fill="none" stroke="#111" stroke-width="1.8" marker-end="url(#a)"/>
+  <path d="M 387.4 124.4 L 408.2 163.0" fill="none" stroke="#111" stroke-width="1.8" marker-end="url(#a)"/>
+  <path d="M 474.1 124.9 L 467.4 162.1" fill="none" stroke="#111" stroke-width="1.8" marker-end="url(#a)"/>
+  <path d="M 477.4 124.4 L 498.2 163.0" fill="none" stroke="#111" stroke-width="1.8" marker-end="url(#a)"/>
+  <path d="M 378.3 174.7 L 364.7 212.5" fill="none" stroke="#111" stroke-width="1.8" marker-end="url(#a)"/>
+  <path d="M 381.2 174.9 L 390.1 212.2" fill="none" stroke="#111" stroke-width="1.8" marker-end="url(#a)"/>
+  <path d="M 413.0 174.9 L 420.4 212.2" fill="none" stroke="#111" stroke-width="1.8" marker-end="url(#a)"/>
+  <path d="M 465.2 174.9 L 459.3 212.1" fill="none" stroke="#111" stroke-width="1.8" marker-end="url(#a)"/>
+  <path d="M 501.0 174.9 L 493.6 212.2" fill="none" stroke="#111" stroke-width="1.8" marker-end="url(#a)"/>
+  <path d="M 504.0 174.6 L 520.8 212.7" fill="none" stroke="#111" stroke-width="1.8" marker-end="url(#a)"/>
+  <circle cx="392" cy="220" r="5" fill="#111"/>
+  <circle cx="458" cy="220" r="5" fill="#111"/>
+  <circle cx="430" cy="70" r="5" fill="#111"/>
+  <circle cx="475" cy="120" r="5" fill="#111"/>
+  <circle cx="362" cy="220" r="5" fill="#111"/>
+  <circle cx="492" cy="220" r="5" fill="#111"/>
+  <circle cx="346" cy="170" r="5" fill="#111"/>
+  <circle cx="466" cy="170" r="5" fill="#111"/>
+  <circle cx="412" cy="170" r="5" fill="#111"/>
+  <circle cx="502" cy="170" r="5" fill="#111"/>
+  <circle cx="380" cy="170" r="5" fill="#111"/>
+  <circle cx="524" cy="220" r="5" fill="#111"/>
+  <circle cx="422" cy="220" r="5" fill="#111"/>
+  <circle cx="385" cy="120" r="5" fill="#111"/>
+  <text x="334" y="198" text-anchor="end" font-size="24" fill="#111" font-weight="normal" font-style="normal">reject</text>
+  <circle cx="430" cy="288" r="2.4" fill="#111"/>
+  <circle cx="430" cy="304" r="2.4" fill="#111"/>
+  <circle cx="430" cy="320" r="2.4" fill="#111"/>
+  <path d="M 482 318 L 477 356" fill="none" stroke="#111" stroke-width="1.8" marker-end="url(#a)"/>
+  <circle cx="476" cy="364" r="5" fill="#111"/>
+  <text x="490" y="372" text-anchor="start" font-size="24" fill="#111" font-weight="normal" font-style="normal">accept</text>
+  <path d="M 412 380 L 408 418" fill="none" stroke="#111" stroke-width="1.8" marker-end="url(#a)"/>
+  <circle cx="407" cy="426" r="5" fill="#111"/>
+  <text x="422" y="434" text-anchor="start" font-size="24" fill="#111" font-weight="normal" font-style="normal">reject</text>
+</svg>

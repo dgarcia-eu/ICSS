@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 428" width="640" height="428" font-family="Arial, Helvetica, sans-serif">
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#111"/></marker><marker id="ao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e07b00"/></marker></defs>
+  <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#cc2222"/></marker></defs>
+  <path d="M 8 70 L 32 70" fill="none" stroke="#111" stroke-width="2" marker-end="url(#a)"/>
+  <path d="M 102.0 70.0 L 163.0 70.0" fill="none" stroke="#111" stroke-width="2" marker-end="url(#a)"/>
+  <text x="134.0" y="58" text-anchor="middle" font-size="24" fill="#111" font-weight="normal" font-style="normal">a</text>
+  <path d="M 230.0 70.0 L 291.0 70.0" fill="none" stroke="#111" stroke-width="2" marker-end="url(#a)"/>
+  <text x="262.0" y="58" text-anchor="middle" font-size="24" fill="#111" font-weight="normal" font-style="normal">a</text>
+  <path d="M 358.0 70.0 L 419.0 70.0" fill="none" stroke="#111" stroke-width="2" marker-end="url(#a)"/>
+  <text x="390.0" y="58" text-anchor="middle" font-size="24" fill="#111" font-weight="normal" font-style="normal">a</text>
+  <path d="M 183.9 98.7 L 88.1 293.2" fill="none" stroke="#111" stroke-width="2" marker-end="url(#a)"/>
+  <text x="156.0" y="200" text-anchor="middle" font-size="24" fill="#111" font-weight="normal" font-style="normal">b</text>
+  <path d="M 311.9 98.7 L 213.5 298.6" fill="none" stroke="#111" stroke-width="2" marker-end="url(#a)"/>
+  <text x="284.0" y="200" text-anchor="middle" font-size="24" fill="#111" font-weight="normal" font-style="normal">b</text>
+  <path d="M 439.9 98.7 L 341.5 298.6" fill="none" stroke="#111" stroke-width="2" marker-end="url(#a)"/>
+  <text x="412.0" y="200" text-anchor="middle" font-size="24" fill="#111" font-weight="normal" font-style="normal">b</text>
+  <path d="M 294.0 330.0 L 233.0 330.0" fill="none" stroke="#111" stroke-width="2" marker-end="url(#a)"/>
+  <text x="262.0" y="362" text-anchor="middle" font-size="24" fill="#111" font-weight="normal" font-style="normal">b</text>
+  <path d="M 166.0 330.0 L 111.0 330.0" fill="none" stroke="#111" stroke-width="2" marker-end="url(#a)"/>
+  <text x="134.0" y="362" text-anchor="middle" font-size="24" fill="#111" font-weight="normal" font-style="normal">b</text>
+  <circle cx="70" cy="70" r="32" fill="#fff" stroke="#111" stroke-width="2"/>
+  <text x="70" y="76.65" text-anchor="middle" font-size="19" fill="#111" font-weight="normal" font-style="normal">start</text>
+  <circle cx="198" cy="70" r="32" fill="#fff" stroke="#111" stroke-width="2"/>
+  <text x="198" y="76.65" text-anchor="middle" font-size="19" fill="#111" font-weight="normal" font-style="normal">a</text>
+  <circle cx="326" cy="70" r="32" fill="#fff" stroke="#111" stroke-width="2"/>
+  <text x="326" y="76.65" text-anchor="middle" font-size="19" fill="#111" font-weight="normal" font-style="normal">aa</text>
+  <circle cx="454" cy="70" r="32" fill="#fff" stroke="#111" stroke-width="2"/>
+  <text x="454" y="76.65" text-anchor="middle" font-size="19" fill="#111" font-weight="normal" font-style="normal">aaa</text>
+  <circle cx="70" cy="330" r="38" fill="none" stroke="#111" stroke-width="2"/>
+  <circle cx="70" cy="330" r="32" fill="#fff" stroke="#111" stroke-width="2"/>
+  <text x="70" y="337.0" text-anchor="middle" font-size="20" fill="#111" font-weight="normal" font-style="normal">ok</text>
+  <circle cx="198" cy="330" r="32" fill="#fff" stroke="#111" stroke-width="2"/>
+  <text x="198" y="334.9" text-anchor="middle" font-size="14" fill="#111" font-weight="normal" font-style="normal">1 b left</text>
+  <circle cx="326" cy="330" r="32" fill="#fff" stroke="#111" stroke-width="2"/>
+  <text x="326" y="334.9" text-anchor="middle" font-size="14" fill="#111" font-weight="normal" font-style="normal">2 b left</text>
+  <path d="M 486 70 L 550 70" fill="none" stroke="#cc2222" stroke-width="3" marker-end="url(#ar)"/>
+  <text x="520" y="58" text-anchor="middle" font-size="24" fill="#cc2222" font-weight="normal" font-style="normal">a</text>
+  <text x="578" y="78" text-anchor="middle" font-size="40" fill="#cc2222" font-weight="bold" font-style="normal">?</text>
+  <text x="320" y="412" text-anchor="middle" font-size="22" fill="#444" font-weight="normal" font-style="normal">for every larger n the automaton needs more states</text>
+</svg>

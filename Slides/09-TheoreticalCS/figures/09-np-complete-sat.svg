@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 592" width="640" height="592" font-family="Arial, Helvetica, sans-serif">
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#111"/></marker><marker id="ao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e07b00"/></marker></defs>
+  <defs><marker id="ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#3e5496"/></marker></defs>
+  <ellipse cx="320" cy="275" rx="300" ry="260" fill="#f4fbfe" stroke="#111" stroke-width="2.5"/>
+  <text x="320" y="70" text-anchor="middle" font-size="30" fill="#111" font-weight="bold" font-style="normal">NP</text>
+  <ellipse cx="180" cy="308" rx="118" ry="135" fill="#cceef9" stroke="#111" stroke-width="2"/>
+  <text x="180" y="224" text-anchor="middle" font-size="28" fill="#111" font-weight="bold" font-style="normal">P</text>
+  <ellipse cx="462" cy="308" rx="112" ry="143" fill="#fde3a7" stroke="#111" stroke-width="2"/>
+  <path d="M 161.0 302.4 L 422.0 312.5" fill="none" stroke="#3e5496" stroke-width="1.8" marker-end="url(#ak)"/>
+  <path d="M 160.7 304.4 L 490.3 377.0" fill="none" stroke="#3e5496" stroke-width="1.8" marker-end="url(#ak)"/>
+  <path d="M 216.6 376.9 L 422.6 316.9" fill="none" stroke="#3e5496" stroke-width="1.8" marker-end="url(#ak)"/>
+  <path d="M 217.0 380.0 L 490.0 380.0" fill="none" stroke="#3e5496" stroke-width="1.8" marker-end="url(#ak)"/>
+  <path d="M 324.2 150.1 L 428.1 301.5" fill="none" stroke="#3e5496" stroke-width="1.8" marker-end="url(#ak)"/>
+  <path d="M 324.8 149.7 L 495.4 369.0" fill="none" stroke="#3e5496" stroke-width="1.8" marker-end="url(#ak)"/>
+  <path d="M 326.7 455.3 L 427.5 324.1" fill="none" stroke="#3e5496" stroke-width="1.8" marker-end="url(#ak)"/>
+  <path d="M 330.0 459.4 L 491.3 385.8" fill="none" stroke="#3e5496" stroke-width="1.8" marker-end="url(#ak)"/>
+  <path d="M 448 311 Q 510 307 506 366" fill="none" stroke="#e07b00" stroke-width="2.4" marker-end="url(#ao)"/>
+  <path d="M 492 382 Q 430 386 434 327" fill="none" stroke="#e07b00" stroke-width="2.4" marker-end="url(#ao)"/>
+  <circle cx="150" cy="302" r="9" fill="#111"/>
+  <circle cx="206" cy="380" r="9" fill="#111"/>
+  <circle cx="318" cy="141" r="9" fill="#111"/>
+  <circle cx="320" cy="464" r="9" fill="#111"/>
+  <circle cx="436" cy="313" r="11" fill="#cc2222"/>
+  <circle cx="504" cy="380" r="9" fill="#111"/>
+  <text x="462" y="212" text-anchor="middle" font-size="22" font-weight="bold" stroke="#fde3a7" stroke-width="7" paint-order="stroke" stroke-linejoin="round">NP-complete</text>
+  <text x="432" y="351" text-anchor="middle" font-size="23" font-weight="bold" fill="#cc2222" stroke="#fde3a7" stroke-width="7" paint-order="stroke" stroke-linejoin="round">SAT</text>
+  <path d="M 150 572 L 206 572" fill="none" stroke="#3e5496" stroke-width="2.2" marker-end="url(#ak)"/>
+  <text x="218" y="579" text-anchor="start" font-size="21" fill="#111" font-weight="normal" font-style="normal">polynomial-time reduction</text>
+</svg>

@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 680" width="1060" height="680" font-family="Arial, Helvetica, sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#222"/></marker></defs>
+<circle cx="110" cy="275" r="30" fill="#eeeeee" stroke="#222" stroke-width="2"/>
+<text x="110" y="284" text-anchor="middle" font-size="26" font-style="italic">q<tspan font-size="18" dy="6">1</tspan></text>
+<circle cx="480" cy="275" r="30" fill="#eeeeee" stroke="#222" stroke-width="2"/>
+<text x="480" y="284" text-anchor="middle" font-size="26" font-style="italic">q<tspan font-size="18" dy="6">2</tspan></text>
+<circle cx="875" cy="275" r="30" fill="#eeeeee" stroke="#222" stroke-width="2"/>
+<text x="875" y="284" text-anchor="middle" font-size="26" font-style="italic">q<tspan font-size="18" dy="6">3</tspan></text>
+<circle cx="875" cy="500" r="30" fill="#eeeeee" stroke="#222" stroke-width="2"/>
+<text x="875" y="509" text-anchor="middle" font-size="26" font-style="italic">q<tspan font-size="18" dy="6">4</tspan></text>
+<circle cx="680" cy="120" r="30" fill="#eeeeee" stroke="#222" stroke-width="2"/>
+<text x="680" y="129" text-anchor="middle" font-size="26" font-style="italic">q<tspan font-size="18" dy="6">5</tspan></text>
+<ellipse cx="480" cy="505" rx="72" ry="30" fill="#eeeeee" stroke="#222" stroke-width="2"/>
+<text x="480" y="513" text-anchor="middle" font-size="26" font-style="italic">q<tspan font-size="18" dy="6">accept</tspan></text>
+<ellipse cx="110" cy="505" rx="72" ry="30" fill="#eeeeee" stroke="#222" stroke-width="2"/>
+<text x="110" y="513" text-anchor="middle" font-size="26" font-style="italic">q<tspan font-size="18" dy="6">reject</tspan></text>
+<path d="M110,205 L110,240" stroke="#222" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<path d="M140,275 L450,275" stroke="#222" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<text x="295" y="318" text-anchor="middle" font-size="19">0&#8594;&#9251;,R</text>
+<path d="M110,305 L110,475" stroke="#222" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<text x="60" y="385" text-anchor="end" font-size="19">&#9251;&#8594;R</text>
+<text x="60" y="407" text-anchor="end" font-size="19">x&#8594;R</text>
+<path d="M480,305 L480,475" stroke="#222" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<text x="492" y="400" text-anchor="start" font-size="19">&#9251;&#8594;R</text>
+<path d="M510,275 L845,275" stroke="#222" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<text x="680" y="318" text-anchor="middle" font-size="19">0&#8594;x,R</text>
+<path d="M462,247 C440,190 520,190 498,247" stroke="#222" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<text x="430" y="188" text-anchor="end" font-size="19">x&#8594;R</text>
+<path d="M893,249 C950,215 950,300 893,301" stroke="#222" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<text x="950" y="245" text-anchor="start" font-size="19">x&#8594;R</text>
+<path d="M857,304 C820,360 820,415 857,471" stroke="#222" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<text x="805" y="395" text-anchor="end" font-size="19">0&#8594;R</text>
+<path d="M896,471 C935,415 935,360 896,304" stroke="#222" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<text x="948" y="395" text-anchor="start" font-size="19">0&#8594;x,R</text>
+<path d="M903,485 C960,455 968,535 903,518" stroke="#222" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<text x="968" y="480" text-anchor="start" font-size="19">x&#8594;R</text>
+<path d="M862,529 C700,650 300,650 150,533" stroke="#222" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<text x="500" y="632" text-anchor="middle" font-size="19">&#9251;&#8594;R</text>
+<path d="M852,256 L703,139" stroke="#222" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<text x="815" y="185" text-anchor="start" font-size="19">&#9251;&#8594;L</text>
+<path d="M656,138 L504,257" stroke="#222" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<text x="548" y="178" text-anchor="end" font-size="19">&#9251;&#8594;R</text>
+<path d="M663,92 C640,35 720,35 697,92" stroke="#222" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<text x="632" y="32" text-anchor="end" font-size="19">0&#8594;L</text>
+<text x="632" y="54" text-anchor="end" font-size="19">x&#8594;L</text>
+</svg>

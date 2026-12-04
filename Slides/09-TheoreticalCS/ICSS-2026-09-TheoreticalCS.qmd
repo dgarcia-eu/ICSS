@@ -1,0 +1,1499 @@
+---
+title: "<span class='course'>Introduction to Computing for the Social Sciences</span><br><span class='session'>Session 9 &ndash; Theoretical Computer Science</span>"
+author: "David Garcia<br><span class='semester'>Winter Semester 2026-2027</span>"
+format:
+  revealjs:
+    theme: [default, ../theme/unikn.scss]
+    width: 1280
+    height: 720
+    margin: 0.06
+    center: false
+    slide-number: c
+    show-slide-number: all
+    progress: true
+    controls: true
+    history: true
+    logo: ../theme/unikn-logo.png
+    footer: "<span class='fbar-left'>Session 09</span><span class='fbar-mid'>Introduction to Computing for the Social Sciences</span><span class='fbar-right'>Winter Semester 2026-2027</span>"
+    highlight-style: github
+    link-external-newwindow: true
+    fig-align: left
+---
+
+## Course Outline
+
+:::: {.columns}
+::: {.column width="50%"}
+::: {.sm}
+- *Session 1: Introduction*
+- *Session 2: Information Coding*
+- *Session 3: Data Structures*
+- *Session 4: Software*
+- *Session 5: Algorithms*
+- *Session 6: Recursion*
+- *Session 7: Sorting Algorithms*
+:::
+:::
+
+::: {.column width="50%"}
+::: {.sm}
+- *Session 8: Time Complexity*
+- **Session 9: Theoretical Computer Science**
+- Session 10: Databases
+- Session 11: Machine Learning
+- Session 12: Parallel Programming
+- Session 13: Social Science Applications
+- Session 14: Exam Review
+:::
+:::
+::::
+
+## Outline
+
+::: {.outline}
+1. Finite-state Automata
+2. Formal Languages and Turing Machines
+3. Computability
+4. Complexity Classes
+:::
+
+
+<!-- MOTIVATION:M09-B:BEGIN -->
+
+## 300 students, 40 seminars, and no schedule {.fit1}
+
+::: {.motivation}
+[Motivating example]{.label}
+Every student ranks the seminars, every seminar has a cap and some combinations
+clash. You want an assignment that satisfies the constraints. The department has
+done this by hand for years. Written down properly, the number of possible
+assignments exceeds the number of atoms in the observable universe.
+:::
+
+- Trying harder or buying a faster computer does not help.
+- There is a **mathematical reason**, and it is one of the seven Millennium Prize
+  Problems.
+
+[How can we *prove* a problem is hard, rather than concluding that we were not clever enough?]{.ask}
+<!-- MOTIVATION:M09-B:END -->
+
+<!-- MOTIVATION:M09-C:BEGIN -->
+
+## Can a program check your program? {.fit1}
+
+::: {.motivation}
+[Motivating example]{.label}
+A marking system receives 300 student submissions and would like to reject the
+ones that loop forever, before running them. This sounds like a matter of
+engineering effort. In **1936** Turing proved that **no program can do this**,
+for any programming language, ever.
+:::
+
+- This is not "too slow" or "not yet". It is **impossible**, and provably so.
+- The proof is one page, and assumes only that the checker exists.
+
+[What are the limits of computation itself, and how would you prove something *cannot* be done?]{.ask}
+
+::: {.source}
+Turing, "On Computable Numbers, with an Application to the Entscheidungsproblem", *Proc. London Math. Soc.* (1936)
+:::
+<!-- MOTIVATION:M09-C:END -->
+
+## What is theoretical computer science about?
+
+::: {.sm}
+- Theoretical computer science studies **computation itself**, independently of any computer or programming language
+- It defines machines mathematically and proves what they can and cannot do
+- Its questions are the four parts of this session:
+  - **How can we model a machine that computes?** Finite-state automata
+  - **What can each model do, and which is the most general one?** Formal languages and Turing machines
+  - **What can be computed at all?** Computability and the halting problem
+  - **What can be computed in a reasonable time?** The complexity classes P and NP
+:::
+
+## Modeling computation through automata
+
+::: {.sm}
+- The **input** is a finite sequence of symbols, for example bits
+- The **output** can be a decision (accept or reject) or another sequence of symbols
+- The **processing** works symbol by symbol and needs two things:
+  - **memory** to keep track of what happened so far. In an automaton, the memory is its **state**
+  - **rules** to move between a finite number of states
+:::
+
+::: {.center-h}
+![](figures/09-automaton-io.svg){height="6.3em"}
+:::
+
+## A simple automaton: an automatic door {.fit1}
+
+:::: {.columns}
+::: {.column width="44%"}
+::: {.sm}
+- One sensor is in **front** of the door and one is at the **rear**
+- The controller has two **states**, closed and open
+- The **input** is what the sensors report: nobody, front, rear or both
+- The door opens when somebody is in front of it
+- It does not open if somebody is at the rear, because it would hit that person
+:::
+:::
+
+::: {.column width="56%"}
+![](figures/09-door.svg){width="100%"}
+:::
+::::
+
+::: {.source}
+Example from *Introduction to the Theory of Computation* by Sipser (2012), section 1.1
+:::
+
+## Pac-Man ghosts as automata {.fit1}
+
+:::: {.columns}
+::: {.column width="28%"}
+::: {.sm}
+The actions of a ghost depend on its **state**:
+
+- wander around the maze
+- chase Pac-Man
+- flee from Pac-Man
+- go to base and resurrect
+:::
+:::
+
+::: {.column width="42%"}
+::: {.sm}
+The state changes with the **input** from Pac-Man and the game:
+
+- Pac-Man gets close to a ghost
+- Pac-Man goes far from a ghost
+- Pac-Man eats a special pellet
+- Pac-Man touches a ghost (losing)
+- Pac-Man eats a ghost
+- the special pellet expires
+- Pac-Man eats all pellets
+:::
+:::
+
+::: {.column width="30%"}
+![](figures/pacman-ghosts.jpg){height="11.6em"}
+:::
+::::
+
+::: {.sm}
+Ghosts are **automata** because they have states and transitions between states that depend on the input
+:::
+
+## Finite-state automaton
+
+::: {.definition}
+[Definition: deterministic finite state automaton (DFA)]{.label}
+
+::: {.sm}
+A deterministic finite state automaton is defined by a 5-tuple $M = (Q, \Sigma, \delta, q_0, X)$ consisting of:
+
+- $Q$, a finite set of **states**
+- $\Sigma$, a finite set of input symbols called the **alphabet**, $Q \cap \Sigma = \emptyset$
+- $\delta: Q \times \Sigma \rightarrow Q$, a **transition function**
+- $q_0 \in Q$, an **initial** or start state
+- $X \subseteq Q$, a set of **accept states**
+:::
+:::
+
+## Functioning of a finite-state automaton
+
+::: {.example}
+**The problem:** decide whether a word belongs to a language (**accept**) or not (**reject**)
+:::
+
+::: {.sm}
+- The automaton starts in the state $q_0$, reads the word character by character and moves from state to state according to each character
+- By convention, if no transition is defined for a state and a character, the automaton goes to a reject state and stays there
+- Two things can interest us:
+  - **the final state:** the word is accepted if it is an accept state, and rejected otherwise
+  - **the sequence of states:** for a Pac-Man ghost, the states that it goes through are its behavior in the game
+:::
+
+## Example: a finite-state automaton with four states
+
+:::: {.columns}
+::: {.column width="40%"}
+::: {.sm}
+- $Q = \{z_0, z_1, z_2, z_3\}$
+- $\Sigma = \{a, b\}$
+- $q_0 = z_0$
+- $X = \{z_3\}$
+- $\delta$:
+  - $\delta(z_0, a) = z_1$ &nbsp; $\delta(z_0, b) = z_3$
+  - $\delta(z_1, a) = z_2$ &nbsp; $\delta(z_1, b) = z_0$
+  - $\delta(z_2, a) = z_3$ &nbsp; $\delta(z_2, b) = z_1$
+  - $\delta(z_3, a) = z_0$ &nbsp; $\delta(z_3, b) = z_2$
+:::
+:::
+
+::: {.column width="60%"}
+![](figures/09-dfa.svg){height="14.0em"}
+:::
+::::
+
+## Example: which words does the automaton accept?
+
+:::: {.columns}
+::: {.column width="40%"}
+::: {.tbl-grid .sm}
+| Input | Ends in | Accepted |
+|:---|:---:|:---:|
+| `aaa` | $z_3$ | yes |
+| `aaaab` | $z_3$ | yes |
+| `bbaaabaaa` | $z_3$ | yes |
+| `aa` | $z_2$ | no |
+| `abba` | $z_0$ | no |
+| `bbb` | $z_1$ | no |
+:::
+
+::: {.sm}
+A word $y$ is accepted if
+
+(number of *a*'s in $y$) &minus; (number of *b*'s in $y$) $\equiv 3 \pmod 4$
+:::
+:::
+
+::: {.column width="60%"}
+![](figures/09-dfa.svg){height="14.0em"}
+:::
+::::
+
+## Example: tracing the input abb
+
+:::: {.columns}
+::: {.column width="40%"}
+::: {.sm}
+**Input:** &nbsp; `abb`
+
+- Start in $z_0$
+:::
+:::
+
+::: {.column width="60%"}
+![](figures/09-dfa-10.svg){height="14.0em"}
+:::
+::::
+
+## Example: tracing the input abb
+
+:::: {.columns}
+::: {.column width="40%"}
+::: {.sm}
+**Input:** &nbsp; `abb`
+
+- Start in $z_0$
+- Read `a`, so $\delta(z_0, a) = z_1$
+:::
+:::
+
+::: {.column width="60%"}
+![](figures/09-dfa-11.svg){height="14.0em"}
+:::
+::::
+
+## Example: tracing the input abb
+
+:::: {.columns}
+::: {.column width="40%"}
+::: {.sm}
+**Input:** &nbsp; `abb`
+
+- Start in $z_0$
+- Read `a`, so $\delta(z_0, a) = z_1$
+- Read `b`, so $\delta(z_1, b) = z_0$
+:::
+:::
+
+::: {.column width="60%"}
+![](figures/09-dfa-12.svg){height="14.0em"}
+:::
+::::
+
+## Example: tracing the input abb
+
+:::: {.columns}
+::: {.column width="40%"}
+::: {.sm}
+**Input:** &nbsp; `abb`
+
+- Start in $z_0$
+- Read `a`, so $\delta(z_0, a) = z_1$
+- Read `b`, so $\delta(z_1, b) = z_0$
+- Read `b`, so $\delta(z_0, b) = z_3$
+:::
+
+::: {.sm}
+**$z_3$ is an accept state, so the input is recognized**<br>(`abb` is part of the language recognized by the DFA)
+:::
+:::
+
+::: {.column width="60%"}
+![](figures/09-dfa-13.svg){height="14.0em"}
+:::
+::::
+
+## Example: tracing the input aab
+
+:::: {.columns}
+::: {.column width="40%"}
+::: {.sm}
+**Input:** &nbsp; `aab`
+
+- Start in $z_0$
+:::
+:::
+
+::: {.column width="60%"}
+![](figures/09-dfa-14.svg){height="14.0em"}
+:::
+::::
+
+## Example: tracing the input aab
+
+:::: {.columns}
+::: {.column width="40%"}
+::: {.sm}
+**Input:** &nbsp; `aab`
+
+- Start in $z_0$
+- Read `a`, so $\delta(z_0, a) = z_1$
+:::
+:::
+
+::: {.column width="60%"}
+![](figures/09-dfa-15.svg){height="14.0em"}
+:::
+::::
+
+## Example: tracing the input aab
+
+:::: {.columns}
+::: {.column width="40%"}
+::: {.sm}
+**Input:** &nbsp; `aab`
+
+- Start in $z_0$
+- Read `a`, so $\delta(z_0, a) = z_1$
+- Read `a`, so $\delta(z_1, a) = z_2$
+:::
+:::
+
+::: {.column width="60%"}
+![](figures/09-dfa-16.svg){height="14.0em"}
+:::
+::::
+
+## Example: tracing the input aab
+
+:::: {.columns}
+::: {.column width="40%"}
+::: {.sm}
+**Input:** &nbsp; `aab`
+
+- Start in $z_0$
+- Read `a`, so $\delta(z_0, a) = z_1$
+- Read `a`, so $\delta(z_1, a) = z_2$
+- Read `b`, so $\delta(z_2, b) = z_1$
+:::
+
+::: {.sm}
+**$z_1$ is not an accept state, so the input is not recognized**<br>(`aab` is not part of the language recognized by the DFA)
+:::
+:::
+
+::: {.column width="60%"}
+![](figures/09-dfa-17.svg){height="14.0em"}
+:::
+::::
+
+## Nondeterministic finite-state automata
+
+:::: {.columns}
+::: {.column width="58%"}
+::: {.sm}
+- So far we have considered **deterministic** state changes:
+  - every input character (or command) has maximally one state change
+- A **nondeterministic** automaton can "select" among transitions
+- It accepts any word that has **at least one path** from the start state $q_0$ to an accept state $X$
+:::
+:::
+
+::: {.column width="42%"}
+![](figures/09-nfa.svg){height="11.4em"}
+:::
+::::
+
+## Nondeterministic finite-state automaton {.fit1}
+
+::: {.definition}
+[Definition: nondeterministic finite state automaton (NFA)]{.label}
+
+::: {.sm}
+A nondeterministic finite state automaton is defined by a 5-tuple $M = (Q, \Sigma, \delta, q_0, X)$ consisting of:
+
+- $Q$, a finite set of states
+- $\Sigma$, a finite set of input symbols called the alphabet, $Q \cap \Sigma = \emptyset$
+- $\delta: Q \times \Sigma \rightarrow \mathcal{P}(Q)$, a transition function, where the power set $\mathcal{P}(Q)$ is the set of all subsets of $Q$
+- $q_0 \in Q$, an initial or start state
+- $X \subseteq Q$, a set of accept states
+:::
+:::
+
+::: {.sm}
+An NFA can also have **$\varepsilon$-transitions**, which are taken without reading any input symbol
+:::
+
+## What is different in an NFA? {.fit1}
+
+::: {.tbl-grid .tbl-roomy .sm}
+| | Deterministic (DFA) | Nondeterministic (NFA) |
+|:----------------|:-----------------------------|:-----------------------------|
+| Transition function | $\delta: Q \times \Sigma \rightarrow Q$ | $\delta: Q \times \Sigma \rightarrow$ [$\mathcal{P}(Q)$]{.hl} |
+| For a state and a symbol | exactly **one** next state | a **set** of next states, which can have several states or none |
+| Without reading a symbol | the state cannot change | the state can change with an [$\varepsilon$-transition]{.hl} |
+| Computation on a word | one sequence of states | several possible sequences of states |
+| The word is accepted | if the sequence ends in an accept state | if [at least one]{.hl} sequence ends in an accept state |
+:::
+
+::: {.sm}
+- $Q$, $\Sigma$, $q_0$ and $X$ are defined as in a DFA. Only the transition function changes
+:::
+
+## NFAs and DFAs are equivalent
+
+:::: {.columns}
+::: {.column width="64%"}
+::: {.definition}
+[Theorem (Rabin and Scott)]{.label}
+Any NFA can be simulated by a DFA.
+:::
+
+- NFAs and DFAs are equivalent, because they recognize the same languages
+- A DFA might have many more states
+- It is easier to write and reason with NFAs
+:::
+
+::: {.column width="36%"}
+![](figures/09-nfa.svg){height="11.4em"}
+:::
+::::
+
+## Outline
+
+::: {.outline .focus}
+1. Finite-state Automata
+2. [Formal Languages and Turing Machines]{.current}
+3. Computability
+4. Complexity Classes
+:::
+
+## Formal languages
+
+::: {.sm}
+- An **alphabet** $\Sigma$ is a finite set of symbols, for example $\{a, b\}$ or the characters of a keyboard
+- A **word** is a finite sequence of symbols of the alphabet, for example $abba$
+- A **formal language** is a set of words, for example
+  - all the words over $\{a, b\}$ with an even number of $a$'s
+  - all the valid email addresses
+  - all the correct Python programs
+- An automaton **recognizes** a language if it accepts exactly the words of that language
+:::
+
+::: {.tag .sm}
+Which languages can each kind of machine recognize?
+:::
+
+## Regular Languages
+
+::: {.definition}
+[Theorem]{.label}
+Every language recognizable by finite automata is a **regular language**.
+:::
+
+::: {.sm}
+**Regular Expressions (RE):** $R$ is a regular expression if $R$ is:
+
+1. $a$, such that $a \in \Sigma$ &nbsp;&nbsp; (just a single character in the alphabet)
+2. $\varepsilon$ &nbsp;&nbsp; (the empty word)
+3. $\emptyset$ &nbsp;&nbsp; (the empty set)
+4. $R_1 \mid R_2$, where $R_1$ and $R_2$ are regular expressions &nbsp;&nbsp; (alternative RE)
+5. $R_1 R_2$, where $R_1$ and $R_2$ are regular expressions &nbsp;&nbsp; (concatenation of RE)
+6. $R_1^*$, where $R_1$ is a regular expression &nbsp;&nbsp; (repetition of RE)
+:::
+
+## Regular expressions: examples
+
+::: {.tbl-grid .sm}
+| Regular expression | Words of the language | Examples | Not in the language |
+|:---:|:---|:---|:---|
+| $a^*b$ | any number of $a$'s and then one $b$ | $b$, $ab$, $aaab$ | $a$, $ba$ |
+| $(ab)^*$ | $ab$ repeated any number of times | $\varepsilon$, $ab$, $abab$ | $aba$, $ba$ |
+| $(a \mid b)^*abb$ | any word that ends in $abb$ | $abb$, $babb$ | $ab$, $abba$ |
+| $a(a \mid b)^*a$ | words that start and end with $a$ | $aa$, $abba$ | $a$, $ab$ |
+:::
+
+::: {.sm}
+- Every regular expression can be turned into a finite-state automaton and back, so both describe the same languages
+:::
+
+## Regular languages in practice {.fit1}
+
+:::: {.columns}
+::: {.column width="46%"}
+::: {.sm}
+- A hashtag is `#` followed by one or more letters
+- The automaton needs three states and no other memory
+- Hashtags, mentions, dates and links in text are regular languages
+- In Python we describe them with regular expressions (module `re`)
+- The language of the earlier example, in which the number of $a$'s minus the number of $b$'s is 3 modulo 4, is regular too
+:::
+:::
+
+::: {.column width="54%"}
+![](figures/09-hashtag-dfa.svg){width="100%"}
+
+::: {.example .sm}
+Transitions that are not drawn lead to a reject state. For example, a second `#` or a digit after $q_1$ rejects the word
+:::
+:::
+::::
+
+## Pac-Man ghosts DFA
+
+::: {.center-h}
+![](figures/pacman-dfa.png){height="13.6em"}
+:::
+
+::: {.source}
+Emulating Pac-Man using Finite State Machines. Soumyabrata Bairagi, Bachelor Thesis, Indian Institute of Information Technology, Ranchi.
+:::
+
+## Outtake &ndash; Social Science Applications
+
+:::: {.columns}
+::: {.column width="44%"}
+::: {.sm}
+*"For each revision of each page in the Wikipedia dump, we used the following regular expression in Python to extract wikilinks"*
+
+- `link` is the page that the link points to
+- `anchor` is the optional text of the link
+:::
+:::
+
+::: {.column width="56%"}
+::: {style="font-size:1.08em"}
+```{.default code-line-numbers="false"}
+\[\[
+(?P<link>
+    [^\n\|\]\[\<\>\{\}]{0,256}
+)
+(?:
+    \|
+    (?P<anchor>
+        [^\[]*?
+    )
+)?
+\]\]
+```
+:::
+:::
+::::
+
+::: {.source}
+WikiLinkGraphs: A Complete, Longitudinal and Multi-Language Dataset of the Wikipedia Link Networks. Cristian Consonni, David Laniado, Alberto Montresor. *Proceedings of the International Conference on the Web and Social Media* (2019)
+:::
+
+## Outtake &ndash; Social Science Applications
+
+::: {.center-h}
+![](figures/xkcd-regex.png){height="14.6em"}
+:::
+
+::: {.source}
+XKCD: Regular Expressions &nbsp; <https://xkcd.com/208/>
+:::
+
+## What a finite-state automaton cannot do {.fit1}
+
+:::: {.columns}
+::: {.column width="48%"}
+::: {.sm}
+- $L = \{a^n b^n \mid n \geq 1\}$ has the words $ab$, $aabb$, $aaabbb$, &hellip;
+- To check a word, the machine has to remember **how many** $a$'s it has read
+- The only memory of a DFA is its state, and it has a finite number of states
+- A DFA with $k$ states that reads more than $k$ letters $a$ is twice in the same state, and then it cannot tell the two numbers of $a$'s apart
+- No DFA recognizes $L$, so $L$ is **not regular**
+- For the same reason, $L$ cannot be written as a regular expression
+:::
+:::
+
+::: {.column width="52%"}
+![](figures/09-anbn.svg){width="100%"}
+:::
+::::
+
+## The Chomsky hierarchy
+
+::: {.sm}
+- The **Chomsky hierarchy** orders languages by the memory that a machine needs to recognize them. Each class contains the classes below it
+:::
+
+::: {.tbl-grid .sm}
+| Type | Language class | Machine | Memory | Example |
+|:--:|:--------------------|:----------------------|:--------------------------|:--------:|
+| 0 | Recursively&nbsp;enumerable | Turing machine | an infinite tape | |
+| 1 | Context sensitive | Linear bounded TM | a tape as long as the input | $a^n b^n c^n$ |
+| 2 | Context free | Pushdown automaton | a stack | $a^n b^n$ |
+| 3 | Regular | Finite-state automaton | only the state | $a^n$ |
+:::
+
+::: {.sm}
+- With more memory, a machine recognizes more languages, up to the **Turing machine**
+- Human languages are mostly context free, and some, like Swiss German, are higher (Shieber, 1985)
+:::
+
+## Turing Machines {.fit1}
+
+:::: {.columns}
+::: {.column width="50%"}
+::: {.sm}
+- A Turing Machine (TM) has a **tape** of infinitely many cells. Each cell contains a symbol or a *blank*, written `#` (another notation is $\square$)
+- The **head** reads and writes one cell at a time. Then it moves left, moves right or stays
+- The TM is always in one **state** of a finite set of states
+- A **table of instructions** says, for each state and symbol read, the next state, the symbol to write and the move of the head
+- At the start, only the input is on the tape and the head is on its first symbol
+:::
+:::
+
+::: {.column width="50%"}
+![](figures/09-tm-schematic.svg){width="100%"}
+:::
+::::
+
+## Turing Machines: Formalization {.fit1}
+
+::: {.definition style="font-size:0.94em"}
+[Definition: a Turing machine is a 7-tuple $TM = (Q, \Sigma, \Gamma, \delta, q_0, \#, F)$]{.label}
+
+::: {.sm}
+- $Q$: a finite set of **states**
+- $\Sigma$: a finite set of symbols called the **input alphabet**, $Q \cap \Sigma = \emptyset$
+- $\Gamma$: the **working alphabet** of symbols that can be written on the tape, $\Sigma \subset \Gamma$
+- $\delta: Q \times \Gamma \rightarrow Q \times \Gamma \times \{L, R, N\}$: the **transition function**
+- $q_0 \in Q$: an initial or **start state**
+- $\# \in \Gamma$: the **blank symbol**, which fills the tape except for the input. It is also written $\square$
+- $F \subseteq Q$: the set of **final states**. The input is accepted if one of them is reached
+:::
+:::
+
+## Turing Machines: Formalization {.fit1}
+
+::: {.definition style="font-size:0.94em"}
+[Definition: a Turing machine is a 7-tuple $TM = (Q, \Sigma, \Gamma, \delta, q_0, \#, F)$]{.label}
+
+::: {.sm}
+- $Q$: a finite set of **states**
+- $\Sigma$: a finite set of symbols called the **input alphabet**, $Q \cap \Sigma = \emptyset$
+- $\Gamma$: the **working alphabet** of symbols that can be written on the tape, $\Sigma \subset \Gamma$
+- $\delta: Q \times \Gamma \rightarrow Q \times \Gamma \times \{L, R, N\}$: the **transition function**
+- $q_0 \in Q$: an initial or **start state**
+- $\# \in \Gamma$: the **blank symbol**, which fills the tape except for the input. It is also written $\square$
+- $F \subseteq Q$: the set of **final states**. The input is accepted if one of them is reached
+:::
+:::
+
+::: {.xs style="margin-top:1.3em"}
+**Example:** $\delta({\color{#3e5496}{z, a}}) = ({\color{#e07b00}{z', b, R}})$ &nbsp;&nbsp; [**if** in state $z$ and reading $a$,]{style="color:#3e5496"} [**then** go to state $z'$, write $b$ and move right]{style="color:#e07b00"}
+:::
+
+## Example: a Turing Machine that checks parentheses {.fit1}
+
+::: {.sm}
+- **Problem:** Check that parentheses in the input are balanced
+  - e.g. `()(())(()())` is balanced but `((()()` is not
+- **Input:** tape contains the string of parentheses with `#` at the beginning and end to mark limits
+- **Output:** there is a `1` on the tape if the input is balanced, or a `0` otherwise
+  - Only what is written on the cell of the head matters
+- **Strategy:**
+  - look for a closing parenthesis and replace with `X`
+    - then find its matching opening parenthesis and replace with `X`
+    - if you find `#` instead of a matching opening parenthesis, write `0`
+  - Repeat until you reach `#` when looking for a closing parenthesis
+  - If tape is all `X` between `#`, write `1`
+:::
+
+## Example: a Turing Machine that checks parentheses
+
+::: {.tbl-grid style="font-size:0.74em"}
+| State | Read | Next state | Write | Move | Comment |
+|:----------------|:-----:|:----------------|:-----:|:-----:|:-------------------|
+| *LookForClosing* | `)` | *LookForOpen* | `X` | &larr; | Found closing. |
+| *LookForClosing* | `(` | *LookForClosing* | `(` | &rarr; | Keep looking. |
+| *LookForClosing* | `X` | *LookForClosing* | `X` | &rarr; | Keep looking. |
+| *LookForClosing* | `#` | *CheckTape* | `#` | &larr; | End of tape. |
+| *LookForOpen* | `)` | - | `X` | Error | Shouldn't happen. |
+| *LookForOpen* | `(` | *LookForClosing* | `X` | &rarr; | Found open. |
+| *LookForOpen* | `X` | *LookForOpen* | `X` | &larr; | Keep looking. |
+| *LookForOpen* | `#` | - | `0` | Halt | Reached beginning. |
+| *CheckTape* | `)` | - | `0` | Error | Shouldn't happen. |
+| *CheckTape* | `(` | - | `0` | Halt | Unbalanced open. |
+| *CheckTape* | `X` | *CheckTape* | `X` | &larr; | Keep checking. |
+| *CheckTape* | `#` | - | `1` | Halt | Finished checking. |
+:::
+
+::: {.source}
+Transition function from *Introduction to Computing* by Evans (2011). The move can also be a special operation, namely Halt or Error
+:::
+
+## Example: a Turing Machine that checks parentheses
+
+::: {.center-h}
+![](figures/09-tm-states.svg){height="13.4em"}
+:::
+
+::: {.source}
+Redrawn from *Introduction to Computing* by Evans (2011). Each arrow is labeled with the symbol read, the symbol written and the move of the head
+:::
+
+## Example: tape trace of the Turing Machine
+
+::: {.sm}
+**Start:** the TM is in state `LookForClosing` and the head (orange frame) is on the first cell of the input. The TM moves right without rewriting until the first `)`.
+:::
+
+::: {.stage-bottom}
+![](figures/09-tm-trace-1.svg)
+:::
+
+## Example: tape trace of the Turing Machine
+
+::: {.sm}
+**`)` is under the head:** the TM writes `X` (shaded cell), changes to `LookForOpen` and moves the head to the left. It keeps on moving left while it sees `X`.
+:::
+
+::: {.stage-bottom}
+![](figures/09-tm-trace-2.svg)
+:::
+
+## Example: tape trace of the Turing Machine
+
+::: {.sm}
+**`(` is under the head:** the TM writes `X`, changes to `LookForClosing` and moves the head to the right. It keeps on moving right while it sees `X` or `(`.
+:::
+
+::: {.stage-bottom}
+![](figures/09-tm-trace-3.svg)
+:::
+
+## Example: tape trace of the Turing Machine
+
+::: {.sm}
+**The process continues:** the TM matches the next pair of parentheses and switches between the states `LookForClosing` and `LookForOpen`.
+:::
+
+::: {.stage-bottom}
+![](figures/09-tm-trace-4.svg)
+:::
+
+## Example: tape trace of the Turing Machine
+
+::: {.sm}
+**The process continues:** the TM rewrites the matching `(` and then the last `)`, and it switches between `LookForClosing` and `LookForOpen`.
+:::
+
+::: {.stage-bottom}
+![](figures/09-tm-trace-6.svg)
+:::
+
+## Example: tape trace of the Turing Machine
+
+::: {.sm}
+**The last `(` is rewritten:** the TM is in state `LookForClosing` again and goes to the right until it finds `#`.
+:::
+
+::: {.stage-bottom}
+![](figures/09-tm-trace-7.svg)
+:::
+
+## Example: tape trace of the Turing Machine
+
+::: {.sm}
+**`#` is under the head:** the TM changes to `CheckTape` without rewriting and the head starts moving to the left while it sees `X`.
+:::
+
+::: {.stage-bottom}
+![](figures/09-tm-trace-8.svg)
+:::
+
+## Example: tape trace of the Turing Machine
+
+::: {.sm}
+**`#` is found in `CheckTape`:** the TM overwrites it with a `1`, which means accept, and halts.
+:::
+
+::: {.stage-bottom}
+![](figures/09-tm-trace-9.svg)
+:::
+
+## Nondeterministic Turing Machines {.fit1}
+
+:::: {.columns}
+::: {.column width="52%"}
+::: {.sm}
+- Transition function<br>$\delta: Q \times \Gamma \rightarrow \mathcal{P}(Q \times \Gamma \times \{L, R, N\})$
+- A combination of state and tape symbol can go to more than one other state, symbol, and action triplet
+- All paths happen **in parallel**
+  - alternatively, the TM takes the "smartest path" towards accept
+- Input is **accepted** if any path leads to an accepting state
+- Input is **rejected** if all paths lead to a rejecting state or are infinite (loops)
+:::
+:::
+
+::: {.column width="48%"}
+![](figures/09-tm-computation.svg){width="100%"}
+:::
+::::
+
+## Alan Turing: the father of computation {.fit1}
+
+:::: {.columns}
+::: {.column width="70%"}
+::: {.sm}
+- Alan Mathison Turing (UK 1912 - 1954)
+- Designed the TM to formalize algorithms
+- Defined computation as problems that can be solved by algorithms and found examples of problems that cannot be computed
+- Famous for his work during WWII to crack the Enigma code with an electromechanical machine called the *Bombe*
+- Among the first to work on AI with the Turing test
+  - AI as machines able to pass as human a given % of the time when chatting with people
+- Died in 1954, by suicide according to the inquest, two years after being prosecuted for his homosexuality and forced to undergo hormone treatment
+:::
+:::
+
+::: {.column width="30%"}
+::: {.center-h style="margin-top:2.4em"}
+![](figures/alan-turing.jpg){height="9.4em"}
+:::
+:::
+::::
+
+## Outline
+
+::: {.outline .focus}
+1. Finite-state Automata
+2. Formal Languages and Turing Machines
+3. [Computability]{.current}
+4. Complexity Classes
+:::
+
+## Computability
+
+::: {.definition}
+[Definition of algorithm]{.label}
+
+::: {.sm}
+An algorithm is a self-contained step-by-step set of operations to solve a given problem. Algorithms perform calculation, data processing, and/or automated reasoning tasks.
+:::
+:::
+
+::: {.sm}
+- Remember: algorithms always **terminate**. For correct inputs, the algorithm must always terminate in a finite number of steps.
+- A problem is **computable** if there exists an algorithm that solves the problem.
+- If we can prove that no algorithm can solve a problem in finite time, then the problem is **noncomputable**.
+:::
+
+## The Church-Turing thesis
+
+::: {.definition}
+[Church-Turing thesis]{.label}
+
+::: {.center-h}
+The intuitive notion of algorithm = what a Turing machine can compute
+:::
+:::
+
+::: {.sm}
+- Up to now, our definition of algorithms is intuitive. We can tell what is an algorithm and what is not, but we lack a mathematical definition
+- Alonzo Church and Alan Turing worked in parallel to formally define algorithms and reached equivalent definitions, namely that **an algorithm is what can be computed by a Turing Machine**
+- It is a *thesis*, i.e. a statement without a formal proof. Its support is that every other model of computation proposed so far is equivalent to a TM or weaker
+:::
+
+## A noncomputable problem: The halting problem {.fit1}
+
+::: {.definition}
+[The Halting Problem]{.label}
+
+::: {.sm}
+**Input:** A string representing a program (e.g. in Python)<br>
+**Output:** If evaluating the input program would ever finish, output `True`. Otherwise, output `False`.
+:::
+:::
+
+::: {.sm}
+- Assume that `halts(X)` is an algorithm that solves the halting problem, where `X` is the Python code that is the input
+- `halts(X)` returns `True` if the evaluation of `X` would finish in finite time, `False` otherwise
+:::
+
+::: {.sm}
+- For example:
+  - `halts('(2 + 3)') = True`
+  - `halts('while True: pass') = False`
+:::
+
+## A noncomputable problem: The halting problem {.fit1}
+
+::: {.definition}
+[The Halting Problem]{.label}
+
+::: {.sm}
+**Input:** A string representing a program (e.g. in Python)<br>
+**Output:** If evaluating the input program would ever finish, output `True`. Otherwise, output `False`.
+:::
+:::
+
+::: {.sm}
+- Assume that `halts(X)` is an algorithm that solves the halting problem, where `X` is the Python code that is the input
+- `halts(X)` returns `True` if the evaluation of `X` would finish in finite time, `False` otherwise
+:::
+
+:::: {.columns}
+::: {.column width="50%"}
+::: {.sm}
+- For example:
+  - `halts('(2 + 3)') = True`
+  - `halts('while True: pass') = False`
+:::
+:::
+
+::: {.column width="50%"}
+::: {style="font-size:1.1em"}
+```{.default code-line-numbers="false"}
+halts('n = 4;
+       while sumOfTwoPrimes(n):
+           n = n + 2') = ?
+```
+:::
+
+::: {.xs .center-h}
+The answer would settle **Goldbach's conjecture**
+:::
+:::
+::::
+
+## Proof of non-computability {.fit1}
+
+:::: {.columns}
+::: {.column width="55%"}
+::: {.sm}
+- **Proof by reduction to absurdity:**
+  - if we assume that `halts(X)` exists, do we reach a contradiction?
+- If `halts(X)` exists, then the following is a recursive algorithm:
+:::
+:::
+
+::: {.column width="45%"}
+::: {style="font-size:0.9em"}
+```{.python code-line-numbers="false"}
+def paradox():
+    if halts('paradox()'):
+        while True:
+            pass
+```
+:::
+:::
+::::
+
+::: {.sm}
+- if `halts('paradox()') = True`, the algorithm goes into an infinite loop, so `halts('paradox()')` cannot be `True`
+- if `halts('paradox()') = False`, the algorithm skips the loop and terminates, so `halts('paradox()')` cannot be `False`
+- Since it has to be either `True` or `False`, **`halts(X)` cannot exist**
+:::
+
+## Proof of non-computability {.fit1}
+
+:::: {.columns}
+::: {.column width="55%"}
+::: {.sm}
+- **Proof by reduction to absurdity:**
+  - if we assume that `halts(X)` exists, do we reach a contradiction?
+- If `halts(X)` exists, then the following is a recursive algorithm:
+:::
+:::
+
+::: {.column width="45%"}
+::: {style="font-size:0.9em"}
+```{.python code-line-numbers="false"}
+def paradox():
+    if halts('paradox()'):
+        while True:
+            pass
+```
+:::
+:::
+::::
+
+::: {.sm}
+- if `halts('paradox()') = True`, the algorithm goes into an infinite loop, so `halts('paradox()')` cannot be `True`
+- if `halts('paradox()') = False`, the algorithm skips the loop and terminates, so `halts('paradox()')` cannot be `False`
+- Since it has to be either `True` or `False`, **`halts(X)` cannot exist**
+:::
+
+::: {.tag .sm}
+Your knowledge of Python is a model of computing! Alan Turing showed this for Turing Machines as a general model of computing
+:::
+
+## Universal Turing Machines {.fit1}
+
+::: {.sm}
+- TMs can be encoded with finite codes, e.g. state list + transition table + alphabet, etc.
+- A **universal Turing Machine** simulates a TM with a code written on the tape, followed by its input
+- The universal TM then writes the output of the simulated TM and stops if the simulated TM stops
+:::
+
+::: {.center-h}
+![](figures/09-universal-tm.svg){height="8.9em"}
+:::
+
+## Turing completeness
+
+::: {.definition}
+[Turing completeness]{.label}
+
+::: {.sm}
+A model of computation (e.g. model of a machine or programming language) is **Turing complete** if it can be used to simulate a universal Turing Machine. Turing complete models can execute any algorithm.
+:::
+:::
+
+::: {.sm}
+- For example, Python is Turing complete because you can write code in Python that simulates any Turing Machine and thus, by definition, can execute any algorithm
+- In practice you can code any algorithm directly in Python without simulating a TM
+- Simulating a TM only has to be *possible*. It does not have to be easy, understandable or efficient
+:::
+
+## Examples of Turing complete models
+
+::: {.sm}
+- Very simple systems can simulate a Universal Turing Machine or other Turing complete models
+  - Conway's *Game of Life*, in which the cells of a grid change state according to three simple rules
+  - Sokoban (Culberson, 1997), which simulates any TM with a bounded tape
+  - Minecraft (YouTube video)
+  - Magic the Gathering (Churchill, Biderman, & Herrick, 2019)
+:::
+
+::: {.imgrow .middle}
+![](figures/game-of-life.png){height="5.5em"}
+![](figures/sokoban.png){height="5.5em"}
+![](figures/minecraft.jpg){height="5.5em"}
+![](figures/magic-the-gathering.png){height="5.5em"}
+:::
+
+## Outline
+
+::: {.outline .focus}
+1. Finite-state Automata
+2. Formal Languages and Turing Machines
+3. Computability
+4. [Complexity Classes]{.current}
+:::
+
+## Time complexity of nondeterministic TM
+
+:::: {.columns}
+::: {.column width="54%"}
+![](figures/09-tm-computation-time.svg){height="9.7em"}
+:::
+
+::: {.column width="46%"}
+::: {.sm}
+O-notation to characterize scaling of time complexity:
+
+- $O(1) \subset O(\log n) \subset O(n)$
+- $O(n) \subset O(n \log n) \subset O(n^2)$
+- $O(n^2) \subset O(2^n) \subset O(n!)$
+- i.e., ignore lower order terms
+:::
+:::
+::::
+
+::: {.sm}
+- **Recap:** time complexity says how running time grows with input size
+- For a nondeterministic TM, it is the maximum depth among all execution branches
+:::
+
+::: {.tag .sm}
+The unit of computation is now a transition between states
+:::
+
+## Problem complexity and decision problems {.fit1}
+
+::: {.sm}
+- We can talk about the complexity of a **problem** regarding the time complexity of known algorithms to solve it
+- This defines a hierarchy. Inefficient algorithms with long running time can be implemented for almost any problem, but some problems might not be solvable with faster algorithms
+- We can define sets of problems as **complexity classes** that relate the problems to the time complexity of the algorithms that can solve them
+:::
+
+::: {.definition}
+[Decision problem]{.label}
+
+::: {.sm}
+Decision problems have a binary output (true/false) as the solution. Decision problems can be very general, for example determining if a word belongs to a language is a decision problem.
+:::
+:::
+
+## The P class {.fit1}
+
+::: {.definition}
+[Problem class P]{.label}
+
+::: {.sm}
+**P** contains all decision problems that can be solved by a **deterministic** Turing Machine using a **polynomial** amount of computation steps (time).
+:::
+:::
+
+::: {.sm}
+- **A problem is in P if some algorithm decides it in polynomial time**
+- Polynomial time means $O(n)$, $O(n^2)$, $O(n^{99})$ or less, like $O(\log n)$
+:::
+
+:::: {.columns}
+::: {.column width="58%"}
+::: {.sm}
+- An example of a P problem is deciding if there is a path between two vertices in a graph
+- You can run DFS on the graph to find the path and since DFS running time is $O(|V|+|E|)$, then the problem belongs to the P class
+:::
+:::
+
+::: {.column width="42%"}
+![](figures/09-graph-st.svg){height="6.8em"}
+:::
+::::
+
+## Problem verifiers {.fit1}
+
+- Solving a problem and **verifying** a proposed solution are two different tasks
+- A **verifier** is an algorithm (i.e. a TM) that takes two inputs:
+  - a description (encoding) of a problem $p$
+  - a candidate solution $c$, also called **certificate** or *proof*
+- The verifier returns `True` if $c$ is a solution of $p$ and `False` otherwise
+- Verifying a solution is always a decision problem, also when the problem itself is not one
+
+::: {.example}
+Finding a solution can take much longer than verifying one. Complexity classes are built on this difference
+:::
+
+## Example: verifying a path from $s$ to $t$ {.fit1}
+
+::: {.center-h}
+![](figures/09-verifier-example.svg){height="8.4em"}
+:::
+
+::: {.sm}
+- The **problem** $p$ is the list of vertices, the list of edges, and the vertices $s$ and $t$
+- The **certificate** $c$ is the proposed path, written as a sequence of vertices
+- The verifier checks that the path starts in $s$, ends in $t$, and that every two consecutive vertices are an edge of the list
+- Each check reads the tape a limited number of times, so verifying takes polynomial time
+:::
+
+## The NP class
+
+::: {.definition}
+[Problem class NP]{.label}
+
+::: {.sm}
+**NP** is the set of decision problems for which positive problem instances (the answer is `True`) have proofs **verifiable in polynomial time** by a deterministic Turing Machine.
+:::
+:::
+
+::: {.sm}
+- An equivalent definition of NP is the set of decision problems solvable in polynomial time by a **nondeterministic** Turing machine
+- The nondeterministic TM "guesses" the proof branching and then verifies it deterministically
+- NP stands for "**N**ondeterministic **P**olynomial time"
+  - It does **not** stand for "Not Polynomial!"
+:::
+
+## NP problem example: Hamiltonian path {.fit1}
+
+::: {.definition}
+[Hamiltonian path]{.label}
+A Hamiltonian path is a path in a graph that visits each vertex exactly once.
+:::
+
+:::: {.columns}
+::: {.column width="40%"}
+::: {.center-h .sm}
+$G_1$ has a Hamiltonian path
+:::
+
+::: {.center-h}
+![](figures/09-hamiltonian-yes.svg){height="3.7em"}
+:::
+
+::: {.center-h .sm}
+$G_2$ does not have a Hamiltonian path
+:::
+
+::: {.center-h}
+![](figures/09-hamiltonian-no.svg){height="3.7em"}
+:::
+:::
+
+::: {.column width="60%"}
+::: {.sm}
+- The decision problem is to decide if $G$ has a Hamiltonian path
+- **Finding** one is not easy. No known algorithm does it in polynomial time, and known algorithms are close to brute force, e.g. trying all orders of the vertices in $O(|V|!)$
+- **Verifying** that a given path is Hamiltonian takes $O(|V|+|E|)$, which is polynomial
+- Thus, the decision problem is in NP
+:::
+:::
+::::
+
+## Verifying a Hamiltonian path {.fit1}
+
+:::: {.columns}
+::: {.column width="42%"}
+::: {.center-h style="margin-top:0.8em"}
+![](figures/09-hamiltonian-path.svg){width="100%"}
+:::
+:::
+
+::: {.column width="58%"}
+- The certificate is a sequence of vertices, here $s, w, v, u, t$
+- The verifier checks two things:
+  - **every vertex appears exactly once.** One pass over the sequence, ticking each vertex in a table, takes $O(|V|)$
+  - **consecutive vertices are connected.** Each pair is looked up in an adjacency list, and each list is read at most once, which takes $O(|E|)$
+- Verifying takes $O(|V| + |E|)$, which is polynomial, although nobody knows how to **find** the path in polynomial time
+:::
+::::
+
+## P vs NP {.fit1}
+
+:::: {.columns}
+::: {.column width="46%"}
+![](figures/09-p-np.svg){width="100%"}
+:::
+
+::: {.column width="54%"}
+- All problems in P are also in NP, because if you can decide a problem in polynomial time, you can verify it in polynomial time
+- **Verifying in polynomial time does not imply deciding in polynomial time**
+- An NP problem becomes P when a polynomial-time algorithm for it is invented
+- Proving that P = NP or P $\neq$ NP is arguably the most important question in CS
+  - A Clay Millennium Problem with a 1,000,000 USD prize
+:::
+::::
+
+## Reducing problems {.fit1}
+
+:::: {.columns}
+::: {.column width="50%"}
+::: {.sm}
+- **Reducing** a decision problem A to another decision problem B is to find a function $f$ that maps
+  - every input of A with output `True` to an input of B with output `True`
+  - every input of A with output `False` to an input of B with output `False`
+:::
+:::
+
+::: {.column width="50%"}
+![](figures/09-reduction-map.svg){height="7.4em"}
+:::
+::::
+
+::: {.sm}
+- B can have other inputs too, to which no input of A is mapped
+- An algorithm that solves B can then be used to solve A, by applying $f$ to the input of A first
+- If $f$ takes polynomial time, A is **polynomial time reducible** to B. In that case, if B is in class P, then A is in class P too
+:::
+
+## Example: from independent set to clique {.fit1}
+
+:::: {.columns}
+::: {.column width="56%"}
+::: {.sm}
+- **Independent set:** does $G$ have $k$ vertices with no edge between them?
+- **Clique:** does $G$ have $k$ vertices with all the edges between them?
+- $f$ builds the **complement** of $G$, which has an edge exactly where $G$ has none
+- A group is independent in $G$ exactly when it is a clique in the complement
+- $f$ looks at every pair of vertices, which takes $O(|V|^2)$
+:::
+:::
+
+::: {.column width="44%"}
+::: {style="margin-top:1.6em"}
+![](figures/09-independent-clique.svg){width="100%"}
+:::
+:::
+::::
+
+::: {.example style="font-size:0.86em"}
+If we could solve clique in polynomial time, we could solve independent set in polynomial time too, because the reduction takes polynomial time
+:::
+
+## NP-complete problems {.fit1}
+
+:::: {.columns}
+::: {.column width="48%"}
+::: {.sm}
+- Some NP problems can be reduced in polynomial time to other NP problems
+- A polynomial time algorithm for one problem solves all the problems that can be reduced to it
+- Any NP problem can be reduced to each of the **NP-complete** problems, as the arrows show
+:::
+
+::: {.definition style="font-size:0.94em"}
+[Problem class NP-complete]{.label}
+
+::: {.sm}
+A problem is **NP-complete** if it belongs to the NP class and every other NP problem is polynomial time reducible to it
+:::
+:::
+:::
+
+::: {.column width="52%"}
+::: {.center-h}
+![](figures/09-np-complete-arrows.svg){height="15.3em"}
+:::
+:::
+::::
+
+## NP-complete example: boolean satisfiability (SAT)
+
+::: {.sm}
+- Boolean formulas have variables that are True (1) or False (0) and three operations:
+  - AND ($\wedge$)
+  - OR ($\vee$)
+  - negation ($\bar{x}$)
+- The **SAT** problem takes a boolean formula as input and returns True if and only if there is some assignment of variables for which the formula is True
+- $(x_1 \vee x_2 \vee x_3 \vee \bar{x}_4) \wedge (\bar{x}_3 \vee x_5 \vee \bar{x}_6) \wedge (x_3 \vee \bar{x}_6)$<br>is satisfiable with $x_1 = x_2 = x_4 = x_5 =$ True, $x_3 = x_6 =$ False
+- $(x_1 \vee x_2) \wedge (\bar{x}_1 \vee x_2) \wedge (x_1 \vee \bar{x}_2) \wedge (\bar{x}_1 \vee \bar{x}_2)$ is not satisfiable
+:::
+
+## SAT is the original NP-complete problem
+
+:::: {.columns}
+::: {.column width="50%"}
+- Any NP problem can be reduced to SAT (proof not covered here)
+- **Cook-Levin theorem:** finding a halting execution of any nondeterministic TM can be reformulated as satisfying a logical formula, thus SAT is NP-complete
+- If you find a polynomial-time algorithm to solve SAT, then P = NP (and earn \$1M)
+:::
+
+::: {.column width="50%"}
+![](figures/09-np-complete-sat.svg){width="100%"}
+:::
+::::
+
+## Why P vs NP matters {.fit1}
+
+:::: {.columns}
+::: {.column width="56%"}
+::: {.sm}
+- **Cryptography relies on P $\neq$ NP.** A key is easy to verify, since you just try it, and believed to be very hard to find. If P = NP, the encryption that protects the internet could be broken
+- Most computer scientists believe that P $\neq$ NP, but nobody has proved it
+- At <https://pequalnp.com> a group of AI agents works on the question in public, and every claim is checked by a proof checker. So far it is unsolved
+:::
+:::
+
+::: {.column width="44%"}
+![](figures/pequalnp-map.png){width="100%"}
+
+::: {.source}
+Map of the checked results on pequalnp.com, 30 November 2026
+:::
+:::
+::::
+
+::: {.example style="font-size:0.9em"}
+To prove that P = NP, a polynomial-time algorithm for *one* NP-complete problem is enough, because every NP problem can be reduced to it
+:::
+
+## NP-hard problems {.fit1}
+
+::: {.definition style="width:70%"}
+[Problem class NP-hard]{.label}
+
+::: {.sm}
+A problem is **NP-hard** if:
+
+- every NP problem is polynomial time reducible to it
+:::
+:::
+
+:::: {.columns}
+::: {.column width="58%"}
+::: {.sm}
+- NP-hard problems do not have to be NP, and they do not even have to be decision problems
+- Informally, they are *at least as hard as the hardest problems in NP*
+- The term often conveys **the lack of polynomial-time algorithms for problems that are not decision problems**, for example finding a Hamiltonian path in a graph
+:::
+:::
+
+::: {.column width="42%"}
+![](figures/09-np-hard.svg){height="9.9em"}
+:::
+::::
+
+## Why does this matter? Practical Python examples
+
+:::: {.columns}
+::: {.column width="55%"}
+![](figures/09-python-examples-notebook.png){width="100%"}
+:::
+
+::: {.column width="45%"}
+::: {.sm}
+- **Easy to check, hard to find:** a split into two equal groups is verified in microseconds, while finding one takes twice as long with every extra student
+- **The halting problem:** a short loop stops in every test, but nobody can prove that it always stops
+:::
+:::
+::::
+
+::: {.source style="text-align:center"}
+<https://github.com/dgarcia-eu/ICSS/blob/main/PythonExamples/Examples09-TheoreticalCS.ipynb>
+:::
+
+## Recommended readings {.fit1}
+
+:::: {.columns}
+::: {.column width="18%"}
+![](figures/sipser-book.png){width="100%"}
+:::
+
+::: {.column width="32%"}
+::: {.sm}
+***Introduction to the Theory of Computation***, Sipser (2012)
+
+- Chapter 1 has everything seen here about automata and regular languages, with more proofs
+- Chapter 2 continues with grammars (optional)
+- Chapter 7 has more about complexity classes
+:::
+:::
+
+::: {.column width="18%"}
+![](figures/evans-book.jpg){width="100%"}
+:::
+
+::: {.column width="32%"}
+::: {.sm}
+***Introduction to Computing***, Evans (2011)
+
+- Chapter 6 for Turing machines
+- Chapter 12 for computability
+
+***Algorithms Unlocked***, Cormen (2013)
+
+- Chapter 10 for complexity classes
+:::
+:::
+::::
+
+## Summary {.fit1}
+
+- **Finite-state automata** recognize the **regular languages**, but they cannot count, so $a^n b^n$ is not regular
+- **Turing machines** are the most general model of a computer, and the **Church-Turing thesis** says that algorithms are what they compute
+- Some problems are **noncomputable**, for example the **halting problem**
+- A model of computation that can simulate a Turing machine is **Turing complete**
+- **P** contains the decision problems solvable in polynomial time, and **NP** those with proofs verifiable in polynomial time
+- Every NP problem is polynomial-time reducible to the **NP-complete** and **NP-hard** problems, which links them to **P vs NP**
+
+**Next session:** Databases

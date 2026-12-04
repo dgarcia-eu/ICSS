@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" width="800" height="420" font-family="Arial, Helvetica, sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#222"/></marker></defs>
+<path d="M66.8,224.1 C14.0,250.5 14.0,169.5 64.8,195.9" stroke="#111" stroke-width="1.8" fill="none" marker-end="url(#a)"/>
+<text x="19.5" y="215.6" text-anchor="end" font-size="16">0</text>
+<path d="M117.3,190.0 Q167.5,145.0 215.4,102.0" stroke="#111" stroke-width="1.8" fill="none" marker-end="url(#a)"/>
+<text x="158.3" y="141.4" text-anchor="middle" font-size="16">1</text>
+<path d="M267.5,92.0 Q320.0,115.0 369.8,136.8" stroke="#111" stroke-width="1.8" fill="none" marker-end="url(#a)"/>
+<text x="324.5" y="108.4" text-anchor="middle" font-size="16">0</text>
+<path d="M270.0,80.0 Q400.0,80.0 527.0,80.0" stroke="#111" stroke-width="1.8" fill="none" marker-end="url(#a)"/>
+<text x="399.2" y="72.6" text-anchor="middle" font-size="16">1</text>
+<path d="M217.7,320.0 Q167.5,275.0 119.6,232.0" stroke="#111" stroke-width="1.8" fill="none" marker-end="url(#a)"/>
+<text x="159.4" y="290.8" text-anchor="middle" font-size="16">0</text>
+<path d="M240.0,310.0 Q240.0,210.0 240.0,113.0" stroke="#111" stroke-width="1.8" fill="none" marker-end="url(#a)"/>
+<text x="227.0" y="216.3" text-anchor="middle" font-size="16">1</text>
+<path d="M380.7,172.9 Q320.0,245.0 264.5,310.9" stroke="#111" stroke-width="1.8" fill="none" marker-end="url(#a)"/>
+<text x="331.2" y="257.4" text-anchor="middle" font-size="16">0</text>
+<path d="M410.3,178.2 Q422.0,210.0 413.1,234.3" stroke="#111" stroke-width="1.8" fill="none" marker-end="url(#a)"/>
+<text x="429.9" y="213.7" text-anchor="middle" font-size="16">1</text>
+<path d="M389.7,241.8 Q378.0,210.0 388.6,181.0" stroke="#111" stroke-width="1.8" fill="none" marker-end="url(#a)"/>
+<text x="370.6" y="216.3" text-anchor="middle" font-size="16">0</text>
+<path d="M419.3,247.1 Q480.0,175.0 538.7,105.2" stroke="#111" stroke-width="1.8" fill="none" marker-end="url(#a)"/>
+<text x="469.6" y="172.8" text-anchor="middle" font-size="16">1</text>
+<path d="M560.0,110.0 Q560.0,210.0 560.0,302.0" stroke="#111" stroke-width="1.8" fill="none" marker-end="url(#a)"/>
+<text x="573.0" y="213.6" text-anchor="middle" font-size="16">0</text>
+<path d="M582.3,100.0 Q632.5,145.0 676.7,184.6" stroke="#111" stroke-width="1.8" fill="none" marker-end="url(#a)"/>
+<text x="639.7" y="139.6" text-anchor="middle" font-size="16">1</text>
+<path d="M530.0,340.0 Q400.0,340.0 278.0,340.0" stroke="#111" stroke-width="1.8" fill="none" marker-end="url(#a)"/>
+<text x="402.0" y="358.6" text-anchor="middle" font-size="16">0</text>
+<path d="M532.5,328.0 Q480.0,305.0 434.8,285.2" stroke="#111" stroke-width="1.8" fill="none" marker-end="url(#a)"/>
+<text x="476.6" y="323.3" text-anchor="middle" font-size="16">1</text>
+<path d="M682.7,230.0 Q632.5,275.0 588.3,314.6" stroke="#111" stroke-width="1.8" fill="none" marker-end="url(#a)"/>
+<text x="642.7" y="288.9" text-anchor="middle" font-size="16">0</text>
+<path d="M733.2,195.9 C786.0,169.5 786.0,250.5 735.2,224.1" stroke="#111" stroke-width="1.8" fill="none" marker-end="url(#a)"/>
+<text x="780.5" y="215.6" text-anchor="start" font-size="16">1</text>
+<path d="M95,146 L95,177" stroke="#111" stroke-width="1.8" fill="none" marker-end="url(#a)"/>
+<circle cx="95" cy="210" r="30" fill="#fff" stroke="#111" stroke-width="1.8"/>
+<text x="95" y="215.6" text-anchor="middle" font-size="16">000</text>
+<circle cx="240" cy="80" r="30" fill="#fff" stroke="#111" stroke-width="1.8"/>
+<text x="240" y="85.6" text-anchor="middle" font-size="16">001</text>
+<circle cx="240" cy="340" r="35" fill="#fff" stroke="#111" stroke-width="1.8"/>
+<circle cx="240" cy="340" r="30" fill="#fff" stroke="#111" stroke-width="1.8"/>
+<text x="240" y="345.6" text-anchor="middle" font-size="16">100</text>
+<circle cx="400" cy="150" r="30" fill="#fff" stroke="#111" stroke-width="1.8"/>
+<text x="400" y="155.6" text-anchor="middle" font-size="16">010</text>
+<circle cx="400" cy="270" r="35" fill="#fff" stroke="#111" stroke-width="1.8"/>
+<circle cx="400" cy="270" r="30" fill="#fff" stroke="#111" stroke-width="1.8"/>
+<text x="400" y="275.6" text-anchor="middle" font-size="16">101</text>
+<circle cx="560" cy="80" r="30" fill="#fff" stroke="#111" stroke-width="1.8"/>
+<text x="560" y="85.6" text-anchor="middle" font-size="16">011</text>
+<circle cx="560" cy="340" r="35" fill="#fff" stroke="#111" stroke-width="1.8"/>
+<circle cx="560" cy="340" r="30" fill="#fff" stroke="#111" stroke-width="1.8"/>
+<text x="560" y="345.6" text-anchor="middle" font-size="16">110</text>
+<circle cx="705" cy="210" r="35" fill="#fff" stroke="#111" stroke-width="1.8"/>
+<circle cx="705" cy="210" r="30" fill="#fff" stroke="#111" stroke-width="1.8"/>
+<text x="705" y="215.6" text-anchor="middle" font-size="16">111</text>
+</svg>

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 470 150" width="470" height="150" font-family="Arial, Helvetica, sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#222"/></marker></defs>
+<path d="M114.7,72.0 Q170.0,54.0 222.4,71.0" stroke="#111" stroke-width="1.8" fill="none" marker-end="url(#a)"/>
+<text x="169.3" y="55.7" text-anchor="middle" font-size="17">a</text>
+<path d="M225.3,88.0 Q170.0,106.0 117.6,89.0" stroke="#111" stroke-width="1.8" fill="none" marker-end="url(#a)"/>
+<text x="170.7" y="116.2" text-anchor="middle" font-size="17">b</text>
+<path d="M276.0,80.0 Q330.0,80.0 376.0,80.0" stroke="#111" stroke-width="1.8" fill="none" marker-end="url(#a)"/>
+<text x="328.0" y="73.0" text-anchor="middle" font-size="17">b</text>
+<path d="M30,80 L61,80" stroke="#111" stroke-width="1.8" fill="none" marker-end="url(#a)"/>
+<circle cx="90" cy="80" r="26" fill="#fff" stroke="#111" stroke-width="1.8"/>
+<text x="90" y="86.0" text-anchor="middle" font-size="17">S</text>
+<circle cx="250" cy="80" r="26" fill="#fff" stroke="#111" stroke-width="1.8"/>
+<text x="250" y="86.0" text-anchor="middle" font-size="17">A</text>
+<circle cx="410" cy="80" r="31" fill="#fff" stroke="#111" stroke-width="1.8"/>
+<circle cx="410" cy="80" r="26" fill="#fff" stroke="#111" stroke-width="1.8"/>
+<text x="410" y="86.0" text-anchor="middle" font-size="17">X</text>
+</svg>

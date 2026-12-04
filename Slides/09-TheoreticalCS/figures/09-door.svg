@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 300" width="680" height="300" font-family="Arial, Helvetica, sans-serif">
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#111"/></marker><marker id="ao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e07b00"/></marker></defs>
+  <path d="M 20 190 L 80 190" fill="none" stroke="#111" stroke-width="2" marker-end="url(#a)"/>
+  <path d="M 202 156 Q 335 100 464 154" fill="none" stroke="#111" stroke-width="2" marker-end="url(#a)"/>
+  <text x="335" y="112" text-anchor="middle" font-size="23" fill="#111" font-weight="normal" font-style="normal">front</text>
+  <path d="M 468 224 Q 335 280 206 226" fill="none" stroke="#111" stroke-width="2" marker-end="url(#a)"/>
+  <text x="335" y="284" text-anchor="middle" font-size="23" fill="#111" font-weight="normal" font-style="normal">nobody</text>
+  <path d="M 136 131 C 104 70, 196 70, 165 127" fill="none" stroke="#111" stroke-width="2" marker-end="url(#a)"/>
+  <text x="150" y="76" text-anchor="middle" font-size="22" fill="#111" font-weight="normal" font-style="normal">nobody, rear, both</text>
+  <path d="M 506 131 C 474 70, 566 70, 535 127" fill="none" stroke="#111" stroke-width="2" marker-end="url(#a)"/>
+  <text x="520" y="76" text-anchor="middle" font-size="22" fill="#111" font-weight="normal" font-style="normal">front, rear, both</text>
+  <circle cx="150" cy="190" r="62" fill="#fff" stroke="#111" stroke-width="2"/>
+  <text x="150" y="198.4" text-anchor="middle" font-size="24" fill="#111" font-weight="normal" font-style="normal">closed</text>
+  <circle cx="520" cy="190" r="62" fill="#fff" stroke="#111" stroke-width="2"/>
+  <text x="520" y="198.4" text-anchor="middle" font-size="24" fill="#111" font-weight="normal" font-style="normal">open</text>
+</svg>

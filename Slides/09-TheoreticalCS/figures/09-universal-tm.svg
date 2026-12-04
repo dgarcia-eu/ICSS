@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 360" width="940" height="360" font-family="Arial, Helvetica, sans-serif">
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#111"/></marker><marker id="ao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e07b00"/></marker></defs>
+  <text x="126" y="70" text-anchor="middle" font-size="26" fill="#111" font-weight="normal" font-style="normal">…</text>
+  <rect x="150" y="40" width="414" height="46" rx="0" fill="#a6e1f4" stroke="#111" stroke-width="1.6"/>
+  <text x="357.0" y="71" text-anchor="middle" font-size="23" fill="#111" font-weight="normal" font-style="normal">code of the machine M</text>
+  <rect x="564" y="40" width="230" height="46" rx="0" fill="#fde3a7" stroke="#111" stroke-width="1.6"/>
+  <text x="679.0" y="71" text-anchor="middle" font-size="23" fill="#111" font-weight="normal" font-style="normal">input w</text>
+  <text x="818" y="70" text-anchor="middle" font-size="26" fill="#111" font-weight="normal" font-style="normal">…</text>
+  <text x="472" y="24" text-anchor="middle" font-size="22" fill="#111" font-weight="normal" font-style="normal">tape of the universal Turing machine</text>
+  <path d="M 472 172 L 472 94" fill="none" stroke="#e07b00" stroke-width="4" marker-end="url(#ao)"/>
+  <rect x="242" y="172" width="460" height="96" rx="6" fill="#cceef9" stroke="#111" stroke-width="2"/>
+  <text x="472" y="210" text-anchor="middle" font-size="23" fill="#111" font-weight="bold" font-style="normal">universal Turing machine U</text>
+  <text x="472" y="242" text-anchor="middle" font-size="19" fill="#111" font-weight="normal" font-style="normal">reads the code and follows it step by step</text>
+  <path d="M 472 268 L 472 316" fill="none" stroke="#111" stroke-width="3" marker-end="url(#a)"/>
+  <text x="472" y="344" text-anchor="middle" font-size="23" fill="#111" font-weight="normal" font-style="normal">the same output as M on the input w</text>
+</svg>

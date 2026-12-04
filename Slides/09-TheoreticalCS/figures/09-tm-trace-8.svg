@@ -1,0 +1,170 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 414" width="1180" height="414" font-family="Arial, Helvetica, sans-serif">
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#111"/></marker><marker id="ao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e07b00"/></marker></defs>
+  <rect x="20" y="12" width="50" height="36" fill="#fff" stroke="#9a9a9a" stroke-width="1.4"/>
+  <text x="45.0" y="38" text-anchor="middle" font-size="21" fill="#9a9a9a" font-weight="normal" font-style="normal">#</text>
+  <rect x="70" y="12" width="50" height="36" fill="#fff" stroke="#9a9a9a" stroke-width="1.4"/>
+  <text x="95.0" y="38" text-anchor="middle" font-size="21" fill="#9a9a9a" font-weight="normal" font-style="normal">(</text>
+  <rect x="120" y="12" width="50" height="36" fill="#fff" stroke="#9a9a9a" stroke-width="1.4"/>
+  <text x="145.0" y="38" text-anchor="middle" font-size="21" fill="#9a9a9a" font-weight="normal" font-style="normal">(</text>
+  <rect x="170" y="12" width="50" height="36" fill="#fff" stroke="#9a9a9a" stroke-width="1.4"/>
+  <text x="195.0" y="38" text-anchor="middle" font-size="21" fill="#9a9a9a" font-weight="normal" font-style="normal">)</text>
+  <rect x="220" y="12" width="50" height="36" fill="#fff" stroke="#9a9a9a" stroke-width="1.4"/>
+  <text x="245.0" y="38" text-anchor="middle" font-size="21" fill="#9a9a9a" font-weight="normal" font-style="normal">(</text>
+  <rect x="270" y="12" width="50" height="36" fill="#fff" stroke="#9a9a9a" stroke-width="1.4"/>
+  <text x="295.0" y="38" text-anchor="middle" font-size="21" fill="#9a9a9a" font-weight="normal" font-style="normal">)</text>
+  <rect x="320" y="12" width="50" height="36" fill="#fff" stroke="#9a9a9a" stroke-width="1.4"/>
+  <text x="345.0" y="38" text-anchor="middle" font-size="21" fill="#9a9a9a" font-weight="normal" font-style="normal">)</text>
+  <rect x="370" y="12" width="50" height="36" fill="#fff" stroke="#9a9a9a" stroke-width="1.4"/>
+  <text x="395.0" y="38" text-anchor="middle" font-size="21" fill="#9a9a9a" font-weight="normal" font-style="normal">#</text>
+  <text x="434" y="37" text-anchor="start" font-size="21" fill="#9a9a9a" font-weight="normal" font-style="italic">LookForClosing</text>
+  <rect x="20" y="56" width="50" height="36" fill="#fff" stroke="#9a9a9a" stroke-width="1.4"/>
+  <text x="45.0" y="82" text-anchor="middle" font-size="21" fill="#9a9a9a" font-weight="normal" font-style="normal">#</text>
+  <rect x="70" y="56" width="50" height="36" fill="#fff" stroke="#9a9a9a" stroke-width="1.4"/>
+  <text x="95.0" y="82" text-anchor="middle" font-size="21" fill="#9a9a9a" font-weight="normal" font-style="normal">(</text>
+  <rect x="120" y="56" width="50" height="36" fill="#fff" stroke="#9a9a9a" stroke-width="1.4"/>
+  <text x="145.0" y="82" text-anchor="middle" font-size="21" fill="#9a9a9a" font-weight="normal" font-style="normal">(</text>
+  <rect x="170" y="56" width="50" height="36" fill="#fff" stroke="#9a9a9a" stroke-width="1.4"/>
+  <text x="195.0" y="82" text-anchor="middle" font-size="21" fill="#9a9a9a" font-weight="normal" font-style="normal">X</text>
+  <rect x="220" y="56" width="50" height="36" fill="#fff" stroke="#9a9a9a" stroke-width="1.4"/>
+  <text x="245.0" y="82" text-anchor="middle" font-size="21" fill="#9a9a9a" font-weight="normal" font-style="normal">(</text>
+  <rect x="270" y="56" width="50" height="36" fill="#fff" stroke="#9a9a9a" stroke-width="1.4"/>
+  <text x="295.0" y="82" text-anchor="middle" font-size="21" fill="#9a9a9a" font-weight="normal" font-style="normal">)</text>
+  <rect x="320" y="56" width="50" height="36" fill="#fff" stroke="#9a9a9a" stroke-width="1.4"/>
+  <text x="345.0" y="82" text-anchor="middle" font-size="21" fill="#9a9a9a" font-weight="normal" font-style="normal">)</text>
+  <rect x="370" y="56" width="50" height="36" fill="#fff" stroke="#9a9a9a" stroke-width="1.4"/>
+  <text x="395.0" y="82" text-anchor="middle" font-size="21" fill="#9a9a9a" font-weight="normal" font-style="normal">#</text>
+  <text x="434" y="81" text-anchor="start" font-size="21" fill="#9a9a9a" font-weight="normal" font-style="italic">LookForOpen</text>
+  <rect x="20" y="100" width="50" height="36" fill="#fff" stroke="#9a9a9a" stroke-width="1.4"/>
+  <text x="45.0" y="126" text-anchor="middle" font-size="21" fill="#9a9a9a" font-weight="normal" font-style="normal">#</text>
+  <rect x="70" y="100" width="50" height="36" fill="#fff" stroke="#9a9a9a" stroke-width="1.4"/>
+  <text x="95.0" y="126" text-anchor="middle" font-size="21" fill="#9a9a9a" font-weight="normal" font-style="normal">(</text>
+  <rect x="120" y="100" width="50" height="36" fill="#fff" stroke="#9a9a9a" stroke-width="1.4"/>
+  <text x="145.0" y="126" text-anchor="middle" font-size="21" fill="#9a9a9a" font-weight="normal" font-style="normal">X</text>
+  <rect x="170" y="100" width="50" height="36" fill="#fff" stroke="#9a9a9a" stroke-width="1.4"/>
+  <text x="195.0" y="126" text-anchor="middle" font-size="21" fill="#9a9a9a" font-weight="normal" font-style="normal">X</text>
+  <rect x="220" y="100" width="50" height="36" fill="#fff" stroke="#9a9a9a" stroke-width="1.4"/>
+  <text x="245.0" y="126" text-anchor="middle" font-size="21" fill="#9a9a9a" font-weight="normal" font-style="normal">(</text>
+  <rect x="270" y="100" width="50" height="36" fill="#fff" stroke="#9a9a9a" stroke-width="1.4"/>
+  <text x="295.0" y="126" text-anchor="middle" font-size="21" fill="#9a9a9a" font-weight="normal" font-style="normal">)</text>
+  <rect x="320" y="100" width="50" height="36" fill="#fff" stroke="#9a9a9a" stroke-width="1.4"/>
+  <text x="345.0" y="126" text-anchor="middle" font-size="21" fill="#9a9a9a" font-weight="normal" font-style="normal">)</text>
+  <rect x="370" y="100" width="50" height="36" fill="#fff" stroke="#9a9a9a" stroke-width="1.4"/>
+  <text x="395.0" y="126" text-anchor="middle" font-size="21" fill="#9a9a9a" font-weight="normal" font-style="normal">#</text>
+  <text x="434" y="125" text-anchor="start" font-size="21" fill="#9a9a9a" font-weight="normal" font-style="italic">LookForClosing</text>
+  <rect x="20" y="144" width="50" height="36" fill="#fff" stroke="#9a9a9a" stroke-width="1.4"/>
+  <text x="45.0" y="170" text-anchor="middle" font-size="21" fill="#9a9a9a" font-weight="normal" font-style="normal">#</text>
+  <rect x="70" y="144" width="50" height="36" fill="#fff" stroke="#9a9a9a" stroke-width="1.4"/>
+  <text x="95.0" y="170" text-anchor="middle" font-size="21" fill="#9a9a9a" font-weight="normal" font-style="normal">(</text>
+  <rect x="120" y="144" width="50" height="36" fill="#fff" stroke="#9a9a9a" stroke-width="1.4"/>
+  <text x="145.0" y="170" text-anchor="middle" font-size="21" fill="#9a9a9a" font-weight="normal" font-style="normal">X</text>
+  <rect x="170" y="144" width="50" height="36" fill="#fff" stroke="#9a9a9a" stroke-width="1.4"/>
+  <text x="195.0" y="170" text-anchor="middle" font-size="21" fill="#9a9a9a" font-weight="normal" font-style="normal">X</text>
+  <rect x="220" y="144" width="50" height="36" fill="#fff" stroke="#9a9a9a" stroke-width="1.4"/>
+  <text x="245.0" y="170" text-anchor="middle" font-size="21" fill="#9a9a9a" font-weight="normal" font-style="normal">(</text>
+  <rect x="270" y="144" width="50" height="36" fill="#fff" stroke="#9a9a9a" stroke-width="1.4"/>
+  <text x="295.0" y="170" text-anchor="middle" font-size="21" fill="#9a9a9a" font-weight="normal" font-style="normal">X</text>
+  <rect x="320" y="144" width="50" height="36" fill="#fff" stroke="#9a9a9a" stroke-width="1.4"/>
+  <text x="345.0" y="170" text-anchor="middle" font-size="21" fill="#9a9a9a" font-weight="normal" font-style="normal">)</text>
+  <rect x="370" y="144" width="50" height="36" fill="#fff" stroke="#9a9a9a" stroke-width="1.4"/>
+  <text x="395.0" y="170" text-anchor="middle" font-size="21" fill="#9a9a9a" font-weight="normal" font-style="normal">#</text>
+  <text x="434" y="169" text-anchor="start" font-size="21" fill="#9a9a9a" font-weight="normal" font-style="italic">LookForOpen</text>
+  <rect x="20" y="188" width="50" height="36" fill="#fff" stroke="#9a9a9a" stroke-width="1.4"/>
+  <text x="45.0" y="214" text-anchor="middle" font-size="21" fill="#9a9a9a" font-weight="normal" font-style="normal">#</text>
+  <rect x="70" y="188" width="50" height="36" fill="#fff" stroke="#9a9a9a" stroke-width="1.4"/>
+  <text x="95.0" y="214" text-anchor="middle" font-size="21" fill="#9a9a9a" font-weight="normal" font-style="normal">(</text>
+  <rect x="120" y="188" width="50" height="36" fill="#fff" stroke="#9a9a9a" stroke-width="1.4"/>
+  <text x="145.0" y="214" text-anchor="middle" font-size="21" fill="#9a9a9a" font-weight="normal" font-style="normal">X</text>
+  <rect x="170" y="188" width="50" height="36" fill="#fff" stroke="#9a9a9a" stroke-width="1.4"/>
+  <text x="195.0" y="214" text-anchor="middle" font-size="21" fill="#9a9a9a" font-weight="normal" font-style="normal">X</text>
+  <rect x="220" y="188" width="50" height="36" fill="#fff" stroke="#9a9a9a" stroke-width="1.4"/>
+  <text x="245.0" y="214" text-anchor="middle" font-size="21" fill="#9a9a9a" font-weight="normal" font-style="normal">X</text>
+  <rect x="270" y="188" width="50" height="36" fill="#fff" stroke="#9a9a9a" stroke-width="1.4"/>
+  <text x="295.0" y="214" text-anchor="middle" font-size="21" fill="#9a9a9a" font-weight="normal" font-style="normal">X</text>
+  <rect x="320" y="188" width="50" height="36" fill="#fff" stroke="#9a9a9a" stroke-width="1.4"/>
+  <text x="345.0" y="214" text-anchor="middle" font-size="21" fill="#9a9a9a" font-weight="normal" font-style="normal">)</text>
+  <rect x="370" y="188" width="50" height="36" fill="#fff" stroke="#9a9a9a" stroke-width="1.4"/>
+  <text x="395.0" y="214" text-anchor="middle" font-size="21" fill="#9a9a9a" font-weight="normal" font-style="normal">#</text>
+  <text x="434" y="213" text-anchor="start" font-size="21" fill="#9a9a9a" font-weight="normal" font-style="italic">LookForClosing</text>
+  <rect x="20" y="232" width="50" height="36" fill="#fff" stroke="#9a9a9a" stroke-width="1.4"/>
+  <text x="45.0" y="258" text-anchor="middle" font-size="21" fill="#9a9a9a" font-weight="normal" font-style="normal">#</text>
+  <rect x="70" y="232" width="50" height="36" fill="#fff" stroke="#9a9a9a" stroke-width="1.4"/>
+  <text x="95.0" y="258" text-anchor="middle" font-size="21" fill="#9a9a9a" font-weight="normal" font-style="normal">(</text>
+  <rect x="120" y="232" width="50" height="36" fill="#fff" stroke="#9a9a9a" stroke-width="1.4"/>
+  <text x="145.0" y="258" text-anchor="middle" font-size="21" fill="#9a9a9a" font-weight="normal" font-style="normal">X</text>
+  <rect x="170" y="232" width="50" height="36" fill="#fff" stroke="#9a9a9a" stroke-width="1.4"/>
+  <text x="195.0" y="258" text-anchor="middle" font-size="21" fill="#9a9a9a" font-weight="normal" font-style="normal">X</text>
+  <rect x="220" y="232" width="50" height="36" fill="#fff" stroke="#9a9a9a" stroke-width="1.4"/>
+  <text x="245.0" y="258" text-anchor="middle" font-size="21" fill="#9a9a9a" font-weight="normal" font-style="normal">X</text>
+  <rect x="270" y="232" width="50" height="36" fill="#fff" stroke="#9a9a9a" stroke-width="1.4"/>
+  <text x="295.0" y="258" text-anchor="middle" font-size="21" fill="#9a9a9a" font-weight="normal" font-style="normal">X</text>
+  <rect x="320" y="232" width="50" height="36" fill="#fff" stroke="#9a9a9a" stroke-width="1.4"/>
+  <text x="345.0" y="258" text-anchor="middle" font-size="21" fill="#9a9a9a" font-weight="normal" font-style="normal">X</text>
+  <rect x="370" y="232" width="50" height="36" fill="#fff" stroke="#9a9a9a" stroke-width="1.4"/>
+  <text x="395.0" y="258" text-anchor="middle" font-size="21" fill="#9a9a9a" font-weight="normal" font-style="normal">#</text>
+  <text x="434" y="257" text-anchor="start" font-size="21" fill="#9a9a9a" font-weight="normal" font-style="italic">LookForOpen</text>
+  <rect x="20" y="276" width="50" height="36" fill="#fff" stroke="#9a9a9a" stroke-width="1.4"/>
+  <text x="45.0" y="302" text-anchor="middle" font-size="21" fill="#9a9a9a" font-weight="normal" font-style="normal">#</text>
+  <rect x="70" y="276" width="50" height="36" fill="#fff" stroke="#9a9a9a" stroke-width="1.4"/>
+  <text x="95.0" y="302" text-anchor="middle" font-size="21" fill="#9a9a9a" font-weight="normal" font-style="normal">X</text>
+  <rect x="120" y="276" width="50" height="36" fill="#fff" stroke="#9a9a9a" stroke-width="1.4"/>
+  <text x="145.0" y="302" text-anchor="middle" font-size="21" fill="#9a9a9a" font-weight="normal" font-style="normal">X</text>
+  <rect x="170" y="276" width="50" height="36" fill="#fff" stroke="#9a9a9a" stroke-width="1.4"/>
+  <text x="195.0" y="302" text-anchor="middle" font-size="21" fill="#9a9a9a" font-weight="normal" font-style="normal">X</text>
+  <rect x="220" y="276" width="50" height="36" fill="#fff" stroke="#9a9a9a" stroke-width="1.4"/>
+  <text x="245.0" y="302" text-anchor="middle" font-size="21" fill="#9a9a9a" font-weight="normal" font-style="normal">X</text>
+  <rect x="270" y="276" width="50" height="36" fill="#fff" stroke="#9a9a9a" stroke-width="1.4"/>
+  <text x="295.0" y="302" text-anchor="middle" font-size="21" fill="#9a9a9a" font-weight="normal" font-style="normal">X</text>
+  <rect x="320" y="276" width="50" height="36" fill="#fff" stroke="#9a9a9a" stroke-width="1.4"/>
+  <text x="345.0" y="302" text-anchor="middle" font-size="21" fill="#9a9a9a" font-weight="normal" font-style="normal">X</text>
+  <rect x="370" y="276" width="50" height="36" fill="#fff" stroke="#9a9a9a" stroke-width="1.4"/>
+  <text x="395.0" y="302" text-anchor="middle" font-size="21" fill="#9a9a9a" font-weight="normal" font-style="normal">#</text>
+  <text x="434" y="301" text-anchor="start" font-size="21" fill="#9a9a9a" font-weight="normal" font-style="italic">LookForClosing</text>
+  <rect x="20" y="320" width="50" height="36" fill="#fff" stroke="#111" stroke-width="1.4"/>
+  <text x="45.0" y="346" text-anchor="middle" font-size="21" fill="#111" font-weight="normal" font-style="normal">#</text>
+  <rect x="70" y="320" width="50" height="36" fill="#fff" stroke="#111" stroke-width="1.4"/>
+  <text x="95.0" y="346" text-anchor="middle" font-size="21" fill="#111" font-weight="normal" font-style="normal">X</text>
+  <rect x="120" y="320" width="50" height="36" fill="#fff" stroke="#111" stroke-width="1.4"/>
+  <text x="145.0" y="346" text-anchor="middle" font-size="21" fill="#111" font-weight="normal" font-style="normal">X</text>
+  <rect x="170" y="320" width="50" height="36" fill="#fff" stroke="#111" stroke-width="1.4"/>
+  <text x="195.0" y="346" text-anchor="middle" font-size="21" fill="#111" font-weight="normal" font-style="normal">X</text>
+  <rect x="220" y="320" width="50" height="36" fill="#fff" stroke="#111" stroke-width="1.4"/>
+  <text x="245.0" y="346" text-anchor="middle" font-size="21" fill="#111" font-weight="normal" font-style="normal">X</text>
+  <rect x="270" y="320" width="50" height="36" fill="#fff" stroke="#111" stroke-width="1.4"/>
+  <text x="295.0" y="346" text-anchor="middle" font-size="21" fill="#111" font-weight="normal" font-style="normal">X</text>
+  <rect x="320" y="320" width="50" height="36" fill="#fff" stroke="#111" stroke-width="1.4"/>
+  <text x="345.0" y="346" text-anchor="middle" font-size="21" fill="#111" font-weight="normal" font-style="normal">X</text>
+  <rect x="370" y="320" width="50" height="36" fill="#fff" stroke="#111" stroke-width="1.4"/>
+  <text x="395.0" y="346" text-anchor="middle" font-size="21" fill="#111" font-weight="normal" font-style="normal">#</text>
+  <rect x="320" y="320" width="50" height="36" fill="none" stroke="#e07b00" stroke-width="5"/>
+  <text x="434" y="345" text-anchor="start" font-size="21" fill="#111" font-weight="bold" font-style="italic">CheckTape</text>
+  <g transform="translate(600 0)">
+  <path d="M 8 150 L 55 150" fill="none" stroke="#111" stroke-width="2" marker-end="url(#a)"/>
+  <path d="M 93 99 C 60 38 170 38 137 99" fill="none" stroke="#111" stroke-width="2" marker-end="url(#a)"/>
+  <text x="115" y="36" text-anchor="middle" font-size="21" fill="#111" font-weight="normal" font-style="normal">(/(,&#8594; &#160; X/X,&#8594;</text>
+  <path d="M 348 99 C 315 38 425 38 392 99" fill="none" stroke="#111" stroke-width="2" marker-end="url(#a)"/>
+  <text x="370" y="36" text-anchor="middle" font-size="21" fill="#111" font-weight="normal" font-style="normal">X/X,&#8592;</text>
+  <path d="M 163 121 Q 242 85 320 120" fill="none" stroke="#111" stroke-width="2" marker-end="url(#a)"/>
+  <text x="242" y="90" text-anchor="middle" font-size="21" fill="#111" font-weight="normal" font-style="normal">)/X,&#8592;</text>
+  <path d="M 322 179 Q 242 215 165 180" fill="none" stroke="#111" stroke-width="2" marker-end="url(#a)"/>
+  <text x="242" y="224" text-anchor="middle" font-size="21" fill="#111" font-weight="normal" font-style="normal">(/X,&#8594;</text>
+  <path d="M 418 179 Q 482 198 490 244" fill="none" stroke="#111" stroke-width="2" marker-end="url(#a)"/>
+  <text x="478" y="190" text-anchor="start" font-size="21" fill="#111">#/0,<tspan fill="#cc2222">Halt</tspan></text>
+  <path d="M 108 206 Q 110 300 180 300" fill="none" stroke="#111" stroke-width="2" marker-end="url(#a)"/>
+  <text x="66" y="292" text-anchor="middle" font-size="21" fill="#111" font-weight="normal" font-style="normal">#/#,&#8592;</text>
+  <path d="M 218 351 C 190 410 290 410 262 353" fill="none" stroke="#111" stroke-width="2" marker-end="url(#a)"/>
+  <text x="288" y="400" text-anchor="start" font-size="21" fill="#111" font-weight="normal" font-style="normal">X/X,&#8592;</text>
+  <path d="M 296 300 L 440 300" fill="none" stroke="#111" stroke-width="2" marker-end="url(#a)"/>
+  <text x="367" y="288" text-anchor="middle" font-size="21" fill="#111">#/1,<tspan fill="#cc2222">Halt</tspan></text>
+  <text x="367" y="326" text-anchor="middle" font-size="21" fill="#111">(/0,<tspan fill="#cc2222">Halt</tspan></text>
+  <circle cx="115" cy="150" r="56" fill="#cceef9" stroke="#111" stroke-width="2"/>
+  <text x="115" y="146" text-anchor="middle" font-size="21" fill="#111" font-weight="normal" font-style="italic">LookFor</text>
+  <text x="115" y="170" text-anchor="middle" font-size="21" fill="#111" font-weight="normal" font-style="italic">Closing</text>
+  <circle cx="370" cy="150" r="56" fill="#cceef9" stroke="#111" stroke-width="2"/>
+  <text x="370" y="146" text-anchor="middle" font-size="21" fill="#111" font-weight="normal" font-style="italic">LookFor</text>
+  <text x="370" y="170" text-anchor="middle" font-size="21" fill="#111" font-weight="normal" font-style="italic">Open</text>
+  <circle cx="240" cy="300" r="56" fill="#fde3a7" stroke="#e07b00" stroke-width="5"/>
+  <text x="240" y="307" text-anchor="middle" font-size="21" fill="#111" font-weight="normal" font-style="italic">CheckTape</text>
+  <polygon points="538.0,319.9 509.9,348.0 470.1,348.0 442.0,319.9 442.0,280.1 470.1,252.0 509.9,252.0 538.0,280.1" fill="#cc2222" stroke="#111" stroke-width="2"/>
+  <text x="490" y="308" text-anchor="middle" font-size="22" fill="#fff" font-weight="bold" font-style="normal">Halt</text>
+  </g>
+</svg>

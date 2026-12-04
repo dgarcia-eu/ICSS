@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 690 350" width="690" height="350" font-family="Arial, Helvetica, sans-serif">
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#111"/></marker><marker id="ao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e07b00"/></marker></defs>
+  <defs><marker id="ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#3e5496"/></marker></defs>
+  <ellipse cx="125" cy="176" rx="112" ry="146" fill="#fff" stroke="#111" stroke-width="2"/>
+  <text x="125" y="22" text-anchor="middle" font-size="22" fill="#111" font-weight="bold" font-style="normal">inputs of problem A</text>
+  <line x1="19" y1="176" x2="231" y2="176" stroke="#999" stroke-width="1.6" stroke-dasharray="6 5"/>
+  <ellipse cx="565" cy="176" rx="112" ry="146" fill="#fff" stroke="#111" stroke-width="2"/>
+  <text x="565" y="22" text-anchor="middle" font-size="22" fill="#111" font-weight="bold" font-style="normal">inputs of problem B</text>
+  <line x1="459" y1="176" x2="671" y2="176" stroke="#999" stroke-width="1.6" stroke-dasharray="6 5"/>
+  <path d="M 130 86 L 527 76" fill="none" stroke="#3e5496" stroke-width="2" marker-end="url(#ak)"/>
+  <path d="M 98 132 L 569 116" fill="none" stroke="#3e5496" stroke-width="2" marker-end="url(#ak)"/>
+  <path d="M 160 140 L 515 138" fill="none" stroke="#3e5496" stroke-width="2" marker-end="url(#ak)"/>
+  <path d="M 118 214 L 535 206" fill="none" stroke="#3e5496" stroke-width="2" marker-end="url(#ak)"/>
+  <path d="M 170 236 L 577 236" fill="none" stroke="#3e5496" stroke-width="2" marker-end="url(#ak)"/>
+  <path d="M 102 262 L 523 262" fill="none" stroke="#3e5496" stroke-width="2" marker-end="url(#ak)"/>
+  <circle cx="120" cy="86" r="9" fill="#111" stroke="#111" stroke-width="2.2"/>
+  <circle cx="88" cy="132" r="9" fill="#111" stroke="#111" stroke-width="2.2"/>
+  <circle cx="150" cy="140" r="9" fill="#111" stroke="#111" stroke-width="2.2"/>
+  <circle cx="108" cy="214" r="9" fill="#fff" stroke="#111" stroke-width="2.2"/>
+  <circle cx="160" cy="236" r="9" fill="#fff" stroke="#111" stroke-width="2.2"/>
+  <circle cx="92" cy="262" r="9" fill="#fff" stroke="#111" stroke-width="2.2"/>
+  <circle cx="540" cy="76" r="9" fill="#111" stroke="#111" stroke-width="2.2"/>
+  <circle cx="582" cy="116" r="9" fill="#111" stroke="#111" stroke-width="2.2"/>
+  <circle cx="528" cy="138" r="9" fill="#111" stroke="#111" stroke-width="2.2"/>
+  <circle cx="548" cy="206" r="9" fill="#fff" stroke="#111" stroke-width="2.2"/>
+  <circle cx="590" cy="236" r="9" fill="#fff" stroke="#111" stroke-width="2.2"/>
+  <circle cx="536" cy="262" r="9" fill="#fff" stroke="#111" stroke-width="2.2"/>
+  <circle cx="614" cy="82" r="9" fill="#111" stroke="#111" stroke-width="2.2"/>
+  <circle cx="606" cy="276" r="9" fill="#fff" stroke="#111" stroke-width="2.2"/>
+  <circle cx="572" cy="292" r="9" fill="#fff" stroke="#111" stroke-width="2.2"/>
+  <text x="345" y="60" text-anchor="middle" font-size="26" fill="#3e5496" font-weight="bold" font-style="italic">f</text>
+  <circle cx="262" cy="330" r="9" fill="#111" stroke="#111" stroke-width="2.2"/>
+  <text x="280" y="337" text-anchor="start" font-size="20" fill="#111" font-weight="normal" font-style="normal">output True</text>
+  <circle cx="420" cy="330" r="9" fill="#fff" stroke="#111" stroke-width="2.2"/>
+  <text x="438" y="337" text-anchor="start" font-size="20" fill="#111" font-weight="normal" font-style="normal">output False</text>
+</svg>
